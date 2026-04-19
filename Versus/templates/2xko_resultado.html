@@ -417,17 +417,17 @@
 
                 <!-- Imagen ABAJO -->
                 <div class="thumbnail-container">
-                    <img src="{{ url_for('static', filename='thumbnails/' + thumbnail_filename) }}"
+                    <img src="{{ url_for('serve_thumbnail', filename=thumbnail_filename) }}"
                         alt="Miniatura 2XKO">
                 </div>
             </div>
 
             <div class="download-section mt-4">
-                <a href="{{ url_for('static', filename='thumbnails/' + thumbnail_filename) }}" download
+                <a href="{{ url_for('serve_thumbnail', filename=thumbnail_filename) }}" download
                     class="download-btn">
                     Descargar Miniatura Final
                 </a>
-                <a href="{{ url_for('home.crear_2xko') }}" class="download-btn"
+                <a href="{{ url_for('home.twoxko') }}" class="download-btn"
                     style="background-color: #6c757d; margin-left: 10px;">
                     Volver al Formulario
                 </a>

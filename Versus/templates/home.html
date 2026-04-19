@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        form {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 220px; /* Tamaño fijo de la card */
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .card:hover {
+            background-color: #f9f9f9;
+            border-color: #999;
+            transform: translateY(-5px); /* Efecto de hover dinámico */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .game-logo {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>CREAR MINIATURA VERSUS</h1>
+
+    <form>
+        <div class="container">
+            <a href="{{url_for('home.twoxko')}}" class="card">
+                <img src="{{ url_for('static', filename='logos/2xkologo.png') }}" alt="2XKO Logo" class="game-logo">
+
+            </a>
+
+            <a href="{{url_for('home.sf6')}}" class="card">
+                <img src="{{ url_for('static', filename='logos/sf6logo.png') }}" alt="Street Fighter 6 Logo"
+                    class="game-logo">
+
+            </a>
+
+            <a href="{{url_for('home.tekken8')}}" class="card">
+                <img src="{{ url_for('static', filename='logos/tekken8logo.png') }}" alt="Tekken 8 Logo"
+                    class="game-logo">
+
+            </a>
+
+            <a href="{{url_for('home.strive')}}" class="card">
+                <img src="{{ url_for('static', filename='logos/ggstlogo.png') }}" alt="Guilty Gear Strive Logo"
+                    class="game-logo">
+
+            </a>
+        </div>
+    </form>
+</body>
+
+</html>

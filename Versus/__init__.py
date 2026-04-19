@@ -18,4 +18,10 @@ def create_app():
             return send_from_directory(tmp_folder, filename)
         return send_from_directory(static_folder, filename)
 
+    # Ruta para el favicon
+    @app.route('/favicon.ico')
+    def favicon():
+        return send_from_directory(os.path.join(app.root_path, 'static'),
+                                   'favicon.ico', mimetype='image/vnd.microsoft.icon')
+
     return app

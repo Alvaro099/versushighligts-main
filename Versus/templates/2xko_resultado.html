@@ -5,144 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Versus 2XKO</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
-            padding: 40px 20px;
-        }
-
-        .container {
-            max-width: 1960px;
-            /* Expandido para dar espacio al 1920x1080 */
-            margin: 0 auto;
-            background-color: white;
-            padding: 40px;
-            border: 1px solid #ddd;
-        }
-
-        h1 {
-            font-size: 28px;
-            font-weight: normal;
-            margin-bottom: 30px;
-            color: #333;
-        }
-
-        .thumbnails-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-
-        .thumbnail-container {
-            border: 1px solid #ddd;
-            width: 50%;
-            height: 50%;
-            aspect-ratio: 16 / 9;
-            margin: 0 auto;
-            background-color: #000;
-        }
-
-        .thumbnail-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
-
-        /* Input numerico para sliders */
-        .number-input {
-            width: 80px;
-            padding: 2px 5px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            text-align: right;
-            margin-left: 10px;
-        }
-
-        /* Checkbox Switch */
-        .custom-switch {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-        }
-
-        .custom-switch input[type="checkbox"] {
-            appearance: none;
-            width: 40px;
-            height: 20px;
-            background-color: #ccc;
-            border-radius: 20px;
-            position: relative;
-            cursor: pointer;
-            outline: none;
-            transition: background-color 0.3s;
-        }
-
-        .custom-switch input[type="checkbox"]::after {
-            content: '';
-            position: absolute;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background-color: white;
-            top: 2px;
-            left: 2px;
-            transition: transform 0.3s;
-        }
-
-        .custom-switch input[type="checkbox"]:checked {
-            background-color: #28a745;
-        }
-
-        .custom-switch input[type="checkbox"]:checked::after {
-            transform: translateX(20px);
-        }
-
-        .download-section {
-            padding-top: 20px;
-            border-top: 1px solid #ddd;
-        }
-
-        .download-btn {
-            display: inline-block;
-            background-color: #000;
-            color: white;
-            padding: 12px 30px;
-            text-decoration: none;
-            font-size: 14px;
-            cursor: pointer;
-            border: none;
-            transition: background-color 0.2s;
-        }
-
-        .download-btn:hover {
-            background-color: #333;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 20px;
-            }
-
-            .thumbnails-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
-    <div class="container">
-        <h1>2XKO - Miniatura</h1>
+    <nav class="app-navbar">
+        <a href="{{ url_for('home.index') }}" class="navbar-brand">
+            <span class="brand-versus">VERSUS</span><span class="brand-highlights">HIGHLIGHTS</span>
+        </a>
+    </nav>
+
+    <div class="result-container mt-4">
+        <h1 class="result-title">2XKO - Miniatura</h1>
 
         <form action="{{ url_for('home.crear_2xko') }}" method="POST" enctype="multipart/form-data" class="mt-4">
             <!-- Hidden Fields to maintain state -->
@@ -174,37 +48,34 @@
             <input type="hidden" name="custom_background_path" value="{{ datos.custom_background }}">
             {% endif %}
 
-
             <div class="thumbnails-grid">
                 <!-- Herramienta de Re-escalado ARRIBA en 2 columnas -->
-                <div class="controls-panel"
-                    style="padding: 20px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 8px;">
-                    <h3 style="margin-bottom: 5px;">Ajustar Tamaño de Personajes</h3>
-                    <p class="text-muted mb-4" style="font-size: 0.9rem;">Refina el zoom y posición de los retratos.</p>
+                <div class="controls-panel">
+                    <h3>Ajustar Tamaño de Personajes</h3>
+                    <p class="text-muted mb-4">Refina el zoom y posición de los retratos.</p>
 
-                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <div class="controls-row">
                         <!-- Columna Jugador 1 -->
-                        <div style="flex: 1; min-width: 300px;">
-                            <h4 style="margin-bottom: 15px; color: #007bff;">Jugador 1 (Izquierda)</h4>
+                        <div class="player-control-col">
+                            <h4 class="player-col-p1">Jugador 1 (Izquierda)</h4>
                             
-                            <h6 style="color: #666; margin-bottom: 10px;">Personaje Principal</h6>
-                            <div class="mb-4 pb-3" style="border-bottom: 1px dashed #ccc;">
+                            <h6>Personaje Principal</h6>
+                            <div class="character-adjust-block">
                                 <label class="form-label d-block small">Zoom:</label>
-                                <div class="d-flex align-items-center mb-2" style="display: flex; align-items: center;">
+                                <div class="slider-wrapper">
                                     <input type="range" id="p1_zoom_slider" name="p1_zoom" class="form-range"
-                                        style="width: 100%;" min="0.5" max="2.0" step="0.05" value="{{ datos.p1_zoom }}"
+                                        min="0.5" max="2.0" step="0.05" value="{{ datos.p1_zoom }}"
                                         oninput="document.getElementById('p1_zoom_num').value = this.value">
                                     <input type="number" id="p1_zoom_num" class="number-input" min="0.5" max="2.0"
                                         step="0.05" value="{{ datos.p1_zoom }}"
                                         oninput="document.getElementById('p1_zoom_slider').value = this.value">x
                                 </div>
-                                <div class="row mt-2" style="display: flex; gap: 10px;">
-                                    <div class="col-6" style="flex: 1;">
-                                        <label class="small">Horizontal:</label>
-                                        <div class="d-flex align-items-center"
-                                            style="display: flex; align-items: center;">
+                                <div class="offset-controls-row">
+                                    <div class="offset-control-col">
+                                        <label class="player-label-small">Horizontal:</label>
+                                        <div class="slider-wrapper">
                                             <input type="range" id="p1_x_slider" name="p1_x_offset" class="form-range"
-                                                style="width: 100%;" min="-500" max="600" step="5"
+                                                min="-500" max="600" step="5"
                                                 value="{{ datos.p1_x_offset or 0 }}"
                                                 oninput="document.getElementById('p1_x_num').value = this.value">
                                             <input type="number" id="p1_x_num" class="number-input" min="-500" max="600"
@@ -212,12 +83,11 @@
                                                 oninput="document.getElementById('p1_x_slider').value = this.value">px
                                         </div>
                                     </div>
-                                    <div class="col-6" style="flex: 1;">
-                                        <label class="small">Vertical:</label>
-                                        <div class="d-flex align-items-center"
-                                            style="display: flex; align-items: center;">
+                                    <div class="offset-control-col">
+                                        <label class="player-label-small">Vertical:</label>
+                                        <div class="slider-wrapper">
                                             <input type="range" id="p1_y_slider" name="p1_y_offset" class="form-range"
-                                                style="width: 100%;" min="-500" max="500" step="5"
+                                                min="-500" max="500" step="5"
                                                 value="{{ datos.p1_y_offset or 0 }}"
                                                 oninput="document.getElementById('p1_y_num').value = this.value">
                                             <input type="number" id="p1_y_num" class="number-input" min="-500" max="500"
@@ -234,24 +104,23 @@
                                 </div>
                             </div>
                             
-                            <h6 style="color: #666; margin-bottom: 10px;">Personaje Secundario</h6>
-                            <div class="mb-4">
+                            <h6>Personaje Secundario</h6>
+                            <div>
                                 <label class="form-label d-block small">Zoom:</label>
-                                <div class="d-flex align-items-center mb-2" style="display: flex; align-items: center;">
+                                <div class="slider-wrapper">
                                     <input type="range" id="p1_zoom_slider_2" name="p1_zoom_2" class="form-range"
-                                        style="width: 100%;" min="0.5" max="2.0" step="0.05" value="{{ datos.p1_zoom_2 }}"
+                                        min="0.5" max="2.0" step="0.05" value="{{ datos.p1_zoom_2 }}"
                                         oninput="document.getElementById('p1_zoom_num_2').value = this.value">
                                     <input type="number" id="p1_zoom_num_2" class="number-input" min="0.5" max="2.0"
                                         step="0.05" value="{{ datos.p1_zoom_2 }}"
                                         oninput="document.getElementById('p1_zoom_slider_2').value = this.value">x
                                 </div>
-                                <div class="row mt-2" style="display: flex; gap: 10px;">
-                                    <div class="col-6" style="flex: 1;">
-                                        <label class="small">Horizontal:</label>
-                                        <div class="d-flex align-items-center"
-                                            style="display: flex; align-items: center;">
+                                <div class="offset-controls-row">
+                                    <div class="offset-control-col">
+                                        <label class="player-label-small">Horizontal:</label>
+                                        <div class="slider-wrapper">
                                             <input type="range" id="p1_x_slider_2" name="p1_x_offset_2" class="form-range"
-                                                style="width: 100%;" min="-500" max="600" step="5"
+                                                min="-500" max="600" step="5"
                                                 value="{{ datos.p1_x_offset_2 or 0 }}"
                                                 oninput="document.getElementById('p1_x_num_2').value = this.value">
                                             <input type="number" id="p1_x_num_2" class="number-input" min="-500" max="600"
@@ -259,12 +128,11 @@
                                                 oninput="document.getElementById('p1_x_slider_2').value = this.value">px
                                         </div>
                                     </div>
-                                    <div class="col-6" style="flex: 1;">
-                                        <label class="small">Vertical:</label>
-                                        <div class="d-flex align-items-center"
-                                            style="display: flex; align-items: center;">
+                                    <div class="offset-control-col">
+                                        <label class="player-label-small">Vertical:</label>
+                                        <div class="slider-wrapper">
                                             <input type="range" id="p1_y_slider_2" name="p1_y_offset_2" class="form-range"
-                                                style="width: 100%;" min="-500" max="500" step="5"
+                                                min="-500" max="500" step="5"
                                                 value="{{ datos.p1_y_offset_2 or 0 }}"
                                                 oninput="document.getElementById('p1_y_num_2').value = this.value">
                                             <input type="number" id="p1_y_num_2" class="number-input" min="-500" max="500"
@@ -283,27 +151,26 @@
                         </div>
 
                         <!-- Columna Jugador 2 -->
-                        <div style="flex: 1; min-width: 300px; border-left: 1px solid #ddd; padding-left: 20px;">
-                            <h4 style="margin-bottom: 15px; color: #dc3545;">Jugador 2 (Derecha)</h4>
+                        <div class="player-control-col player-control-col-p2">
+                            <h4 class="player-col-p2">Jugador 2 (Derecha)</h4>
                             
-                            <h6 style="color: #666; margin-bottom: 10px;">Personaje Principal</h6>
-                            <div class="mb-4 pb-3" style="border-bottom: 1px dashed #ccc;">
+                            <h6>Personaje Principal</h6>
+                            <div class="character-adjust-block">
                                 <label class="form-label d-block small">Zoom:</label>
-                                <div class="d-flex align-items-center mb-2" style="display: flex; align-items: center;">
+                                <div class="slider-wrapper">
                                     <input type="range" id="p2_zoom_slider" name="p2_zoom" class="form-range"
-                                        style="width: 100%;" min="0.5" max="2.0" step="0.05" value="{{ datos.p2_zoom }}"
+                                        min="0.5" max="2.0" step="0.05" value="{{ datos.p2_zoom }}"
                                         oninput="document.getElementById('p2_zoom_num').value = this.value">
                                     <input type="number" id="p2_zoom_num" class="number-input" min="0.5" max="2.0"
                                         step="0.05" value="{{ datos.p2_zoom }}"
                                         oninput="document.getElementById('p2_zoom_slider').value = this.value">x
                                 </div>
-                                <div class="row mt-2" style="display: flex; gap: 10px;">
-                                    <div class="col-6" style="flex: 1;">
-                                        <label class="small">Horizontal:</label>
-                                        <div class="d-flex align-items-center"
-                                            style="display: flex; align-items: center;">
+                                <div class="offset-controls-row">
+                                    <div class="offset-control-col">
+                                        <label class="player-label-small">Horizontal:</label>
+                                        <div class="slider-wrapper">
                                             <input type="range" id="p2_x_slider" name="p2_x_offset" class="form-range"
-                                                style="width: 100%;" min="-500" max="600" step="5"
+                                                min="-500" max="600" step="5"
                                                 value="{{ datos.p2_x_offset or 0 }}"
                                                 oninput="document.getElementById('p2_x_num').value = this.value">
                                             <input type="number" id="p2_x_num" class="number-input" min="-500" max="600"
@@ -311,12 +178,11 @@
                                                 oninput="document.getElementById('p2_x_slider').value = this.value">px
                                         </div>
                                     </div>
-                                    <div class="col-6" style="flex: 1;">
-                                        <label class="small">Vertical:</label>
-                                        <div class="d-flex align-items-center"
-                                            style="display: flex; align-items: center;">
+                                    <div class="offset-control-col">
+                                        <label class="player-label-small">Vertical:</label>
+                                        <div class="slider-wrapper">
                                             <input type="range" id="p2_y_slider" name="p2_y_offset" class="form-range"
-                                                style="width: 100%;" min="-500" max="500" step="5"
+                                                min="-500" max="500" step="5"
                                                 value="{{ datos.p2_y_offset or 0 }}"
                                                 oninput="document.getElementById('p2_y_num').value = this.value">
                                             <input type="number" id="p2_y_num" class="number-input" min="-500" max="500"
@@ -332,25 +198,24 @@
                                     </label>
                                 </div>
                             </div>
-
-                            <h6 style="color: #666; margin-bottom: 10px;">Personaje Secundario</h6>
-                            <div class="mb-4">
+                            
+                            <h6>Personaje Secundario</h6>
+                            <div>
                                 <label class="form-label d-block small">Zoom:</label>
-                                <div class="d-flex align-items-center mb-2" style="display: flex; align-items: center;">
+                                <div class="slider-wrapper">
                                     <input type="range" id="p2_zoom_slider_2" name="p2_zoom_2" class="form-range"
-                                        style="width: 100%;" min="0.5" max="2.0" step="0.05" value="{{ datos.p2_zoom_2 }}"
+                                        min="0.5" max="2.0" step="0.05" value="{{ datos.p2_zoom_2 }}"
                                         oninput="document.getElementById('p2_zoom_num_2').value = this.value">
                                     <input type="number" id="p2_zoom_num_2" class="number-input" min="0.5" max="2.0"
                                         step="0.05" value="{{ datos.p2_zoom_2 }}"
                                         oninput="document.getElementById('p2_zoom_slider_2').value = this.value">x
                                 </div>
-                                <div class="row mt-2" style="display: flex; gap: 10px;">
-                                    <div class="col-6" style="flex: 1;">
-                                        <label class="small">Horizontal:</label>
-                                        <div class="d-flex align-items-center"
-                                            style="display: flex; align-items: center;">
+                                <div class="offset-controls-row">
+                                    <div class="offset-control-col">
+                                        <label class="player-label-small">Horizontal:</label>
+                                        <div class="slider-wrapper">
                                             <input type="range" id="p2_x_slider_2" name="p2_x_offset_2" class="form-range"
-                                                style="width: 100%;" min="-500" max="600" step="5"
+                                                min="-500" max="600" step="5"
                                                 value="{{ datos.p2_x_offset_2 or 0 }}"
                                                 oninput="document.getElementById('p2_x_num_2').value = this.value">
                                             <input type="number" id="p2_x_num_2" class="number-input" min="-500" max="600"
@@ -358,12 +223,11 @@
                                                 oninput="document.getElementById('p2_x_slider_2').value = this.value">px
                                         </div>
                                     </div>
-                                    <div class="col-6" style="flex: 1;">
-                                        <label class="small">Vertical:</label>
-                                        <div class="d-flex align-items-center"
-                                            style="display: flex; align-items: center;">
+                                    <div class="offset-control-col">
+                                        <label class="player-label-small">Vertical:</label>
+                                        <div class="slider-wrapper">
                                             <input type="range" id="p2_y_slider_2" name="p2_y_offset_2" class="form-range"
-                                                style="width: 100%;" min="-500" max="500" step="5"
+                                                min="-500" max="500" step="5"
                                                 value="{{ datos.p2_y_offset_2 or 0 }}"
                                                 oninput="document.getElementById('p2_y_num_2').value = this.value">
                                             <input type="number" id="p2_y_num_2" class="number-input" min="-500" max="500"
@@ -384,51 +248,44 @@
                 </div>
 
                 <!-- Personalizaciones al Medio -->
-                <div class="controls-panel"
-                    style="padding: 20px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 8px;">
-                    <h3 style="margin-bottom: 20px;">Personalización de la UI</h3>
-                    <div style="display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap;">
-                        <div style="flex: 1; min-width: 200px;">
+                <div class="controls-panel">
+                    <h3>Personalización de la UI</h3>
+                    <div class="ui-customization-row">
+                        <div class="offset-control-col" style="min-width: 200px;">
                             <label class="form-label small d-block mb-1">Color Barra 1</label>
                             <input type="color" name="bar1_color" class="form-control w-100"
-                                style="height: 40px; padding: 2px; border: 1px solid #ccc;"
                                 value="{{ datos.bar1_color }}">
                         </div>
-                        <div style="flex: 1; min-width: 200px;">
+                        <div class="offset-control-col" style="min-width: 200px;">
                             <label class="form-label small d-block mb-1">Color Barra 2</label>
                             <input type="color" name="bar2_color" class="form-control w-100"
-                                style="height: 40px; padding: 2px; border: 1px solid #ccc;"
                                 value="{{ datos.bar2_color }}">
                         </div>
-                        <div style="flex: 1; min-width: 200px; padding-bottom: 8px;">
+                        <div class="offset-control-col" style="min-width: 200px; padding-bottom: 8px;">
                             <label class="custom-switch" for="showLogo">
-                                <input type="checkbox" name="show_logo" id="showLogo" {% if datos.show_logo %}checked{%
-                                    endif %}>
+                                <input type="checkbox" name="show_logo" id="showLogo" {% if datos.show_logo %}checked{% endif %}>
                                 <span class="small font-weight-bold">Mostrar Logo del Juego</span>
                             </label>
                         </div>
                     </div>
 
-                    <button type="submit" class="download-btn mt-4"
-                        style="width: 100%; background-color: #28a745; margin-top: 20px; padding: 15px; font-size: 16px;">
+                    <button type="submit" class="btn-submit btn-update">
                         Generar y Actualizar Miniatura
                     </button>
                 </div>
 
                 <!-- Imagen ABAJO -->
                 <div class="thumbnail-container">
-                    <img src="{{ url_for('serve_thumbnail', filename=thumbnail_filename) }}"
-                        alt="Miniatura 2XKO">
+                    <img src="{{ url_for('serve_thumbnail', filename=thumbnail_filename) }}" alt="Miniatura 2XKO">
                 </div>
             </div>
 
-            <div class="download-section mt-4">
+            <div class="download-section">
                 <a href="{{ url_for('serve_thumbnail', filename=thumbnail_filename) }}" download
                     class="download-btn">
                     Descargar Miniatura Final
                 </a>
-                <a href="{{ url_for('home.twoxko') }}" class="download-btn"
-                    style="background-color: #6c757d; margin-left: 10px;">
+                <a href="{{ url_for('home.twoxko') }}" class="download-btn btn-secondary">
                     Volver al Formulario
                 </a>
             </div>

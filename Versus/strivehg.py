@@ -149,7 +149,7 @@ def crear_imagen_versus_strive(datos):
         try:
             portrait1 = Image.open(player1_image_source).convert('RGBA')
             portrait_width = 800
-            portrait_height = 1000
+            portrait_height = 1300
 
             img_ratio = portrait1.width / portrait1.height
             target_ratio = portrait_width / portrait_height

@@ -144,7 +144,7 @@ def crear_imagen_versus_tekken(datos):
             portrait1 = Image.open(player1_image_source).convert('RGBA')
             # Tamaño máximo permitido
             max_width = 800
-            max_height = 1000
+            max_height = 1300
 
             # Calcular escala para que entre completamente (contain)
             width_ratio = max_width / portrait1.width

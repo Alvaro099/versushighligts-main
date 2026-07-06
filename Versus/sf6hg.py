@@ -148,7 +148,7 @@ def crear_imagen_versus_sf6(datos):
             portrait1 = Image.open(player1_image_source)
             # Tamaño forzado
             portrait_width = 800
-            portrait_height = 1000
+            portrait_height = 1300
 
             # Redimensionar manteniendo proporción y recortar (crop) para llenar el espacio
             img_ratio = portrait1.width / portrait1.height

@@ -1366,7 +1366,7 @@
       p1AvIm, p2AvIm,
       p1FlagIms, p2FlagIms
     ] = await Promise.all([
-      loadImage(state.customBgUrl || ''),
+      loadImage(state.customBgUrl || d.customBgDataUrl || ''),
       loadImage(extractUrlFromCss(d.bgLeft)),
       loadImage(extractUrlFromCss(d.bgRight)),
       useClassicBars ? loadImage('/static/Barras.png') : Promise.resolve(null),
@@ -1390,6 +1390,10 @@
     const effPat = (state.pattern && state.pattern !== 'theme') ? state.pattern : (d.pat || 'none');
     const effAmbient = (state.ambient && state.ambient !== 'theme') ? state.ambient : (d.ambient || 'none');
 
+    const effLightBg = (state.lightBgOverride !== null && state.lightBgOverride !== undefined && state.lightBgOverride !== 'theme')
+      ? Boolean(state.lightBgOverride === true || state.lightBgOverride === 'true')
+      : Boolean(d.lightBg);
+
     const st = {
       ...state,
       split: effSplit,
@@ -1404,6 +1408,12 @@
       p2Color: state.bgMode === 'custom' ? state.p2Color : (state.p2ColorOverride || d.p2),
       accentColor: state.accentColor || d.accent,
       divColor: state.dividerColor || d.divColor,
+      plateBg: state.plateBgOverride || d.plateBg,
+      plateText: state.plateTextOverride || d.plateText,
+      headerBg: state.headerBgOverride || d.headerBg,
+      headerText: state.headerTextOverride || d.headerText,
+      frameColor: state.frameColorOverride || d.frameColor || state.accentColor || d.accent,
+      frameAccent: state.frameAccentOverride || d.frameAccent || '#ffffff',
       divW: (state.dividerWidth !== null && state.dividerWidth !== undefined && state.dividerWidth !== '') ? Number(state.dividerWidth) : (d.divW ?? 12),
       divTilt: (state.dividerTilt !== null && state.dividerTilt !== undefined && state.dividerTilt !== '') ? Number(state.dividerTilt) : (d.divTilt ?? 0),
       patOp: (state.patternOpacity !== null && state.patternOpacity !== undefined && state.patternOpacity !== '') ? Number(state.patternOpacity) : (d.patOp ?? 18),
@@ -1418,7 +1428,7 @@
 
     // 2. Patrón + Ambient FX
     if (st.bgMode !== 'transparent') {
-      drawPatternLayer(ctx, st.pattern, st.patOp, st.patScale, Boolean(d.lightBg));
+      drawPatternLayer(ctx, st.pattern, st.patOp, st.patScale, effLightBg);
       drawAmbientLayer(ctx, st.ambient, st.p1Color, st.p2Color, st.accentColor);
     }
 
@@ -1430,7 +1440,7 @@
     drawDivider(ctx, st.dividerStyle, st.divW, st.divTilt, st.divColor, st.p1Color, st.p2Color, st.emblemText, fontFamily);
 
     // 5. Marco exterior
-    drawFrame(ctx, st.frameStyle, d.frameColor || st.accentColor, d.frameAccent || '#ffffff');
+    drawFrame(ctx, st.frameStyle, st.frameColor, st.frameAccent);
 
     // 6. Personajes y Hero Avatars (con soporte 2v2 para 2XKO)
     const shadowAlpha = ((st.charShadow ?? 60) / 100) * 0.9;

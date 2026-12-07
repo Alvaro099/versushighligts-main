@@ -449,7 +449,19 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
                         Aleatorio
                     </button>
+
+                    <button type="button" id="btn-save-custom-design" class="ctrl-mini-btn design-save-btn" title="Guardar configuración actual como diseño custom">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                        Guardar
+                    </button>
+
+                    <button type="button" id="btn-import-designs" class="ctrl-mini-btn design-random-btn" title="Importar diseño desde archivo JSON">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        Importar JSON
+                    </button>
+                    <input type="file" id="design-import-file" accept=".json,application/json" style="display: none;">
                 </div>
+                <div class="design-status-msg" id="design-status-msg" style="display: none;"></div>
 
                 <div class="design-cats" id="design-cats"></div>
                 <div class="design-grid" id="design-grid"></div>
@@ -758,6 +770,53 @@
                             <input type="color" id="col-div" value="#ffffff">
                         </div>
                     </div>
+
+                    <div class="ctrl-subgroup">
+                        <div class="ctrl-section-title" style="margin-bottom: 10px;">
+                            <span>Paleta Avanzada del Diseño</span>
+                            <button type="button" class="ctrl-mini-btn" id="btn-reset-palette">Restaurar del Tema</button>
+                        </div>
+                        <div class="ctrl-grid-3">
+                            <div class="ctrl-field">
+                                <label>Fondo 1 (Centro)</label>
+                                <input type="color" id="col-bg1" value="#1e293b">
+                            </div>
+                            <div class="ctrl-field">
+                                <label>Fondo 2 (Borde)</label>
+                                <input type="color" id="col-bg2" value="#070910">
+                            </div>
+                            <div class="ctrl-field" style="justify-content: flex-end;">
+                                <label class="custom-switch">
+                                    <input type="checkbox" id="fx-light-bg">
+                                    <span class="small">Fondo Claro</span>
+                                </label>
+                            </div>
+                            <div class="ctrl-field">
+                                <label>Fondo Placas</label>
+                                <input type="color" id="col-plate-bg" value="#0a0c13">
+                            </div>
+                            <div class="ctrl-field">
+                                <label>Texto Placas</label>
+                                <input type="color" id="col-plate-text" value="#ffffff">
+                            </div>
+                            <div class="ctrl-field">
+                                <label>Fondo Cabecera</label>
+                                <input type="color" id="col-header-bg" value="#0a0c13">
+                            </div>
+                            <div class="ctrl-field">
+                                <label>Texto Cabecera</label>
+                                <input type="color" id="col-header-text" value="#ffffff">
+                            </div>
+                            <div class="ctrl-field">
+                                <label>Marco Principal</label>
+                                <input type="color" id="col-frame" value="#e8004e">
+                            </div>
+                            <div class="ctrl-field">
+                                <label>Marco Acento</label>
+                                <input type="color" id="col-frame-accent" value="#ffffff">
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="ctrl-section">
@@ -792,6 +851,34 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cd-modal-backdrop" id="custom-design-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="cd-modal-title">
+        <div class="cd-modal-card">
+            <div class="cd-modal-head">
+                <h3 id="cd-modal-title">Guardar Diseño Custom</h3>
+                <button type="button" class="ctrl-mini-btn" id="cd-close-btn" aria-label="Cerrar">Cerrar</button>
+            </div>
+            <div class="cd-modal-body">
+                <div class="ctrl-field">
+                    <label>Nombre del Diseño</label>
+                    <input type="text" id="cd-name" class="ctrl-input" placeholder="Ej: Torneo Local Neon">
+                </div>
+                <div class="ctrl-field">
+                    <label>Descripción corta (Opcional)</label>
+                    <input type="text" id="cd-desc" class="ctrl-input" placeholder="Ej: Diagonal rojo vs azul con placas T8">
+                </div>
+                <label class="custom-switch" id="cd-include-bg-wrap">
+                    <input type="checkbox" id="cd-include-bg" checked>
+                    <span class="small">Incluir imagen de fondo subida (si hay una activa)</span>
+                </label>
+            </div>
+            <div class="cd-modal-actions">
+                <button type="button" id="cd-save-update-btn" class="studio-btn studio-btn-alt" style="display: none;">Actualizar Actual</button>
+                <button type="button" id="cd-save-json-btn" class="studio-btn studio-btn-alt">Guardar y Descargar JSON</button>
+                <button type="button" id="cd-save-new-btn" class="studio-btn studio-btn-primary">Guardar en Mis Diseños</button>
             </div>
         </div>
     </div>

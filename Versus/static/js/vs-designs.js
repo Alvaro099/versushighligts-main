@@ -8,6 +8,7 @@
 
   const VS_CATEGORIES = [
     { id: 'all',       label: 'Todos (20)' },
+    { id: 'custom',    label: 'Mis Diseños' },
     { id: 'valquiria', label: 'Valquiria' },
     { id: 'tekken',    label: 'Tekken & Majors' },
     { id: 'arcade',    label: 'Arcade' },

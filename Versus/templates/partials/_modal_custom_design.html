@@ -1,0 +1,27 @@
+<div class="cd-modal-backdrop" id="custom-design-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="cd-modal-title">
+    <div class="cd-modal-card">
+        <div class="cd-modal-head">
+            <h3 id="cd-modal-title">Guardar Diseño Custom</h3>
+            <button type="button" class="ctrl-mini-btn" id="cd-close-btn" aria-label="Cerrar">Cerrar</button>
+        </div>
+        <div class="cd-modal-body">
+            <div class="ctrl-field">
+                <label>Nombre del Diseño</label>
+                <input type="text" id="cd-name" class="ctrl-input" placeholder="Ej: Torneo Local Neon">
+            </div>
+            <div class="ctrl-field">
+                <label>Descripción corta (Opcional)</label>
+                <input type="text" id="cd-desc" class="ctrl-input" placeholder="Ej: Diagonal rojo vs azul con placas T8">
+            </div>
+            <label class="custom-switch" id="cd-include-bg-wrap">
+                <input type="checkbox" id="cd-include-bg" checked>
+                <span class="small">Incluir imagen de fondo subida (si hay una activa)</span>
+            </label>
+        </div>
+        <div class="cd-modal-actions">
+            <button type="button" id="cd-save-update-btn" class="studio-btn studio-btn-alt" style="display: none;">Actualizar Actual</button>
+            <button type="button" id="cd-save-json-btn" class="studio-btn studio-btn-alt">Guardar y Descargar JSON</button>
+            <button type="button" id="cd-save-new-btn" class="studio-btn studio-btn-primary">Guardar en Mis Diseños</button>
+        </div>
+    </div>
+</div>

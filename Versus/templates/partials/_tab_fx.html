@@ -1,0 +1,222 @@
+<div class="studio-tab-panel" id="tab-fx">
+    <div class="ctrl-section">
+        <div class="ctrl-section-title">Fondo, Patrón & Efectos</div>
+        <div class="ctrl-grid-2">
+            <div class="ctrl-field">
+                <label>Modo de Fondo</label>
+                <select id="fx-bg-mode" class="ctrl-select">
+                    <option value="theme">Del Tema</option>
+                    <option value="custom">Colores Personalizados</option>
+                    <option value="transparent">Transparente (PNG)</option>
+                </select>
+            </div>
+            <div class="ctrl-field">
+                <label>Subir Fondo Personalizado</label>
+                <div class="ctrl-inline-row">
+                    <input type="file" id="fx-bg-file" class="ctrl-input" accept="image/*">
+                    <button type="button" class="ctrl-mini-btn" id="fx-bg-clear">Limpiar</button>
+                </div>
+            </div>
+            <div class="ctrl-field">
+                <label>Patrón (pat)</label>
+                <select id="fx-pat" class="ctrl-select">
+                    <option value="theme">Del Tema</option>
+                    <option value="symbols">symbols</option>
+                    <option value="grid">grid</option>
+                    <option value="halftone">halftone</option>
+                    <option value="diagonal">diagonal</option>
+                    <option value="hex">hex</option>
+                    <option value="chevrons">chevrons</option>
+                    <option value="rings">rings</option>
+                    <option value="stars">stars</option>
+                    <option value="none">none</option>
+                </select>
+            </div>
+            <div class="ctrl-field">
+                <label>Efecto Ambiental (ambient)</label>
+                <select id="fx-ambient" class="ctrl-select">
+                    <option value="theme">Del Tema</option>
+                    <option value="pulse-glow">pulse-glow</option>
+                    <option value="shimmer-sweep">shimmer-sweep</option>
+                    <option value="energy-sparks">energy-sparks</option>
+                    <option value="spotlight-sway">spotlight-sway</option>
+                    <option value="scanline-crt">scanline-crt</option>
+                    <option value="none">none</option>
+                </select>
+            </div>
+            <div class="ctrl-field">
+                <label>Opacidad Patrón (patOp)</label>
+                <div class="ctrl-range-row">
+                    <input type="range" id="fx-pat-op" min="0" max="60" step="1" value="18">
+                    <span class="ctrl-range-val" id="fx-pat-op-val">Tema</span>
+                </div>
+            </div>
+            <div class="ctrl-field">
+                <label>Marca de Agua Bandera (wmOp)</label>
+                <div class="ctrl-range-row">
+                    <input type="range" id="fx-wm-op" min="0" max="45" step="1" value="0">
+                    <span class="ctrl-range-val" id="fx-wm-op-val">Tema</span>
+                </div>
+            </div>
+            <div class="ctrl-field">
+                <label>Modo Avatar</label>
+                <select id="fx-avatar-mode" class="ctrl-select">
+                    <option value="hero-fallback">Hero si falta Char / Badge si hay</option>
+                    <option value="portrait-hero">Siempre Hero Portrait</option>
+                    <option value="badge">Solo Badge en Placa</option>
+                    <option value="off">Ocultar Avatar</option>
+                </select>
+            </div>
+            <div class="ctrl-field">
+                <label>Modo Banderas</label>
+                <select id="fx-flag-mode" class="ctrl-select">
+                    <option value="both">País + Región</option>
+                    <option value="country">Solo País</option>
+                    <option value="region">Solo Región</option>
+                    <option value="none">Ocultar</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="ctrl-section">
+        <div class="ctrl-section-title">Tipografía, Paleta & Barras Clásicas</div>
+        <div class="ctrl-grid-2">
+            <div class="ctrl-field">
+                <label>Tipografía (font)</label>
+                <select id="fx-font" class="ctrl-select">
+                    <option value="theme">Del Tema</option>
+                    <option value="Uni Sans Heavy">Uni Sans Heavy (Clásica)</option>
+                    <option value="Barlow Condensed">Barlow Condensed</option>
+                    <option value="Russo One">Russo One</option>
+                    <option value="Montserrat">Montserrat</option>
+                    <option value="Orbitron">Orbitron</option>
+                    <option value="Chakra Petch">Chakra Petch</option>
+                    <option value="Teko">Teko</option>
+                    <option value="Oswald">Oswald</option>
+                    <option value="Bebas Neue">Bebas Neue</option>
+                    <option value="Anton">Anton</option>
+                    <option value="Exo 2">Exo 2</option>
+                    <option value="Black Ops One">Black Ops One</option>
+                </select>
+            </div>
+            <div class="ctrl-field">
+                <label>Subir Fuente (.ttf / .otf / .woff2)</label>
+                <div class="ctrl-inline-row">
+                    <input type="file" id="fx-font-file" class="ctrl-input" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2">
+                    <button type="button" class="ctrl-mini-btn" id="fx-font-clear" title="Quitar fuentes subidas">Limpiar</button>
+                </div>
+            </div>
+            <div class="ctrl-field">
+                <label>Overlay Barras.png Clásicas</label>
+                <select id="fx-classic-bars" class="ctrl-select">
+                    <option value="theme">Del Tema</option>
+                    <option value="on">Activar Barras.png</option>
+                    <option value="off">Desactivar</option>
+                </select>
+            </div>
+            <div class="ctrl-field">
+                <label>Color P1 / Barra 1</label>
+                <div class="ctrl-color-row">
+                    <input type="color" id="col-p1" value="#e8004e">
+                    <input type="color" id="col-bar1" value="#ffffff" title="Color Barra 1 Clásica">
+                </div>
+            </div>
+            <div class="ctrl-field">
+                <label>Color P2 / Barra 2</label>
+                <div class="ctrl-color-row">
+                    <input type="color" id="col-p2" value="#3b82f6">
+                    <input type="color" id="col-bar2" value="#ffffff" title="Color Barra 2 Clásica">
+                </div>
+            </div>
+            <div class="ctrl-field">
+                <label>Color Acento</label>
+                <input type="color" id="col-accent" value="#facc15">
+            </div>
+            <div class="ctrl-field">
+                <label>Color Divisor</label>
+                <input type="color" id="col-div" value="#ffffff">
+            </div>
+        </div>
+
+        <div class="ctrl-subgroup">
+            <div class="ctrl-section-title" style="margin-bottom: 10px;">
+                <span>Paleta Avanzada del Diseño</span>
+                <button type="button" class="ctrl-mini-btn" id="btn-reset-palette">Restaurar del Tema</button>
+            </div>
+            <div class="ctrl-grid-3">
+                <div class="ctrl-field">
+                    <label>Fondo 1 (Centro)</label>
+                    <input type="color" id="col-bg1" value="#1e293b">
+                </div>
+                <div class="ctrl-field">
+                    <label>Fondo 2 (Borde)</label>
+                    <input type="color" id="col-bg2" value="#070910">
+                </div>
+                <div class="ctrl-field ctrl-field-end">
+                    <label class="custom-switch">
+                        <input type="checkbox" id="fx-light-bg">
+                        <span class="small">Fondo Claro</span>
+                    </label>
+                </div>
+                <div class="ctrl-field">
+                    <label>Fondo Placas</label>
+                    <input type="color" id="col-plate-bg" value="#0a0c13">
+                </div>
+                <div class="ctrl-field">
+                    <label>Texto Placas</label>
+                    <input type="color" id="col-plate-text" value="#ffffff">
+                </div>
+                <div class="ctrl-field">
+                    <label>Fondo Cabecera</label>
+                    <input type="color" id="col-header-bg" value="#0a0c13">
+                </div>
+                <div class="ctrl-field">
+                    <label>Texto Cabecera</label>
+                    <input type="color" id="col-header-text" value="#ffffff">
+                </div>
+                <div class="ctrl-field">
+                    <label>Marco Principal</label>
+                    <input type="color" id="col-frame" value="#e8004e">
+                </div>
+                <div class="ctrl-field">
+                    <label>Marco Acento</label>
+                    <input type="color" id="col-frame-accent" value="#ffffff">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ctrl-section">
+        <div class="ctrl-section-title">Logo del Juego / Torneo</div>
+        <div class="ctrl-grid-2">
+            <div class="ctrl-field">
+                <label class="custom-switch">
+                    <input type="checkbox" id="logo-show" checked>
+                    <span class="small">Mostrar Logo</span>
+                </label>
+            </div>
+            <div class="ctrl-field">
+                <label>Posición del Logo</label>
+                <select id="logo-pos" class="ctrl-select">
+                    <option value="bottom-left">Abajo Izquierda</option>
+                    <option value="bottom-right">Abajo Derecha</option>
+                    <option value="bottom-center">Abajo Centro</option>
+                    <option value="top-left">Arriba Izquierda</option>
+                    <option value="top-right">Arriba Derecha</option>
+                </select>
+            </div>
+            <div class="ctrl-field">
+                <label>Escala Logo</label>
+                <div class="ctrl-range-row">
+                    <input type="range" id="logo-scale" min="40" max="180" step="5" value="100">
+                    <span class="ctrl-range-val" id="logo-scale-val">100%</span>
+                </div>
+            </div>
+            <div class="ctrl-field">
+                <label>Logo Custom (Opcional)</label>
+                <input type="file" id="logo-file" class="ctrl-input" accept="image/*">
+            </div>
+        </div>
+    </div>
+</div>

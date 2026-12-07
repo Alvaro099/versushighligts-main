@@ -1,0 +1,164 @@
+<div class="studio-tab-panel" id="tab-arch">
+    <div class="ctrl-section">
+        <div class="ctrl-section-title">
+            <span>Ejes de Diseño</span>
+            <button type="button" class="ctrl-mini-btn" id="btn-reset-axes">Usar todo del Tema</button>
+        </div>
+        <div class="ctrl-grid-2">
+            <div class="ctrl-field">
+                <label>Split (Geometría)</label>
+                <select id="ax-split" class="ctrl-select">
+                    <option value="theme">Del Tema</option>
+                    <option value="vertical">vertical</option>
+                    <option value="diag-left">diag-left</option>
+                    <option value="diag-right">diag-right</option>
+                    <option value="chevron">chevron</option>
+                    <option value="horizon">horizon</option>
+                    <option value="framed-cards">framed-cards</option>
+                    <option value="radial-clash">radial-clash</option>
+                    <option value="triple-stripe">triple-stripe</option>
+                    <option value="minimal-clean">minimal-clean</option>
+                </select>
+            </div>
+            <div class="ctrl-field">
+                <label>Frame (Marco)</label>
+                <select id="ax-frame" class="ctrl-select">
+                    <option value="theme">Del Tema</option>
+                    <option value="arcade-teeth">arcade-teeth</option>
+                    <option value="cyber-corners">cyber-corners</option>
+                    <option value="cinematic-bars">cinematic-bars</option>
+                    <option value="double-gold">double-gold</option>
+                    <option value="hazard-tape">hazard-tape</option>
+                    <option value="manga-ink">manga-ink</option>
+                    <option value="neon-tube">neon-tube</option>
+                    <option value="minimal-line">minimal-line</option>
+                    <option value="none">none</option>
+                </select>
+            </div>
+            <div class="ctrl-field">
+                <label>Divider (Separador)</label>
+                <select id="ax-divider" class="ctrl-select">
+                    <option value="theme">Del Tema</option>
+                    <option value="x-tape">x-tape</option>
+                    <option value="chevron-stream">chevron-stream</option>
+                    <option value="hazard-scroll">hazard-scroll</option>
+                    <option value="energy-beam">energy-beam</option>
+                    <option value="lightning-crack">lightning-crack</option>
+                    <option value="scan-rail">scan-rail</option>
+                    <option value="ticker-vs">ticker-vs</option>
+                    <option value="solid-glow">solid-glow</option>
+                    <option value="hairline">hairline</option>
+                    <option value="none">none</option>
+                </select>
+            </div>
+            <div class="ctrl-field">
+                <label>Emblem (Emblema VS)</label>
+                <select id="ax-emblem" class="ctrl-select">
+                    <option value="theme">Del Tema</option>
+                    <option value="winged">winged</option>
+                    <option value="diamond-shield">diamond-shield</option>
+                    <option value="circle-ring">circle-ring</option>
+                    <option value="hex-core">hex-core</option>
+                    <option value="comic-burst">comic-burst</option>
+                    <option value="pill-tag">pill-tag</option>
+                    <option value="monolith">monolith</option>
+                    <option value="slash-bolt">slash-bolt</option>
+                    <option value="minimal-text">minimal-text</option>
+                    <option value="none">none</option>
+                </select>
+            </div>
+            <div class="ctrl-field">
+                <label>Plate (Placas)</label>
+                <select id="ax-plate" class="ctrl-select">
+                    <option value="theme">Del Tema</option>
+                    <option value="arcade-box">arcade-box</option>
+                    <option value="t8-blade">t8-blade</option>
+                    <option value="glass-pill">glass-pill</option>
+                    <option value="floating-clean">floating-clean</option>
+                    <option value="corner-ribbon">corner-ribbon</option>
+                    <option value="hex-plate">hex-plate</option>
+                    <option value="comic-skew">comic-skew</option>
+                    <option value="stacked-banner">stacked-banner</option>
+                    <option value="luxury-thin">luxury-thin</option>
+                </select>
+            </div>
+            <div class="ctrl-field">
+                <label>Header (Cabecera)</label>
+                <select id="ax-header" class="ctrl-select">
+                    <option value="theme">Del Tema</option>
+                    <option value="trapezoid">trapezoid</option>
+                    <option value="floating-pill">floating-pill</option>
+                    <option value="full-ribbon">full-ribbon</option>
+                    <option value="hex-crest">hex-crest</option>
+                    <option value="minimal-text">minimal-text</option>
+                    <option value="skew-tag">skew-tag</option>
+                    <option value="none">none</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="ctrl-section">
+        <div class="ctrl-section-title">Ajustes Milimétricos</div>
+        <div class="ctrl-grid-2">
+            <div class="ctrl-field">
+                <label>Texto Emblema VS</label>
+                <input type="text" id="in-emblem-text" class="ctrl-input" value="VS">
+            </div>
+            <div class="ctrl-field">
+                <label>Escala Emblema</label>
+                <div class="ctrl-range-row">
+                    <input type="range" id="in-emblem-scale" min="50" max="160" step="2" value="100">
+                    <span class="ctrl-range-val" id="in-emblem-scale-val">100%</span>
+                </div>
+            </div>
+            <div class="ctrl-field">
+                <label>Altura Placas (Bottom)</label>
+                <div class="ctrl-range-row">
+                    <input type="range" id="in-plate-bottom" min="30" max="420" step="2" value="158">
+                    <span class="ctrl-range-val" id="in-plate-bottom-val">158px</span>
+                </div>
+            </div>
+            <div class="ctrl-field">
+                <label>Ancho Placas</label>
+                <div class="ctrl-range-row">
+                    <input type="range" id="in-plate-width" min="520" max="880" step="10" value="790">
+                    <span class="ctrl-range-val" id="in-plate-width-val">790px</span>
+                </div>
+            </div>
+            <div class="ctrl-field">
+                <label>Escala Placas</label>
+                <div class="ctrl-range-row">
+                    <input type="range" id="in-plate-scale" min="70" max="125" step="1" value="100">
+                    <span class="ctrl-range-val" id="in-plate-scale-val">100%</span>
+                </div>
+            </div>
+            <div class="ctrl-field">
+                <label>Escala Nombres</label>
+                <div class="ctrl-range-row">
+                    <input type="range" id="in-name-scale" min="70" max="135" step="2" value="100">
+                    <span class="ctrl-range-val" id="in-name-scale-val">100%</span>
+                </div>
+            </div>
+            <div class="ctrl-field">
+                <label>Ancho Divisor (divW)</label>
+                <div class="ctrl-range-row">
+                    <input type="range" id="in-div-w" min="0" max="60" step="1" value="">
+                    <span class="ctrl-range-val" id="in-div-w-val">Tema</span>
+                </div>
+            </div>
+            <div class="ctrl-field">
+                <label>Inclinación Divisor (divTilt)</label>
+                <div class="ctrl-range-row">
+                    <input type="range" id="in-div-tilt" min="-18" max="18" step="0.5" value="">
+                    <span class="ctrl-range-val" id="in-div-tilt-val">Tema</span>
+                </div>
+            </div>
+        </div>
+        <div class="ctrl-grid-3 ctrl-subgroup">
+            <label class="custom-switch"><input type="checkbox" id="in-show-sponsor" checked><span class="small">Sponsor</span></label>
+            <label class="custom-switch"><input type="checkbox" id="in-show-char" checked><span class="small">Nombre del Personaje</span></label>
+            <label class="custom-switch"><input type="checkbox" id="in-show-score"><span class="small">Marcador</span></label>
+        </div>
+    </div>
+</div>

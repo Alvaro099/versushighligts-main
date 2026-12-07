@@ -28,7 +28,7 @@ GAMES = {
         'accent': '#dc2626',
         'char_folder': 'tekkenchar',
         'logo': '/static/logos/tekken8logo.png',
-        'default_design': 'valquiria-bg',
+        'default_design': 'valquiria-aurora',
         'team_size': 1,
         'roster': [
             "Kazuya", "Jin", "King", "Jun", "Paul", "Law", "Jack-8", "Lars",
@@ -46,7 +46,7 @@ GAMES = {
         'accent': '#eab308',
         'char_folder': 'sf6char',
         'logo': '/static/logos/sf6logo.png',
-        'default_design': 'valquiria-bg',
+        'default_design': 'valquiria-aurora',
         'team_size': 1,
         'roster': [
             "Ryu", "Chun Li", "Luke", "Jamie", "Guile", "Juri", "Kimberly",
@@ -63,7 +63,7 @@ GAMES = {
         'accent': '#84cc16',
         'char_folder': '2xkochar',
         'logo': '/static/logos/2xkologo.png',
-        'default_design': 'valquiria-bg',
+        'default_design': 'valquiria-aurora',
         'team_size': 2,
         'roster': [
             "Ahri", "Braum", "Darius", "Ekko", "Illaoi",
@@ -77,7 +77,7 @@ GAMES = {
         'accent': '#ef4444',
         'char_folder': 'strivechar',
         'logo': '/static/logos/ggstlogo.png',
-        'default_design': 'valquiria-bg',
+        'default_design': 'valquiria-aurora',
         'team_size': 1,
         'roster': [
             "Sol Badguy", "Ky Kiske", "May", "Axl Low", "Chipp Zanuff",
@@ -96,7 +96,7 @@ GAMES = {
         'accent': '#6366f1',
         'char_folder': '',
         'logo': '',
-        'default_design': 'valquiria-bg',
+        'default_design': 'valquiria-aurora',
         'team_size': 1,
         'is_custom': True,
         'roster': [],

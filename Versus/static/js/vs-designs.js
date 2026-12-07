@@ -1,16 +1,14 @@
 /**
- * VersusHighlights — Catálogo Curado de 20 Diseños VS
- * 10 mejores diseños base + 10 estilos nuevos diseñados para Canvas 2D (1920x1080).
- * Sin emojis en etiquetas ni nombres para una interfaz limpia de producción.
+ * VersusHighlights — Catálogo de 10 Estilos Nuevos VS (Canvas 2D 1920x1080)
+ * Además de los diseños custom creados/importados desde la interfaz.
  */
 (function (global) {
   'use strict';
 
   const VS_CATEGORIES = [
-    { id: 'all',       label: 'Todos (20)' },
+    { id: 'all',       label: 'Todos (10)' },
     { id: 'custom',    label: 'Mis Diseños' },
     { id: 'valquiria', label: 'Valquiria' },
-    { id: 'tekken',    label: 'Tekken & Majors' },
     { id: 'arcade',    label: 'Arcade' },
     { id: 'esports',   label: 'Esports Pro' },
     { id: 'anime',     label: 'Anime & Cyber' },
@@ -18,144 +16,6 @@
   ];
 
   const VS_DESIGNS = [
-    // =========================================================================
-    // 10 MEJORES DISEÑOS SELECCIONADOS
-    // =========================================================================
-    {
-      id: 'valquiria-bg', name: 'Valquiria Semanales', cat: 'valquiria', tier: 'EPIC',
-      desc: 'Diseño oficial oscuro de Valquiria E-Sports con fondo Valqui, acentos carmesí y placas T8.',
-      split: 'vertical', frame: 'minimal-line', divider: 'solid-glow', divAnim: 'pulse', divW: 6, divTilt: 0,
-      emblem: 'slash-bolt', embAnim: 'pulse', plate: 't8-blade', plateBottom: 158, header: 'full-ribbon',
-      pat: 'none', patOp: 0, wmOp: 0, ambient: 'energy-sparks', font: 'Montserrat', lightBg: false,
-      bgLeft:  'url(/static/VALQUIFONDO.jpg) center/cover no-repeat',
-      bgRight: 'url(/static/VALQUIFONDO.jpg) center/cover no-repeat',
-      p1: '#e8004e', p2: '#ff1a5e', accent: '#e8004e', divColor: '#e8004e',
-      plateBg: 'rgba(13, 4, 8, 0.90)', plateText: '#ffffff',
-      headerBg: '#e8004e', headerText: '#ffffff', frameColor: '#e8004e', frameAccent: '#ff1a5e',
-      swatch: 'linear-gradient(125deg, #0d0d0d, #2a0a0f 50%, #e8004e)'
-    },
-    {
-      id: 'valquiria-classic', name: 'Valquiria Clásico', cat: 'valquiria', tier: 'PRO',
-      desc: 'Estilo clásico original de VersusHighlights con fondo Valqui y overlay Barras.png bicolor.',
-      split: 'vertical', frame: 'none', divider: 'none', divAnim: 'static', divW: 0, divTilt: 0,
-      emblem: 'minimal-text', embAnim: 'none', plate: 'floating-clean', plateBottom: 110, header: 'minimal-text',
-      pat: 'none', patOp: 0, wmOp: 0, ambient: 'none', font: 'Uni Sans Heavy', lightBg: false,
-      useClassicBars: true,
-      bgLeft:  'url(/static/VALQUIFONDO.jpg) center/cover no-repeat',
-      bgRight: 'url(/static/VALQUIFONDO.jpg) center/cover no-repeat',
-      p1: '#ffffff', p2: '#ffffff', accent: '#e8004e', divColor: '#ffffff',
-      plateBg: 'rgba(10, 10, 16, 0.72)', plateText: '#ffffff',
-      headerBg: 'transparent', headerText: '#ffffff', frameColor: 'transparent', frameAccent: '#ffffff',
-      swatch: 'linear-gradient(90deg, #1a1020 0%, #ffffff 50%, #1a1020 100%)'
-    },
-    {
-      id: 't8-clash', name: 'Tekken 8 Heat Clash', cat: 'tekken', tier: 'EPIC',
-      desc: 'Naranja Heat vs. violeta eléctrico en grieta diagonal con haz de plasma y placas T8.',
-      split: 'diag-left', frame: 'cinematic-bars', divider: 'energy-beam', divAnim: 'scroll-down', divW: 14, divTilt: -8,
-      emblem: 'slash-bolt', embAnim: 'pulse', plate: 't8-blade', plateBottom: 168, header: 'trapezoid',
-      pat: 'diagonal', patOp: 14, wmOp: 14, ambient: 'energy-sparks', font: 'Barlow Condensed', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 36% 42%, rgba(255,115,20,0.75) 0%, rgba(145,22,8,0.78) 44%, #09070d 88%)',
-      bgRight: 'radial-gradient(circle at 64% 42%, rgba(124,58,237,0.78) 0%, rgba(28,36,125,0.78) 44%, #080914 88%)',
-      p1: '#ff7b1c', p2: '#8b5cf6', accent: '#ffbe26', divColor: '#ff9d1c',
-      plateBg: 'linear-gradient(180deg, rgba(24,20,32,0.95), rgba(10,8,15,0.98))', plateText: '#ffffff',
-      headerBg: 'linear-gradient(180deg, #1b1420, #0a080f)', headerText: '#ffffff', frameColor: '#07060a', frameAccent: '#ffae19',
-      swatch: 'linear-gradient(120deg, #ff5e1a 0%, #140b18 48%, #7c3aed 100%)'
-    },
-    {
-      id: 'twt-clean', name: 'TWT Broadcast Pro', cat: 'tekken', tier: 'PRO',
-      desc: 'Estilo de campeonato con carbono mate, marcas de agua de banderas y placas rojo/azul.',
-      split: 'vertical', frame: 'minimal-line', divider: 'solid-glow', divAnim: 'shimmer', divW: 4, divTilt: 0,
-      emblem: 'pill-tag', embAnim: 'none', plate: 'arcade-box', plateBottom: 148, header: 'trapezoid',
-      pat: 'diagonal', patOp: 8, wmOp: 26, ambient: 'shimmer-sweep', font: 'Barlow Condensed', lightBg: false,
-      bgLeft: 'linear-gradient(135deg, #2a0d17 0%, #10131c 56%, #080a10 100%)',
-      bgRight: 'linear-gradient(225deg, #0d1c36 0%, #10131c 56%, #080a10 100%)',
-      p1: '#f41f64', p2: '#2474f5', accent: '#f41f64', divColor: '#ffffff',
-      plateBg: 'rgba(13, 16, 25, 0.95)', plateText: '#ffffff',
-      headerBg: '#d41634', headerText: '#ffffff', frameColor: '#f41f64', frameAccent: '#ffffff',
-      swatch: 'linear-gradient(90deg, #4b0d20 0%, #10141f 50%, #0c234b 100%)'
-    },
-    {
-      id: 'mishima-ewgf', name: 'Mishima Electric EWGF', cat: 'tekken', tier: 'EPIC',
-      desc: 'Tormenta eléctrica nocturna, rayo central, placas hexagonales y núcleo hex VS.',
-      split: 'chevron', frame: 'cyber-corners', divider: 'lightning-crack', divAnim: 'scroll-down', divW: 24, divTilt: 0,
-      emblem: 'hex-core', embAnim: 'glitch', plate: 'hex-plate', plateBottom: 162, header: 'hex-crest',
-      pat: 'hex', patOp: 18, wmOp: 12, ambient: 'pulse-glow', font: 'Chakra Petch', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 38% 45%, #0284c7 0%, #091a3d 56%, #040814 100%)',
-      bgRight: 'radial-gradient(circle at 62% 45%, #2563eb 0%, #0d183b 56%, #040814 100%)',
-      p1: '#00e5ff', p2: '#388bff', accent: '#00e5ff', divColor: '#00e5ff',
-      plateBg: 'linear-gradient(180deg, rgba(8,18,40,0.95), rgba(4,8,20,0.98))', plateText: '#ffffff',
-      headerBg: '#081734', headerText: '#67e8f9', frameColor: '#00d4ff', frameAccent: '#388bff',
-      swatch: 'linear-gradient(90deg, #061b3a 0%, #00e5ff 50%, #0c2459 100%)'
-    },
-    {
-      id: 'evo-championship', name: 'EVO Finals Arena', cat: 'tekken', tier: 'EPIC',
-      desc: 'Atmósfera de estadio con reflectores, azul real vs. carmesí y corona dorada.',
-      split: 'radial-clash', frame: 'cinematic-bars', divider: 'scan-rail', divAnim: 'scroll-down', divW: 10, divTilt: 0,
-      emblem: 'winged', embAnim: 'pulse', plate: 'corner-ribbon', plateBottom: 146, header: 'trapezoid',
-      pat: 'diagonal', patOp: 10, wmOp: 20, ambient: 'spotlight-sway', font: 'Barlow Condensed', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 32% 35%, #0284c7 0%, #0e1a36 58%, #070a14 100%)',
-      bgRight: 'radial-gradient(circle at 68% 35%, #e11d48 0%, #2a0d1c 58%, #070a14 100%)',
-      p1: '#00b4ff', p2: '#ff2e55', accent: '#ffd75e', divColor: '#ffd75e',
-      plateBg: 'rgba(13, 17, 29, 0.94)', plateText: '#ffffff',
-      headerBg: '#13192b', headerText: '#ffd75e', frameColor: '#070910', frameAccent: '#ffd75e',
-      swatch: 'linear-gradient(90deg, #0284c7 0%, #ffd75e 50%, #e11d48 100%)'
-    },
-    {
-      id: 'arcade-pop', name: 'Arcade Pop Split', cat: 'arcade', tier: 'EPIC',
-      desc: 'Fondo amarillo arcade con íconos de botones, marco dentado y cinta X.',
-      split: 'vertical', frame: 'arcade-teeth', divider: 'x-tape', divAnim: 'scroll-down', divW: 28, divTilt: 0,
-      emblem: 'winged', embAnim: 'pulse', plate: 'arcade-box', plateBottom: 176, header: 'trapezoid',
-      pat: 'symbols', patOp: 22, wmOp: 0, ambient: 'none', font: 'Russo One', lightBg: true,
-      bgLeft: 'radial-gradient(circle at 50% 42%, #ffe03a 0%, #f5b800 68%, #d49200 100%)',
-      bgRight: 'radial-gradient(circle at 50% 42%, #ffe03a 0%, #f5b800 68%, #d49200 100%)',
-      p1: '#ff3b1f', p2: '#1d4ed8', accent: '#ffd400', divColor: '#ffffff',
-      plateBg: 'linear-gradient(180deg, rgba(16,15,14,0.96), rgba(6,6,8,0.98))', plateText: '#ffffff',
-      headerBg: '#0a0b10', headerText: '#ffffff', frameColor: '#0a0b10', frameAccent: '#ffffff',
-      swatch: 'linear-gradient(90deg, #f5b800 47%, #fff 47%, #fff 53%, #f5b800 53%)'
-    },
-    {
-      id: 'cyber-neon', name: 'Cyber Manga Neon', cat: 'anime', tier: 'EPIC',
-      desc: 'División diagonal magenta vs. cian anime, separador amarillo brillante y placas cyber.',
-      split: 'diag-left', frame: 'neon-tube', divider: 'energy-beam', divAnim: 'scroll-down', divW: 16, divTilt: -7,
-      emblem: 'winged', embAnim: 'glitch', plate: 'comic-skew', plateBottom: 170, header: 'trapezoid',
-      pat: 'halftone', patOp: 22, wmOp: 0, ambient: 'energy-sparks', font: 'Russo One', lightBg: false,
-      bgLeft: 'linear-gradient(135deg, #ff006e 0%, #9b0047 68%, #28041c 100%)',
-      bgRight: 'linear-gradient(225deg, #00d4ff 0%, #0058b8 68%, #07122e 100%)',
-      p1: '#ff006e', p2: '#00d4ff', accent: '#ffe600', divColor: '#ffe600',
-      plateBg: 'rgba(8, 6, 18, 0.95)', plateText: '#ffffff',
-      headerBg: '#0d071c', headerText: '#ffe600', frameColor: '#ffe600', frameAccent: '#00d4ff',
-      swatch: 'linear-gradient(125deg, #ff006e 0%, #ffe600 50%, #00d4ff 100%)'
-    },
-    {
-      id: 'portrait-cards', name: 'Player Spotlight Cards', cat: 'esports', tier: 'PRO',
-      desc: 'Tarjetas de estudio enmarcadas ideales para destacar fotos de jugadores o renders.',
-      split: 'framed-cards', frame: 'minimal-line', divider: 'hairline', divAnim: 'static', divW: 3, divTilt: 0,
-      emblem: 'pill-tag', embAnim: 'none', plate: 'glass-pill', plateBottom: 146, header: 'floating-pill',
-      pat: 'grid', patOp: 8, wmOp: 18, ambient: 'none', font: 'Barlow Condensed', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 35% 40%, rgba(255,92,40,0.36), #0c0f18 72%)',
-      bgRight: 'radial-gradient(circle at 65% 40%, rgba(59,130,246,0.38), #0c0f18 72%)',
-      p1: '#ff5c28', p2: '#3b82f6', accent: '#fbbf24', divColor: 'rgba(255,255,255,0.35)',
-      plateBg: 'rgba(13, 17, 28, 0.92)', plateText: '#ffffff',
-      headerBg: 'rgba(13, 17, 28, 0.95)', headerText: '#ffffff', frameColor: 'rgba(255,255,255,0.22)', frameAccent: '#3b82f6',
-      swatch: 'linear-gradient(135deg, #2b1a1c 0%, #0f1320 50%, #16233d 100%)'
-    },
-    {
-      id: 'glass-pro', name: 'Liquid Frosted Glass', cat: 'minimal', tier: 'PRO',
-      desc: 'Placas de cristal esmerilado sobre aurora pastel suave.',
-      split: 'vertical', frame: 'minimal-line', divider: 'hairline', divAnim: 'static', divW: 2, divTilt: 0,
-      emblem: 'pill-tag', embAnim: 'float', plate: 'glass-pill', plateBottom: 154, header: 'floating-pill',
-      pat: 'none', patOp: 0, wmOp: 12, ambient: 'pulse-glow', font: 'Montserrat', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 28% 35%, rgba(56,189,248,0.34), rgba(10,14,24,0.9) 70%)',
-      bgRight: 'radial-gradient(circle at 72% 35%, rgba(251,113,133,0.34), rgba(10,14,24,0.9) 70%)',
-      p1: '#38bdf8', p2: '#fb7185', accent: '#e2e8f0', divColor: 'rgba(255,255,255,0.32)',
-      plateBg: 'rgba(15, 22, 38, 0.66)', plateText: '#ffffff',
-      headerBg: 'rgba(15, 22, 38, 0.78)', headerText: '#ffffff', frameColor: 'rgba(255,255,255,0.2)', frameAccent: '#38bdf8',
-      swatch: 'linear-gradient(135deg, #0f2a3f 0%, #151b2b 50%, #3b1224 100%)'
-    },
-
-    // =========================================================================
-    // 10 ESTILOS NUEVOS
-    // =========================================================================
     {
       id: 'valquiria-aurora', name: 'Valquiria Aurora', cat: 'valquiria', tier: 'EPIC',
       desc: 'Evolución moderna de Valquiria: carmesí eléctrico vs. cian frío con tarjetas glass y aura radial.',
@@ -171,7 +31,7 @@
     },
     {
       id: 'sf6-metro-drive', name: 'Metro City Drive', cat: 'arcade', tier: 'EPIC',
-      desc: 'Choque urbano de Street Fighter 6 con graffiti naranja Drive vs. azul cian y puntos halftone.',
+      desc: 'Choque urbano con graffiti naranja Drive vs. azul cian y puntos halftone.',
       split: 'diag-right', frame: 'manga-ink', divider: 'energy-beam', divAnim: 'scroll-down', divW: 16, divTilt: 7,
       emblem: 'comic-burst', embAnim: 'pulse', plate: 'comic-skew', plateBottom: 166, header: 'skew-tag',
       pat: 'halftone', patOp: 20, wmOp: 8, ambient: 'energy-sparks', font: 'Anton', lightBg: false,

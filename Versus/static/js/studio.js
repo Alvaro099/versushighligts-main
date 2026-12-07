@@ -51,7 +51,7 @@
   const roster = game.roster || [];
 
   const state = {
-    design: defaultDesign.id || 'valquiria-bg',
+    design: defaultDesign.id || 'valquiria-aurora',
     bgMode: 'theme',
     customBgUrl: '',
     bgColor1: '#1e293b',

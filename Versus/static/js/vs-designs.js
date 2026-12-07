@@ -6,7 +6,7 @@
   'use strict';
 
   const VS_CATEGORIES = [
-    { id: 'all',       label: 'Todos (10)' },
+    { id: 'all',       label: 'Todos (13)' },
     { id: 'custom',    label: 'Mis Diseños' },
     { id: 'valquiria', label: 'Valquiria' },
     { id: 'arcade',    label: 'Arcade' },
@@ -28,6 +28,45 @@
       plateBg: 'rgba(10, 12, 22, 0.88)', plateText: '#ffffff',
       headerBg: 'rgba(14, 10, 22, 0.88)', headerText: '#ffffff', frameColor: '#e8004e', frameAccent: '#06b6d4',
       swatch: 'linear-gradient(125deg, #e8004e 0%, #120816 50%, #06b6d4 100%)'
+    },
+    {
+      id: 'valquiria-crimson-clash', name: 'Valquiria: Crimson Clash', cat: 'valquiria', tier: 'BRAND',
+      desc: 'Manual de marca Valquiria: carmesí #FF0050 vs. negro puro #000000, corte asimétrico, placas YouTube y Uni Sans Heavy.',
+      split: 'asymmetric-slash', frame: 'corner-slashes', divider: 'energy-beam', divAnim: 'pulse', divW: 10, divTilt: -6,
+      emblem: 'crossed-blades', embAnim: 'pulse', plate: 'yt-bold', plateBottom: 156, header: 'ribbon-tails',
+      pat: 'speedlines', patOp: 16, wmOp: 10, ambient: 'pulse-glow', postFx: 'rim-glow', font: 'Uni Sans Heavy', lightBg: false,
+      bgLeft: 'radial-gradient(circle at 32% 45%, #FF0050 0%, #7a0027 58%, #000000 100%)',
+      bgRight: 'radial-gradient(circle at 68% 45%, #282828 0%, #141414 58%, #000000 100%)',
+      p1: '#FF0050', p2: '#FFFFFF', accent: '#FF0050', divColor: '#FFFFFF',
+      plateBg: 'rgba(0, 0, 0, 0.94)', plateText: '#FFFFFF',
+      headerBg: '#FF0050', headerText: '#FFFFFF', frameColor: '#FF0050', frameAccent: '#FFFFFF',
+      swatch: 'linear-gradient(120deg, #FF0050 0%, #000000 55%, #282828 100%)'
+    },
+    {
+      id: 'valquiria-stealth-28', name: 'Valquiria: Stealth #28', cat: 'valquiria', tier: 'BRAND',
+      desc: 'Manual de marca Valquiria: carbón #282828 y negro #000000 con acentos #FF0050, HUD biselado y Bebas Neue.',
+      split: 'cinema-band', frame: 'chamfered-hud', divider: 'lightning-crack', divAnim: 'scroll-down', divW: 14, divTilt: 0,
+      emblem: 'versus-stacked', embAnim: 'pulse', plate: 'tag-duo', plateBottom: 150, header: 'corner-vod-tag',
+      pat: 'crosshatch', patOp: 16, wmOp: 8, ambient: 'shimmer-sweep', postFx: 'vignette-heavy', font: 'Bebas Neue', lightBg: false,
+      bgLeft: 'linear-gradient(135deg, #282828 0%, #141414 60%, #000000 100%)',
+      bgRight: 'linear-gradient(225deg, #282828 0%, #141414 60%, #000000 100%)',
+      p1: '#FF0050', p2: '#FFFFFF', accent: '#FF0050', divColor: '#FF0050',
+      plateBg: 'rgba(18, 18, 18, 0.96)', plateText: '#FFFFFF',
+      headerBg: '#000000', headerText: '#FFFFFF', frameColor: '#FF0050', frameAccent: '#282828',
+      swatch: 'linear-gradient(135deg, #282828 0%, #FF0050 50%, #000000 100%)'
+    },
+    {
+      id: 'valquiria-pure-white', name: 'Valquiria: Pure White', cat: 'valquiria', tier: 'BRAND',
+      desc: 'Manual de marca Valquiria: fondo blanco #FFFFFF con grieta central, escudo con cinta, placas tinta negra y Montserrat.',
+      split: 'shatter-crack', frame: 'minimal-line', divider: 'hairline', divAnim: 'static', divW: 4, divTilt: 0,
+      emblem: 'crest-ribbon', embAnim: 'none', plate: 'brush-ink', plateBottom: 152, header: 'split-duotone',
+      pat: 'diagonal', patOp: 8, wmOp: 10, ambient: 'none', postFx: 'speedlines-radial', font: 'Montserrat', lightBg: true,
+      bgLeft: 'radial-gradient(circle at 36% 42%, #FFFFFF 0%, #F2F2F2 62%, #E5E5E5 100%)',
+      bgRight: 'radial-gradient(circle at 64% 42%, #FFFFFF 0%, #F2F2F2 62%, #E5E5E5 100%)',
+      p1: '#FF0050', p2: '#000000', accent: '#FF0050', divColor: '#282828',
+      plateBg: '#000000', plateText: '#FFFFFF',
+      headerBg: '#000000', headerText: '#FFFFFF', frameColor: '#FF0050', frameAccent: '#000000',
+      swatch: 'linear-gradient(125deg, #FFFFFF 0%, #FF0050 50%, #000000 100%)'
     },
     {
       id: 'sf6-metro-drive', name: 'Metro City Drive', cat: 'arcade', tier: 'EPIC',

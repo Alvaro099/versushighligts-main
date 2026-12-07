@@ -41,8 +41,11 @@ export function loadImage(src) {
 export function loadSvg(svgText) {
   if (!svgText) return Promise.resolve(null);
   if (svgCache.has(svgText)) return svgCache.get(svgText);
+  const normalized = svgText.includes('xmlns=')
+    ? svgText
+    : svgText.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" ');
   const p = new Promise((resolve) => {
-    const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+    const blob = new Blob([normalized], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const im = new Image();
     im.onload = () => {

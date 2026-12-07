@@ -312,7 +312,6 @@
     gridEl.innerHTML = '';
     if (emptyEl) emptyEl.style.display = filtered.length ? 'none' : 'block';
 
-    const cardMeta = `${d.split} · ${d.plate} · ${d.font}`;
     filtered.forEach((d) => {
       const isActive = state.design === d.id;
       const card = document.createElement('button');

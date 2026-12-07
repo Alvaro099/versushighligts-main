@@ -450,15 +450,15 @@
   // DRAG-AND-DROP DIRECTO SOBRE EL CANVAS 2D
   // ===========================================================================
   const HIT_LABELS = {
-    'p1-char': '🧑 P1 Personaje',
-    'p2-char': '🧑 P2 Personaje',
-    'p1-char2': '🧑 P1 Secundario',
-    'p2-char2': '🧑 P2 Secundario',
-    'p1-plate': '🏷️ Placa P1 (Arrastra Y)',
-    'p2-plate': '🏷️ Placa P2 (Arrastra Y)',
-    'header': '🏆 Cabecera (Arrastra Y)',
-    'emblem': '⚔️ Emblema VS (Arrastra Y)',
-    'h2h': '📊 Head-to-Head (Arrastra Y)'
+    'p1-char': 'P1 Personaje',
+    'p2-char': 'P2 Personaje',
+    'p1-char2': 'P1 Secundario',
+    'p2-char2': 'P2 Secundario',
+    'p1-plate': 'Placa P1 (Arrastra Y)',
+    'p2-plate': 'Placa P2 (Arrastra Y)',
+    'header': 'Cabecera (Arrastra Y)',
+    'emblem': 'Emblema VS (Arrastra Y)',
+    'h2h': 'Historial H2H (Arrastra Y)'
   };
   const HIT_ORDER = ['emblem', 'header', 'h2h', 'p1-plate', 'p2-plate', 'p1-char', 'p2-char', 'p1-char2', 'p2-char2'];
 

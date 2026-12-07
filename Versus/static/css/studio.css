@@ -211,6 +211,10 @@
 }
 
 .studio-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     padding: 14px 8px;
     background: transparent;
     border: none;
@@ -221,6 +225,36 @@
     cursor: pointer;
     transition: all 0.2s ease;
     text-align: center;
+}
+
+.studio-tab-btn svg,
+.studio-btn svg,
+.ctrl-mini-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.ctrl-input[type="file"] {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+}
+
+.ctrl-input[type="file"]::file-selector-button {
+    background: rgba(30, 41, 59, 0.95);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-right: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.ctrl-input[type="file"]::file-selector-button:hover {
+    border-color: var(--accent-primary);
 }
 
 .studio-tab-btn:hover {
@@ -254,33 +288,50 @@
 .ctrl-section {
     background: rgba(15, 23, 42, 0.55);
     border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 16px;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.ctrl-section:last-child {
+    margin-bottom: 0;
 }
 
 .ctrl-section-title {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--text-primary);
-    margin-bottom: 12px;
+    margin-bottom: 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
+.ctrl-subgroup {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ctrl-switches-row {
+    margin-top: 14px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
 .ctrl-grid-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px 14px;
 }
 
 .ctrl-grid-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 8px 12px;
 }
 
 @media (max-width: 640px) {

@@ -25,3 +25,12 @@ Versus/static/thumbnails/
 # OS
 .DS_Store
 Thumbs.db
+
+# AI Agents / Harnesses
+.agent/
+.agents/
+.claude/
+.dsh/
+.gemini/
+.impeccable/
+PRODUCT.md

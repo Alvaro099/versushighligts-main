@@ -1,35 +1,28 @@
 /**
- * VersusHighlights — Catálogo de 43+ Diseños VS (adaptado de FGC Open Scorebars)
- * Cada diseño combina:
- *  - split:   vertical | diag-left | diag-right | chevron | horizon | framed-cards | radial-clash | triple-stripe | minimal-clean
- *  - frame:   arcade-teeth | cyber-corners | cinematic-bars | double-gold | hazard-tape | manga-ink | neon-tube | minimal-line | none
- *  - divider: x-tape | chevron-stream | hazard-scroll | energy-beam | lightning-crack | scan-rail | ticker-vs | solid-glow | hairline | none
- *  - emblem:  winged | diamond-shield | circle-ring | hex-core | comic-burst | pill-tag | monolith | slash-bolt | minimal-text | none
- *  - plate:   arcade-box | t8-blade | glass-pill | floating-clean | corner-ribbon | hex-plate | comic-skew | stacked-banner | luxury-thin
- *  - header:  trapezoid | floating-pill | full-ribbon | hex-crest | minimal-text | skew-tag | none
- *  - pat:     symbols | grid | halftone | diagonal | hex | chevrons | rings | stars | none
- *  - ambient: none | pulse-glow | shimmer-sweep | energy-sparks | spotlight-sway | scanline-crt
+ * VersusHighlights — Catálogo Curado de 20 Diseños VS
+ * 10 mejores diseños base + 10 estilos nuevos diseñados para Canvas 2D (1920x1080).
+ * Sin emojis en etiquetas ni nombres para una interfaz limpia de producción.
  */
 (function (global) {
   'use strict';
 
   const VS_CATEGORIES = [
-    { id: 'all',       label: 'Todos (43)' },
-    { id: 'valquiria', label: '⚡ Valquiria & Clásico' },
-    { id: 'tekken',    label: '🥊 Tekken & Majors' },
-    { id: 'arcade',    label: '🕹 Arcade' },
-    { id: 'esports',   label: '📺 Esports Pro' },
-    { id: 'anime',     label: '⚡ Anime & Cyber' },
-    { id: 'minimal',   label: '✨ Minimal & Glass' }
+    { id: 'all',       label: 'Todos (20)' },
+    { id: 'valquiria', label: 'Valquiria' },
+    { id: 'tekken',    label: 'Tekken & Majors' },
+    { id: 'arcade',    label: 'Arcade' },
+    { id: 'esports',   label: 'Esports Pro' },
+    { id: 'anime',     label: 'Anime & Cyber' },
+    { id: 'minimal',   label: 'Minimal & Glass' }
   ];
 
   const VS_DESIGNS = [
     // =========================================================================
-    // 0. VALQUIRIA E-SPORTS & CLÁSICO
+    // 10 MEJORES DISEÑOS SELECCIONADOS
     // =========================================================================
     {
-      id: 'valquiria-bg', name: '⚡ Valquiria Semanales', cat: 'valquiria', tier: 'EPIC',
-      desc: 'Diseño oficial oscuro de Valquiria E-Sports con fondo Valqui, acentos carmesí-rosa y placas T8.',
+      id: 'valquiria-bg', name: 'Valquiria Semanales', cat: 'valquiria', tier: 'EPIC',
+      desc: 'Diseño oficial oscuro de Valquiria E-Sports con fondo Valqui, acentos carmesí y placas T8.',
       split: 'vertical', frame: 'minimal-line', divider: 'solid-glow', divAnim: 'pulse', divW: 6, divTilt: 0,
       emblem: 'slash-bolt', embAnim: 'pulse', plate: 't8-blade', plateBottom: 158, header: 'full-ribbon',
       pat: 'none', patOp: 0, wmOp: 0, ambient: 'energy-sparks', font: 'Montserrat', lightBg: false,
@@ -41,7 +34,7 @@
       swatch: 'linear-gradient(125deg, #0d0d0d, #2a0a0f 50%, #e8004e)'
     },
     {
-      id: 'valquiria-classic', name: '★ Clásico Barras.png', cat: 'valquiria', tier: 'PRO',
+      id: 'valquiria-classic', name: 'Valquiria Clásico', cat: 'valquiria', tier: 'PRO',
       desc: 'Estilo clásico original de VersusHighlights con fondo Valqui y overlay Barras.png bicolor.',
       split: 'vertical', frame: 'none', divider: 'none', divAnim: 'static', divW: 0, divTilt: 0,
       emblem: 'minimal-text', embAnim: 'none', plate: 'floating-clean', plateBottom: 110, header: 'minimal-text',
@@ -54,120 +47,8 @@
       headerBg: 'transparent', headerText: '#ffffff', frameColor: 'transparent', frameAccent: '#ffffff',
       swatch: 'linear-gradient(90deg, #1a1020 0%, #ffffff 50%, #1a1020 100%)'
     },
-
-    // =========================================================================
-    // 1. ARCADE & POP (8 DESIGNS)
-    // =========================================================================
     {
-      id: 'arcade-pop', name: '★ Arcade Pop Split', cat: 'arcade', tier: 'EPIC',
-      desc: 'Fondo amarillo arcade con íconos de botones, marco dentado y cinta X.',
-      split: 'vertical', frame: 'arcade-teeth', divider: 'x-tape', divAnim: 'scroll-down', divW: 28, divTilt: 0,
-      emblem: 'winged', embAnim: 'pulse', plate: 'arcade-box', plateBottom: 176, header: 'trapezoid',
-      pat: 'symbols', patOp: 22, wmOp: 0, ambient: 'none', font: 'Russo One', lightBg: true,
-      bgLeft: 'radial-gradient(circle at 50% 42%, #ffe03a 0%, #f5b800 68%, #d49200 100%)',
-      bgRight: 'radial-gradient(circle at 50% 42%, #ffe03a 0%, #f5b800 68%, #d49200 100%)',
-      p1: '#ff3b1f', p2: '#1d4ed8', accent: '#ffd400', divColor: '#ffffff',
-      plateBg: 'linear-gradient(180deg, rgba(16,15,14,0.96), rgba(6,6,8,0.98))', plateText: '#ffffff',
-      headerBg: '#0a0b10', headerText: '#ffffff', frameColor: '#0a0b10', frameAccent: '#ffffff',
-      swatch: 'linear-gradient(90deg, #f5b800 47%, #fff 47%, #fff 53%, #f5b800 53%)'
-    },
-    {
-      id: 'retro-1997', name: 'Tekken 3 Arcade \'97', cat: 'arcade', tier: 'PRO',
-      desc: 'Tributo gabinete 1997: azul real y rojo con scanlines CRT, doble borde dorado y escudo diamante.',
-      split: 'vertical', frame: 'double-gold', divider: 'solid-glow', divAnim: 'shimmer', divW: 8, divTilt: 0,
-      emblem: 'diamond-shield', embAnim: 'pulse', plate: 'arcade-box', plateBottom: 158, header: 'full-ribbon',
-      pat: 'grid', patOp: 16, wmOp: 10, ambient: 'scanline-crt', font: 'Orbitron', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 42% 45%, #2563eb 0%, #172554 62%, #070d24 100%)',
-      bgRight: 'radial-gradient(circle at 58% 45%, #dc2626 0%, #7f1d1d 62%, #1d0606 100%)',
-      p1: '#facc15', p2: '#facc15', accent: '#fde047', divColor: '#facc15',
-      plateBg: 'linear-gradient(180deg, rgba(16,32,84,0.95), rgba(7,12,32,0.98))', plateText: '#ffffff',
-      headerBg: '#991b1b', headerText: '#fde047', frameColor: '#facc15', frameAccent: '#ffffff',
-      swatch: 'linear-gradient(90deg, #1d4ed8 0%, #facc15 50%, #b91c1c 100%)'
-    },
-    {
-      id: 'comic-bam', name: 'Manga Impact Pop', cat: 'arcade', tier: 'EPIC',
-      desc: 'Marco de tinta cómic, puntos halftone, división diagonal, explosión VS y placas inclinadas.',
-      split: 'diag-left', frame: 'manga-ink', divider: 'hazard-scroll', divAnim: 'scroll-up', divW: 22, divTilt: -7,
-      emblem: 'comic-burst', embAnim: 'pulse', plate: 'comic-skew', plateBottom: 170, header: 'skew-tag',
-      pat: 'halftone', patOp: 26, wmOp: 0, ambient: 'energy-sparks', font: 'Anton', lightBg: true,
-      bgLeft: 'linear-gradient(135deg, #ff2a55 0%, #ff6b00 100%)',
-      bgRight: 'linear-gradient(225deg, #00d4ff 0%, #2563eb 100%)',
-      p1: '#ffe600', p2: '#ffe600', accent: '#ffe600', divColor: '#0a0a0f',
-      plateBg: '#0b0b12', plateText: '#ffffff',
-      headerBg: '#ffe600', headerText: '#0a0a0f', frameColor: '#09090d', frameAccent: '#ffffff',
-      swatch: 'linear-gradient(120deg, #ff2a55 46%, #ffe600 46%, #ffe600 54%, #00d4ff 54%)'
-    },
-    {
-      id: 'street-graffiti', name: 'Metro Street Paint', cat: 'arcade', tier: 'EPIC',
-      desc: 'Choque diagonal rosa neón vs. lima ácido con separador de flechas chevron.',
-      split: 'diag-right', frame: 'hazard-tape', divider: 'chevron-stream', divAnim: 'scroll-down', divW: 26, divTilt: 7,
-      emblem: 'slash-bolt', embAnim: 'float', plate: 'comic-skew', plateBottom: 164, header: 'skew-tag',
-      pat: 'diagonal', patOp: 18, wmOp: 8, ambient: 'pulse-glow', font: 'Teko', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 34% 40%, #ff007f 0%, #6b0038 66%, #14030e 100%)',
-      bgRight: 'radial-gradient(circle at 66% 40%, #84cc16 0%, #1e4d12 66%, #071408 100%)',
-      p1: '#ff2e93', p2: '#a3e635', accent: '#fde047', divColor: '#a3e635',
-      plateBg: 'rgba(11, 10, 18, 0.95)', plateText: '#ffffff',
-      headerBg: '#120d1c', headerText: '#a3e635', frameColor: '#111118', frameAccent: '#a3e635',
-      swatch: 'linear-gradient(125deg, #ff007f 0%, #14030e 48%, #84cc16 100%)'
-    },
-    {
-      id: 'gold-coin', name: 'Insert Coin Gold', cat: 'arcade', tier: 'PRO',
-      desc: 'Obsidiana y oro de ficha arcade con ticker vertical VS.',
-      split: 'vertical', frame: 'arcade-teeth', divider: 'ticker-vs', divAnim: 'scroll-up', divW: 34, divTilt: 0,
-      emblem: 'hex-core', embAnim: 'pulse', plate: 'arcade-box', plateBottom: 170, header: 'trapezoid',
-      pat: 'stars', patOp: 18, wmOp: 10, ambient: 'shimmer-sweep', font: 'Russo One', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 38% 45%, #4a3710 0%, #151109 68%, #070604 100%)',
-      bgRight: 'radial-gradient(circle at 62% 45%, #4a3710 0%, #151109 68%, #070604 100%)',
-      p1: '#fbbf24', p2: '#f59e0b', accent: '#fde047', divColor: '#fbbf24',
-      plateBg: 'linear-gradient(180deg, #19150c, #090805)', plateText: '#fffbeb',
-      headerBg: '#171309', headerText: '#fde047', frameColor: '#080705', frameAccent: '#fbbf24',
-      swatch: 'linear-gradient(90deg, #18130a 0%, #fbbf24 50%, #18130a 100%)'
-    },
-    {
-      id: 'neogeo-clash', name: 'Neo Classic \'94', cat: 'arcade', tier: 'SIMPLE',
-      desc: 'Diseño retro limpio rojo vs. azul real sin distracciones.',
-      split: 'vertical', frame: 'minimal-line', divider: 'hairline', divAnim: 'static', divW: 4, divTilt: 0,
-      emblem: 'pill-tag', embAnim: 'none', plate: 'floating-clean', plateBottom: 140, header: 'full-ribbon',
-      pat: 'none', patOp: 0, wmOp: 0, ambient: 'none', font: 'Oswald', lightBg: false,
-      bgLeft: 'linear-gradient(180deg, #b91c1c 0%, #450a0a 100%)',
-      bgRight: 'linear-gradient(180deg, #1d4ed8 0%, #172554 100%)',
-      p1: '#ef4444', p2: '#3b82f6', accent: '#ffffff', divColor: '#ffffff',
-      plateBg: 'rgba(8, 10, 16, 0.92)', plateText: '#ffffff',
-      headerBg: '#090b10', headerText: '#ffffff', frameColor: '#ffffff', frameAccent: '#ffffff',
-      swatch: 'linear-gradient(90deg, #b91c1c 50%, #1d4ed8 50%)'
-    },
-    {
-      id: 'pixel-grid', name: 'Synthwave Laser 80s', cat: 'arcade', tier: 'EPIC',
-      desc: 'Atardecer magenta vs. cian láser con grilla, borde neón y riel de escaneo.',
-      split: 'horizon', frame: 'neon-tube', divider: 'scan-rail', divAnim: 'scroll-down', divW: 12, divTilt: 0,
-      emblem: 'circle-ring', embAnim: 'spin-ring', plate: 'glass-pill', plateBottom: 154, header: 'floating-pill',
-      pat: 'grid', patOp: 24, wmOp: 0, ambient: 'scanline-crt', font: 'Orbitron', lightBg: false,
-      bgLeft: 'linear-gradient(160deg, #2d0647 0%, #9d174d 58%, #f43f5e 100%)',
-      bgRight: 'linear-gradient(200deg, #061c3d 0%, #0284c7 58%, #22d3ee 100%)',
-      p1: '#f472b6', p2: '#22d3ee', accent: '#f0abfc', divColor: '#22d3ee',
-      plateBg: 'rgba(13, 8, 28, 0.84)', plateText: '#ffffff',
-      headerBg: 'rgba(18, 8, 36, 0.92)', headerText: '#f0abfc', frameColor: '#f472b6', frameAccent: '#22d3ee',
-      swatch: 'linear-gradient(135deg, #f43f5e 0%, #2d0647 50%, #22d3ee 100%)'
-    },
-    {
-      id: 'candy-pop', name: 'Hyper Pop Citrus', cat: 'arcade', tier: 'PRO',
-      desc: 'Mandarina vibrante vs. menta eléctrico con franjas blancas limpias.',
-      split: 'vertical', frame: 'arcade-teeth', divider: 'chevron-stream', divAnim: 'scroll-up', divW: 26, divTilt: 0,
-      emblem: 'winged', embAnim: 'float', plate: 'arcade-box', plateBottom: 172, header: 'floating-pill',
-      pat: 'rings', patOp: 22, wmOp: 0, ambient: 'none', font: 'Bebas Neue', lightBg: true,
-      bgLeft: 'radial-gradient(circle at 46% 42%, #ff9a1f 0%, #f97316 70%, #c2410c 100%)',
-      bgRight: 'radial-gradient(circle at 54% 42%, #2dd4bf 0%, #0d9488 70%, #115e59 100%)',
-      p1: '#ff6b00', p2: '#14b8a6', accent: '#ffffff', divColor: '#ffffff',
-      plateBg: 'rgba(12, 14, 20, 0.96)', plateText: '#ffffff',
-      headerBg: '#0c0e14', headerText: '#ffffff', frameColor: '#0c0e14', frameAccent: '#ffffff',
-      swatch: 'linear-gradient(90deg, #f97316 48%, #fff 48%, #fff 52%, #14b8a6 52%)'
-    },
-
-    // =========================================================================
-    // 2. TEKKEN & FGC MAJORS (10 DESIGNS)
-    // =========================================================================
-    {
-      id: 't8-clash', name: '★ Tekken 8 Heat Clash', cat: 'tekken', tier: 'EPIC',
+      id: 't8-clash', name: 'Tekken 8 Heat Clash', cat: 'tekken', tier: 'EPIC',
       desc: 'Naranja Heat vs. violeta eléctrico en grieta diagonal con haz de plasma y placas T8.',
       split: 'diag-left', frame: 'cinematic-bars', divider: 'energy-beam', divAnim: 'scroll-down', divW: 14, divTilt: -8,
       emblem: 'slash-bolt', embAnim: 'pulse', plate: 't8-blade', plateBottom: 168, header: 'trapezoid',
@@ -180,8 +61,8 @@
       swatch: 'linear-gradient(120deg, #ff5e1a 0%, #140b18 48%, #7c3aed 100%)'
     },
     {
-      id: 'twt-clean', name: '★ TWT Broadcast Pro', cat: 'tekken', tier: 'PRO',
-      desc: 'Estilo oficial de campeonato con carbono mate, marcas de agua de banderas y placas rojo/azul.',
+      id: 'twt-clean', name: 'TWT Broadcast Pro', cat: 'tekken', tier: 'PRO',
+      desc: 'Estilo de campeonato con carbono mate, marcas de agua de banderas y placas rojo/azul.',
       split: 'vertical', frame: 'minimal-line', divider: 'solid-glow', divAnim: 'shimmer', divW: 4, divTilt: 0,
       emblem: 'pill-tag', embAnim: 'none', plate: 'arcade-box', plateBottom: 148, header: 'trapezoid',
       pat: 'diagonal', patOp: 8, wmOp: 26, ambient: 'shimmer-sweep', font: 'Barlow Condensed', lightBg: false,
@@ -206,32 +87,6 @@
       swatch: 'linear-gradient(90deg, #061b3a 0%, #00e5ff 50%, #0c2459 100%)'
     },
     {
-      id: 'devil-gene', name: 'Devil Gene Inferno', cat: 'tekken', tier: 'EPIC',
-      desc: 'Obsidiana dividida por fuego infernal carmesí vs. amatista oscuro.',
-      split: 'diag-right', frame: 'cinematic-bars', divider: 'energy-beam', divAnim: 'scroll-up', divW: 16, divTilt: 8,
-      emblem: 'slash-bolt', embAnim: 'pulse', plate: 't8-blade', plateBottom: 166, header: 'trapezoid',
-      pat: 'chevrons', patOp: 16, wmOp: 12, ambient: 'energy-sparks', font: 'Teko', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 36% 44%, #be123c 0%, #3b0414 55%, #070204 95%)',
-      bgRight: 'radial-gradient(circle at 64% 44%, #9333ea 0%, #2b0642 55%, #07020a 95%)',
-      p1: '#ff1744', p2: '#d500f9', accent: '#ff1744', divColor: '#ff1744',
-      plateBg: 'linear-gradient(180deg, rgba(22,6,12,0.96), rgba(8,2,5,0.98))', plateText: '#ffffff',
-      headerBg: '#25040d', headerText: '#ff6b8b', frameColor: '#060103', frameAccent: '#ff1744',
-      swatch: 'linear-gradient(125deg, #be123c 0%, #090206 50%, #9333ea 100%)'
-    },
-    {
-      id: 'iron-fist-gold', name: 'King of Iron Fist Gold', cat: 'tekken', tier: 'PRO',
-      desc: 'Obsidiana de campeonato y filigrana dorada con doble marco de lujo.',
-      split: 'vertical', frame: 'double-gold', divider: 'solid-glow', divAnim: 'shimmer', divW: 6, divTilt: 0,
-      emblem: 'diamond-shield', embAnim: 'pulse', plate: 't8-blade', plateBottom: 160, header: 'hex-crest',
-      pat: 'hex', patOp: 12, wmOp: 18, ambient: 'shimmer-sweep', font: 'Barlow Condensed', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 35% 42%, #594112 0%, #18130a 60%, #080705 100%)',
-      bgRight: 'radial-gradient(circle at 65% 42%, #594112 0%, #18130a 60%, #080705 100%)',
-      p1: '#f3c652', p2: '#e8c25a', accent: '#fde047', divColor: '#f3c652',
-      plateBg: 'linear-gradient(180deg, rgba(24,20,14,0.96), rgba(10,8,6,0.98))', plateText: '#ffffff',
-      headerBg: '#1b160d', headerText: '#fde047', frameColor: '#e8c25a', frameAccent: '#fff1a8',
-      swatch: 'linear-gradient(90deg, #1b160d 0%, #f3c652 50%, #1b160d 100%)'
-    },
-    {
       id: 'evo-championship', name: 'EVO Finals Arena', cat: 'tekken', tier: 'EPIC',
       desc: 'Atmósfera de estadio con reflectores, azul real vs. carmesí y corona dorada.',
       split: 'radial-clash', frame: 'cinematic-bars', divider: 'scan-rail', divAnim: 'scroll-down', divW: 10, divTilt: 0,
@@ -245,171 +100,20 @@
       swatch: 'linear-gradient(90deg, #0284c7 0%, #ffd75e 50%, #e11d48 100%)'
     },
     {
-      id: 'ewc-riyadh', name: 'Esports World Cup', cat: 'tekken', tier: 'PRO',
-      desc: 'Obsidiana mate contrastando oro líquido (P1) vs. esmeralda (P2).',
-      split: 'vertical', frame: 'double-gold', divider: 'hairline', divAnim: 'shimmer', divW: 4, divTilt: 0,
-      emblem: 'diamond-shield', embAnim: 'none', plate: 'luxury-thin', plateBottom: 150, header: 'trapezoid',
-      pat: 'hex', patOp: 10, wmOp: 22, ambient: 'shimmer-sweep', font: 'Montserrat', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 35% 44%, rgba(229,193,88,0.38) 0%, #12110d 62%, #070706 100%)',
-      bgRight: 'radial-gradient(circle at 65% 44%, rgba(16,185,129,0.38) 0%, #0b1713 62%, #060908 100%)',
-      p1: '#e5c158', p2: '#10b981', accent: '#f3d273', divColor: '#e5c158',
-      plateBg: 'rgba(12, 12, 11, 0.94)', plateText: '#ffffff',
-      headerBg: '#18150d', headerText: '#f3d273', frameColor: '#e5c158', frameAccent: '#10b981',
-      swatch: 'linear-gradient(90deg, #e5c158 0%, #0d0d0b 50%, #10b981 100%)'
+      id: 'arcade-pop', name: 'Arcade Pop Split', cat: 'arcade', tier: 'EPIC',
+      desc: 'Fondo amarillo arcade con íconos de botones, marco dentado y cinta X.',
+      split: 'vertical', frame: 'arcade-teeth', divider: 'x-tape', divAnim: 'scroll-down', divW: 28, divTilt: 0,
+      emblem: 'winged', embAnim: 'pulse', plate: 'arcade-box', plateBottom: 176, header: 'trapezoid',
+      pat: 'symbols', patOp: 22, wmOp: 0, ambient: 'none', font: 'Russo One', lightBg: true,
+      bgLeft: 'radial-gradient(circle at 50% 42%, #ffe03a 0%, #f5b800 68%, #d49200 100%)',
+      bgRight: 'radial-gradient(circle at 50% 42%, #ffe03a 0%, #f5b800 68%, #d49200 100%)',
+      p1: '#ff3b1f', p2: '#1d4ed8', accent: '#ffd400', divColor: '#ffffff',
+      plateBg: 'linear-gradient(180deg, rgba(16,15,14,0.96), rgba(6,6,8,0.98))', plateText: '#ffffff',
+      headerBg: '#0a0b10', headerText: '#ffffff', frameColor: '#0a0b10', frameAccent: '#ffffff',
+      swatch: 'linear-gradient(90deg, #f5b800 47%, #fff 47%, #fff 53%, #f5b800 53%)'
     },
     {
-      id: 'kazama-sanctuary', name: 'Kazama Sanctuary Light', cat: 'tekken', tier: 'PRO',
-      desc: 'Estética luminosa alabastro perla y azul celestial con tarjetas glass.',
-      split: 'vertical', frame: 'minimal-line', divider: 'solid-glow', divAnim: 'pulse', divW: 4, divTilt: 0,
-      emblem: 'circle-ring', embAnim: 'float', plate: 'glass-pill', plateBottom: 152, header: 'floating-pill',
-      pat: 'rings', patOp: 14, wmOp: 12, ambient: 'pulse-glow', font: 'Exo 2', lightBg: true,
-      bgLeft: 'radial-gradient(circle at 36% 40%, #ffffff 0%, #dbeafe 58%, #93c5fd 100%)',
-      bgRight: 'radial-gradient(circle at 64% 40%, #ffffff 0%, #e0e7ff 58%, #a5b4fc 100%)',
-      p1: '#0284c7', p2: '#4f46e5', accent: '#0284c7', divColor: '#38bdf8',
-      plateBg: 'rgba(255, 255, 255, 0.88)', plateText: '#0f172a',
-      headerBg: 'rgba(255, 255, 255, 0.94)', headerText: '#0f172a', frameColor: '#0284c7', frameAccent: '#6366f1',
-      swatch: 'linear-gradient(90deg, #bae6fd 0%, #ffffff 50%, #c7d2fe 100%)'
-    },
-    {
-      id: 'yakushima-jade', name: 'Yakushima Ancient Jade', cat: 'tekken', tier: 'PRO',
-      desc: 'Jade bosque esmeralda y oro antiguo con placas hexagonales.',
-      split: 'chevron', frame: 'double-gold', divider: 'solid-glow', divAnim: 'shimmer', divW: 6, divTilt: 0,
-      emblem: 'hex-core', embAnim: 'float', plate: 'hex-plate', plateBottom: 158, header: 'hex-crest',
-      pat: 'hex', patOp: 16, wmOp: 16, ambient: 'pulse-glow', font: 'Barlow Condensed', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 38% 44%, #059669 0%, #072920 60%, #03110d 100%)',
-      bgRight: 'radial-gradient(circle at 62% 44%, #0d9488 0%, #072826 60%, #03110f 100%)',
-      p1: '#10b981', p2: '#14b8a6', accent: '#eab308', divColor: '#d4af37',
-      plateBg: 'rgba(6, 24, 20, 0.95)', plateText: '#ecfdf5',
-      headerBg: '#09241e', headerText: '#eab308', frameColor: '#d4af37', frameAccent: '#10b981',
-      swatch: 'linear-gradient(90deg, #059669 0%, #d4af37 50%, #0f766e 100%)'
-    },
-    {
-      id: 'reina-voltage', name: 'Reina Purple Voltage', cat: 'tekken', tier: 'EPIC',
-      desc: 'Violeta eléctrico y magenta agresivo con grieta de relámpago.',
-      split: 'diag-right', frame: 'neon-tube', divider: 'lightning-crack', divAnim: 'scroll-up', divW: 22, divTilt: 7,
-      emblem: 'slash-bolt', embAnim: 'glitch', plate: 'comic-skew', plateBottom: 164, header: 'skew-tag',
-      pat: 'chevrons', patOp: 16, wmOp: 10, ambient: 'energy-sparks', font: 'Chakra Petch', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 36% 44%, #c026d3 0%, #3b0764 58%, #0b0314 100%)',
-      bgRight: 'radial-gradient(circle at 64% 44%, #7c3aed 0%, #2e1065 58%, #090314 100%)',
-      p1: '#e879f9', p2: '#a855f7', accent: '#f0abfc', divColor: '#f0abfc',
-      plateBg: 'rgba(18, 6, 30, 0.96)', plateText: '#ffffff',
-      headerBg: '#24083a', headerText: '#f0abfc', frameColor: '#d946ef', frameAccent: '#a855f7',
-      swatch: 'linear-gradient(125deg, #c026d3 0%, #140522 50%, #7c3aed 100%)'
-    },
-
-    // =========================================================================
-    // 3. ESPORTS BROADCAST PRO (8 DESIGNS)
-    // =========================================================================
-    {
-      id: 'portrait-cards', name: '★ Player Spotlight Cards', cat: 'esports', tier: 'PRO',
-      desc: 'Tarjetas de estudio enmarcadas ideales para destacar fotos de jugadores o renders.',
-      split: 'framed-cards', frame: 'minimal-line', divider: 'hairline', divAnim: 'static', divW: 3, divTilt: 0,
-      emblem: 'pill-tag', embAnim: 'none', plate: 'glass-pill', plateBottom: 146, header: 'floating-pill',
-      pat: 'grid', patOp: 8, wmOp: 18, ambient: 'none', font: 'Barlow Condensed', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 35% 40%, rgba(255,92,40,0.36), #0c0f18 72%)',
-      bgRight: 'radial-gradient(circle at 65% 40%, rgba(59,130,246,0.38), #0c0f18 72%)',
-      p1: '#ff5c28', p2: '#3b82f6', accent: '#fbbf24', divColor: 'rgba(255,255,255,0.35)',
-      plateBg: 'rgba(13, 17, 28, 0.92)', plateText: '#ffffff',
-      headerBg: 'rgba(13, 17, 28, 0.95)', headerText: '#ffffff', frameColor: 'rgba(255,255,255,0.22)', frameAccent: '#3b82f6',
-      swatch: 'linear-gradient(135deg, #2b1a1c 0%, #0f1320 50%, #16233d 100%)'
-    },
-    {
-      id: 'tv-prime-white', name: 'Prime Broadcast White', cat: 'esports', tier: 'SIMPLE',
-      desc: 'Broadcast blanco diurno con rojo carmesí y azul — limpio y de altísima legibilidad.',
-      split: 'vertical', frame: 'minimal-line', divider: 'hairline', divAnim: 'static', divW: 4, divTilt: 0,
-      emblem: 'pill-tag', embAnim: 'none', plate: 'floating-clean', plateBottom: 142, header: 'full-ribbon',
-      pat: 'none', patOp: 0, wmOp: 8, ambient: 'none', font: 'Oswald', lightBg: true,
-      bgLeft: 'linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%)',
-      bgRight: 'linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%)',
-      p1: '#dc2626', p2: '#1d4ed8', accent: '#dc2626', divColor: '#cbd5e1',
-      plateBg: '#ffffff', plateText: '#0f172a',
-      headerBg: '#b91c1c', headerText: '#ffffff', frameColor: '#dc2626', frameAccent: '#0f172a',
-      swatch: 'linear-gradient(90deg, #f8fafc 0%, #dc2626 50%, #e2e8f0 100%)'
-    },
-    {
-      id: 'esports-navy', name: 'Major Finals Navy', cat: 'esports', tier: 'PRO',
-      desc: 'Producción clásica azul marino con acentos naranja vs. cian.',
-      split: 'vertical', frame: 'cyber-corners', divider: 'scan-rail', divAnim: 'scroll-down', divW: 10, divTilt: 0,
-      emblem: 'diamond-shield', embAnim: 'none', plate: 'corner-ribbon', plateBottom: 152, header: 'full-ribbon',
-      pat: 'grid', patOp: 10, wmOp: 16, ambient: 'shimmer-sweep', font: 'Barlow Condensed', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 36% 42%, #1e3a5f 0%, #0f172a 66%, #070b14 100%)',
-      bgRight: 'radial-gradient(circle at 64% 42%, #1e3a5f 0%, #0f172a 66%, #070b14 100%)',
-      p1: '#f97316', p2: '#06b6d4', accent: '#38bdf8', divColor: '#38bdf8',
-      plateBg: 'rgba(15, 23, 42, 0.95)', plateText: '#ffffff',
-      headerBg: '#0f172a', headerText: '#ffffff', frameColor: '#38bdf8', frameAccent: '#f97316',
-      swatch: 'linear-gradient(90deg, #1e3a5f 0%, #f97316 49%, #06b6d4 51%, #0f172a 100%)'
-    },
-    {
-      id: 'carbon-stealth', name: 'Stealth Carbon Matte', cat: 'esports', tier: 'SIMPLE',
-      desc: 'Carbono negro mate con filo carmesí ultrafino y cero distracciones.',
-      split: 'minimal-clean', frame: 'none', divider: 'hairline', divAnim: 'static', divW: 2, divTilt: 0,
-      emblem: 'minimal-text', embAnim: 'none', plate: 'luxury-thin', plateBottom: 138, header: 'minimal-text',
-      pat: 'diagonal', patOp: 6, wmOp: 14, ambient: 'none', font: 'Chakra Petch', lightBg: false,
-      bgLeft: 'linear-gradient(180deg, #16181f 0%, #090a0e 100%)',
-      bgRight: 'linear-gradient(180deg, #16181f 0%, #090a0e 100%)',
-      p1: '#ef4444', p2: '#ef4444', accent: '#ef4444', divColor: 'rgba(255,255,255,0.22)',
-      plateBg: 'rgba(12, 13, 18, 0.94)', plateText: '#f8fafc',
-      headerBg: 'transparent', headerText: '#ffffff', frameColor: 'transparent', frameAccent: '#ef4444',
-      swatch: 'linear-gradient(90deg, #14161d 0%, #ef4444 50%, #0a0b0f 100%)'
-    },
-    {
-      id: 'champion-ring', name: 'Championship Octagon', cat: 'esports', tier: 'EPIC',
-      desc: 'Estética industrial de jaula de acero con anillo segmentado VS y detalles ámbar.',
-      split: 'chevron', frame: 'hazard-tape', divider: 'hazard-scroll', divAnim: 'scroll-down', divW: 22, divTilt: 0,
-      emblem: 'circle-ring', embAnim: 'spin-ring', plate: 'hex-plate', plateBottom: 162, header: 'trapezoid',
-      pat: 'hex', patOp: 16, wmOp: 10, ambient: 'spotlight-sway', font: 'Black Ops One', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 38% 42%, #44403c 0%, #1c1917 62%, #0c0a09 100%)',
-      bgRight: 'radial-gradient(circle at 62% 42%, #3f3f46 0%, #18181b 62%, #09090b 100%)',
-      p1: '#f59e0b', p2: '#f97316', accent: '#fbbf24', divColor: '#f59e0b',
-      plateBg: 'rgba(24, 24, 27, 0.96)', plateText: '#ffffff',
-      headerBg: '#1c1917', headerText: '#fbbf24', frameColor: '#27272a', frameAccent: '#f59e0b',
-      swatch: 'linear-gradient(90deg, #3f3f46 0%, #f59e0b 50%, #18181b 100%)'
-    },
-    {
-      id: 'motorsport-f1', name: 'Grand Prix Telemetry', cat: 'esports', tier: 'PRO',
-      desc: 'Livery de carreras con triple franja, ticker VS y etiquetas inclinadas.',
-      split: 'triple-stripe', frame: 'cinematic-bars', divider: 'ticker-vs', divAnim: 'scroll-down', divW: 32, divTilt: -6,
-      emblem: 'pill-tag', embAnim: 'none', plate: 't8-blade', plateBottom: 158, header: 'skew-tag',
-      pat: 'diagonal', patOp: 12, wmOp: 14, ambient: 'shimmer-sweep', font: 'Exo 2', lightBg: false,
-      bgLeft: 'linear-gradient(125deg, #111827 0%, #1f2937 52%, #991b1b 100%)',
-      bgRight: 'linear-gradient(235deg, #111827 0%, #1f2937 52%, #0369a1 100%)',
-      p1: '#ef4444', p2: '#0ea5e9', accent: '#ffffff', divColor: '#ef4444',
-      plateBg: 'rgba(10, 14, 22, 0.96)', plateText: '#ffffff',
-      headerBg: '#dc2626', headerText: '#ffffff', frameColor: '#090c12', frameAccent: '#ffffff',
-      swatch: 'linear-gradient(115deg, #991b1b 0%, #111827 50%, #0369a1 100%)'
-    },
-    {
-      id: 'arena-spotlight', name: 'Live Stage Spotlights', cat: 'esports', tier: 'EPIC',
-      desc: 'Escenario oscuro de Gran Final iluminado por dos reflectores y VS monolítico.',
-      split: 'horizon', frame: 'cinematic-bars', divider: 'none', divAnim: 'static', divW: 0, divTilt: 0,
-      emblem: 'monolith', embAnim: 'pulse', plate: 'stacked-banner', plateBottom: 140, header: 'minimal-text',
-      pat: 'none', patOp: 0, wmOp: 18, ambient: 'spotlight-sway', font: 'Bebas Neue', lightBg: false,
-      bgLeft: 'radial-gradient(ellipse at 30% 15%, rgba(56,189,248,0.45) 0%, #0a0e18 65%, #04060a 100%)',
-      bgRight: 'radial-gradient(ellipse at 70% 15%, rgba(244,63,94,0.45) 0%, #0a0e18 65%, #04060a 100%)',
-      p1: '#38bdf8', p2: '#f43f5e', accent: '#ffffff', divColor: 'transparent',
-      plateBg: 'rgba(8, 10, 18, 0.9)', plateText: '#ffffff',
-      headerBg: 'transparent', headerText: '#ffffff', frameColor: '#05060a', frameAccent: '#38bdf8',
-      swatch: 'linear-gradient(90deg, #0b1628 0%, #38bdf8 50%, #280b16 100%)'
-    },
-    {
-      id: 'duel-monolith', name: 'Editorial Monolith', cat: 'esports', tier: 'SIMPLE',
-      desc: 'Póster editorial de esports con tipografía VS gigante y placas finas.',
-      split: 'minimal-clean', frame: 'minimal-line', divider: 'none', divAnim: 'static', divW: 0, divTilt: 0,
-      emblem: 'monolith', embAnim: 'none', plate: 'luxury-thin', plateBottom: 132, header: 'minimal-text',
-      pat: 'none', patOp: 0, wmOp: 10, ambient: 'none', font: 'Montserrat', lightBg: false,
-      bgLeft: 'linear-gradient(180deg, #181a24 0%, #0b0c12 100%)',
-      bgRight: 'linear-gradient(180deg, #1b1822 0%, #0b0c12 100%)',
-      p1: '#e2e8f0', p2: '#e2e8f0', accent: '#cbd5e1', divColor: 'transparent',
-      plateBg: 'rgba(11, 12, 18, 0.85)', plateText: '#ffffff',
-      headerBg: 'transparent', headerText: '#e2e8f0', frameColor: 'rgba(255,255,255,0.2)', frameAccent: '#ffffff',
-      swatch: 'linear-gradient(135deg, #272a38 0%, #0c0d13 100%)'
-    },
-
-    // =========================================================================
-    // 4. ANIME, CYBER & SCI-FI (8 DESIGNS)
-    // =========================================================================
-    {
-      id: 'cyber-neon', name: '★ Cyber Manga Neon', cat: 'anime', tier: 'EPIC',
+      id: 'cyber-neon', name: 'Cyber Manga Neon', cat: 'anime', tier: 'EPIC',
       desc: 'División diagonal magenta vs. cian anime, separador amarillo brillante y placas cyber.',
       split: 'diag-left', frame: 'neon-tube', divider: 'energy-beam', divAnim: 'scroll-down', divW: 16, divTilt: -7,
       emblem: 'winged', embAnim: 'glitch', plate: 'comic-skew', plateBottom: 170, header: 'trapezoid',
@@ -422,102 +126,20 @@
       swatch: 'linear-gradient(125deg, #ff006e 0%, #ffe600 50%, #00d4ff 100%)'
     },
     {
-      id: 'mecha-hud', name: 'Mecha Tactical HUD', cat: 'anime', tier: 'EPIC',
-      desc: 'Cabina táctica sci-fi con escuadras, riel de telemetría, anillo VS y grilla hexagonal.',
-      split: 'vertical', frame: 'cyber-corners', divider: 'scan-rail', divAnim: 'scroll-up', divW: 16, divTilt: 0,
-      emblem: 'circle-ring', embAnim: 'spin-ring', plate: 'hex-plate', plateBottom: 156, header: 'hex-crest',
-      pat: 'hex', patOp: 20, wmOp: 8, ambient: 'scanline-crt', font: 'Orbitron', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 34% 44%, #0f4c5c 0%, #081c24 62%, #030b10 100%)',
-      bgRight: 'radial-gradient(circle at 66% 44%, #5c2b0f 0%, #241208 62%, #100703 100%)',
-      p1: '#22d3ee', p2: '#fb923c', accent: '#22d3ee', divColor: '#22d3ee',
-      plateBg: 'rgba(6, 18, 26, 0.94)', plateText: '#ecfeff',
-      headerBg: '#071b24', headerText: '#22d3ee', frameColor: '#22d3ee', frameAccent: '#fb923c',
-      swatch: 'linear-gradient(90deg, #0f4c5c 0%, #22d3ee 50%, #7c2d12 100%)'
+      id: 'portrait-cards', name: 'Player Spotlight Cards', cat: 'esports', tier: 'PRO',
+      desc: 'Tarjetas de estudio enmarcadas ideales para destacar fotos de jugadores o renders.',
+      split: 'framed-cards', frame: 'minimal-line', divider: 'hairline', divAnim: 'static', divW: 3, divTilt: 0,
+      emblem: 'pill-tag', embAnim: 'none', plate: 'glass-pill', plateBottom: 146, header: 'floating-pill',
+      pat: 'grid', patOp: 8, wmOp: 18, ambient: 'none', font: 'Barlow Condensed', lightBg: false,
+      bgLeft: 'radial-gradient(circle at 35% 40%, rgba(255,92,40,0.36), #0c0f18 72%)',
+      bgRight: 'radial-gradient(circle at 65% 40%, rgba(59,130,246,0.38), #0c0f18 72%)',
+      p1: '#ff5c28', p2: '#3b82f6', accent: '#fbbf24', divColor: 'rgba(255,255,255,0.35)',
+      plateBg: 'rgba(13, 17, 28, 0.92)', plateText: '#ffffff',
+      headerBg: 'rgba(13, 17, 28, 0.95)', headerText: '#ffffff', frameColor: 'rgba(255,255,255,0.22)', frameAccent: '#3b82f6',
+      swatch: 'linear-gradient(135deg, #2b1a1c 0%, #0f1320 50%, #16233d 100%)'
     },
     {
-      id: 'sakura-dojo', name: 'Sakura Dojo Kyoto', cat: 'anime', tier: 'PRO',
-      desc: 'Tinta nocturna sumi-e con rosa sakura vs. índigo y cristal flotante.',
-      split: 'vertical', frame: 'double-gold', divider: 'solid-glow', divAnim: 'shimmer', divW: 4, divTilt: 0,
-      emblem: 'circle-ring', embAnim: 'float', plate: 'glass-pill', plateBottom: 152, header: 'floating-pill',
-      pat: 'stars', patOp: 16, wmOp: 12, ambient: 'pulse-glow', font: 'Exo 2', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 36% 40%, #9d174d 0%, #271122 58%, #0f0710 100%)',
-      bgRight: 'radial-gradient(circle at 64% 40%, #3730a3 0%, #161333 58%, #090814 100%)',
-      p1: '#f472b6', p2: '#818cf8', accent: '#f9a8d4', divColor: '#f9a8d4',
-      plateBg: 'rgba(22, 13, 28, 0.86)', plateText: '#fff1f2',
-      headerBg: 'rgba(26, 15, 34, 0.92)', headerText: '#f9a8d4', frameColor: '#f472b6', frameAccent: '#818cf8',
-      swatch: 'linear-gradient(90deg, #db2777 0%, #1a0f22 50%, #4f46e5 100%)'
-    },
-    {
-      id: 'matrix-terminal', name: 'Hacker Terminal CRT', cat: 'anime', tier: 'PRO',
-      desc: 'Negro OLED con grilla verde fósforo, scanlines CRT y riel de datos.',
-      split: 'vertical', frame: 'cyber-corners', divider: 'scan-rail', divAnim: 'scroll-down', divW: 12, divTilt: 0,
-      emblem: 'hex-core', embAnim: 'glitch', plate: 'arcade-box', plateBottom: 150, header: 'full-ribbon',
-      pat: 'grid', patOp: 22, wmOp: 0, ambient: 'scanline-crt', font: 'Orbitron', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 38% 46%, rgba(16,185,129,0.28) 0%, #04120c 60%, #020705 100%)',
-      bgRight: 'radial-gradient(circle at 62% 46%, rgba(16,185,129,0.28) 0%, #04120c 60%, #020705 100%)',
-      p1: '#22c55e', p2: '#10b981', accent: '#4ade80', divColor: '#22c55e',
-      plateBg: 'rgba(3, 14, 9, 0.95)', plateText: '#dcfce7',
-      headerBg: '#04140d', headerText: '#4ade80', frameColor: '#22c55e', frameAccent: '#86efac',
-      swatch: 'linear-gradient(90deg, #04140d 0%, #22c55e 50%, #04140d 100%)'
-    },
-    {
-      id: 'blood-moon', name: 'Crimson Blood Moon', cat: 'anime', tier: 'EPIC',
-      desc: 'Eclipse escarlata cortado por un tajo blanco candente y placas de tinta.',
-      split: 'diag-left', frame: 'manga-ink', divider: 'energy-beam', divAnim: 'pulse', divW: 12, divTilt: -9,
-      emblem: 'slash-bolt', embAnim: 'pulse', plate: 't8-blade', plateBottom: 164, header: 'trapezoid',
-      pat: 'rings', patOp: 14, wmOp: 14, ambient: 'energy-sparks', font: 'Anton', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 46% 42%, #dc2626 0%, #450a0a 56%, #090202 100%)',
-      bgRight: 'radial-gradient(circle at 54% 42%, #991b1b 0%, #1c0507 56%, #050202 100%)',
-      p1: '#ef4444', p2: '#ffffff', accent: '#f87171', divColor: '#ffffff',
-      plateBg: 'rgba(10, 4, 5, 0.96)', plateText: '#ffffff',
-      headerBg: '#120406', headerText: '#ffffff', frameColor: '#000000', frameAccent: '#ef4444',
-      swatch: 'linear-gradient(120deg, #dc2626 48%, #ffffff 50%, #1c0507 52%)'
-    },
-    {
-      id: 'prism-holo', name: 'Prism Holographic', cat: 'anime', tier: 'EPIC',
-      desc: 'Riel holográfico iridiscente, placas translúcidas y diamante VS luminoso.',
-      split: 'radial-clash', frame: 'neon-tube', divider: 'energy-beam', divAnim: 'shimmer', divW: 10, divTilt: 0,
-      emblem: 'diamond-shield', embAnim: 'float', plate: 'glass-pill', plateBottom: 158, header: 'floating-pill',
-      pat: 'stars', patOp: 20, wmOp: 10, ambient: 'shimmer-sweep', font: 'Exo 2', lightBg: false,
-      bgLeft: 'linear-gradient(135deg, #3b0764 0%, #be185d 45%, #0e7490 100%)',
-      bgRight: 'linear-gradient(225deg, #0e7490 0%, #4f46e5 45%, #be185d 100%)',
-      p1: '#ec4899', p2: '#06b6d4', accent: '#67e8f9', divColor: '#f472b6',
-      plateBg: 'rgba(11, 13, 28, 0.78)', plateText: '#ffffff',
-      headerBg: 'rgba(14, 16, 34, 0.88)', headerText: '#ffffff', frameColor: '#ec4899', frameAccent: '#06b6d4',
-      swatch: 'linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0, #7928ca)'
-    },
-    {
-      id: 'strive-heavy', name: 'Heavy Rock Gear', cat: 'anime', tier: 'EPIC',
-      desc: 'Arena carmesí-negro heavy metal con cinta de peligro y bloques amarillos.',
-      split: 'vertical', frame: 'hazard-tape', divider: 'hazard-scroll', divAnim: 'scroll-down', divW: 26, divTilt: 0,
-      emblem: 'comic-burst', embAnim: 'pulse', plate: 'arcade-box', plateBottom: 168, header: 'skew-tag',
-      pat: 'chevrons', patOp: 18, wmOp: 0, ambient: 'energy-sparks', font: 'Black Ops One', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 38% 42%, #7f1d1d 0%, #1c0505 64%, #090202 100%)',
-      bgRight: 'radial-gradient(circle at 62% 42%, #7f1d1d 0%, #1c0505 64%, #090202 100%)',
-      p1: '#f5b31a', p2: '#f5b31a', accent: '#f5b31a', divColor: '#f5b31a',
-      plateBg: 'rgba(18, 4, 4, 0.96)', plateText: '#ffffff',
-      headerBg: '#f5b31a', headerText: '#140404', frameColor: '#140404', frameAccent: '#f5b31a',
-      swatch: 'linear-gradient(90deg, #7f1d1d 0%, #f5b31a 50%, #140404 100%)'
-    },
-    {
-      id: 'arcane-hex', name: 'Arcane Hex Forge', cat: 'anime', tier: 'PRO',
-      desc: 'Acero y filigrana dorada centrada en un núcleo hexagonal azul zafiro.',
-      split: 'chevron', frame: 'double-gold', divider: 'solid-glow', divAnim: 'pulse', divW: 8, divTilt: 0,
-      emblem: 'hex-core', embAnim: 'pulse', plate: 'hex-plate', plateBottom: 158, header: 'hex-crest',
-      pat: 'hex', patOp: 16, wmOp: 12, ambient: 'shimmer-sweep', font: 'Chakra Petch', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 36% 42%, #1d4ed8 0%, #172038 58%, #0a0e18 100%)',
-      bgRight: 'radial-gradient(circle at 64% 42%, #2563eb 0%, #172038 58%, #0a0e18 100%)',
-      p1: '#d6b164', p2: '#3b82f6', accent: '#e7c97f', divColor: '#3b82f6',
-      plateBg: 'linear-gradient(180deg, rgba(31,37,51,0.95), rgba(14,17,26,0.98))', plateText: '#ffffff',
-      headerBg: 'linear-gradient(180deg, #3b82f6, #1d4ed8)', headerText: '#ffffff', frameColor: '#d6b164', frameAccent: '#3b82f6',
-      swatch: 'linear-gradient(90deg, #1e2433 0%, #d6b164 46%, #3b82f6 54%, #1e2433 100%)'
-    },
-
-    // =========================================================================
-    // 5. CLEAN, GLASS & MINIMALIST (8 DESIGNS)
-    // =========================================================================
-    {
-      id: 'glass-pro', name: '★ Liquid Frosted Glass', cat: 'minimal', tier: 'PRO',
+      id: 'glass-pro', name: 'Liquid Frosted Glass', cat: 'minimal', tier: 'PRO',
       desc: 'Placas de cristal esmerilado sobre aurora pastel suave.',
       split: 'vertical', frame: 'minimal-line', divider: 'hairline', divAnim: 'static', divW: 2, divTilt: 0,
       emblem: 'pill-tag', embAnim: 'float', plate: 'glass-pill', plateBottom: 154, header: 'floating-pill',
@@ -529,96 +151,139 @@
       headerBg: 'rgba(15, 22, 38, 0.78)', headerText: '#ffffff', frameColor: 'rgba(255,255,255,0.2)', frameAccent: '#38bdf8',
       swatch: 'linear-gradient(135deg, #0f2a3f 0%, #151b2b 50%, #3b1224 100%)'
     },
+
+    // =========================================================================
+    // 10 ESTILOS NUEVOS
+    // =========================================================================
     {
-      id: 'minimal-obsidian', name: 'Ultra-Minimal Obsidian', cat: 'minimal', tier: 'SIMPLE',
-      desc: 'Lienzo oscuro puro, línea divisoria sutil y placas ultra legibles.',
-      split: 'minimal-clean', frame: 'none', divider: 'hairline', divAnim: 'static', divW: 2, divTilt: 0,
-      emblem: 'minimal-text', embAnim: 'none', plate: 'floating-clean', plateBottom: 130, header: 'minimal-text',
-      pat: 'none', patOp: 0, wmOp: 0, ambient: 'none', font: 'Montserrat', lightBg: false,
-      bgLeft: 'linear-gradient(180deg, #11131a 0%, #07080c 100%)',
-      bgRight: 'linear-gradient(180deg, #11131a 0%, #07080c 100%)',
-      p1: '#ffffff', p2: '#ffffff', accent: '#94a3b8', divColor: 'rgba(255,255,255,0.16)',
-      plateBg: 'rgba(14, 16, 22, 0.92)', plateText: '#ffffff',
-      headerBg: 'transparent', headerText: '#ffffff', frameColor: 'transparent', frameAccent: '#ffffff',
-      swatch: 'linear-gradient(180deg, #161922 0%, #08090d 100%)'
+      id: 'valquiria-aurora', name: 'Valquiria Aurora', cat: 'valquiria', tier: 'EPIC',
+      desc: 'Evolución moderna de Valquiria: carmesí eléctrico vs. cian frío con tarjetas glass y aura radial.',
+      split: 'radial-clash', frame: 'neon-tube', divider: 'energy-beam', divAnim: 'pulse', divW: 10, divTilt: 0,
+      emblem: 'slash-bolt', embAnim: 'pulse', plate: 'glass-pill', plateBottom: 154, header: 'floating-pill',
+      pat: 'stars', patOp: 14, wmOp: 10, ambient: 'pulse-glow', font: 'Montserrat', lightBg: false,
+      bgLeft: 'radial-gradient(circle at 32% 42%, #e8004e 0%, #2a0616 58%, #07040a 100%)',
+      bgRight: 'radial-gradient(circle at 68% 42%, #06b6d4 0%, #072235 58%, #05080f 100%)',
+      p1: '#e8004e', p2: '#06b6d4', accent: '#f43f5e', divColor: '#ffffff',
+      plateBg: 'rgba(10, 12, 22, 0.78)', plateText: '#ffffff',
+      headerBg: 'rgba(14, 10, 22, 0.88)', headerText: '#ffffff', frameColor: '#e8004e', frameAccent: '#06b6d4',
+      swatch: 'linear-gradient(125deg, #e8004e 0%, #120816 50%, #06b6d4 100%)'
     },
     {
-      id: 'minimal-ivory', name: 'Ultra-Minimal Ivory', cat: 'minimal', tier: 'SIMPLE',
-      desc: 'Lienzo editorial crema claro con tipografía carbón de alto contraste.',
-      split: 'minimal-clean', frame: 'minimal-line', divider: 'hairline', divAnim: 'static', divW: 2, divTilt: 0,
-      emblem: 'minimal-text', embAnim: 'none', plate: 'luxury-thin', plateBottom: 136, header: 'minimal-text',
-      pat: 'none', patOp: 0, wmOp: 0, ambient: 'none', font: 'Montserrat', lightBg: true,
-      bgLeft: 'linear-gradient(180deg, #faf8f5 0%, #ebe6de 100%)',
-      bgRight: 'linear-gradient(180deg, #faf8f5 0%, #ebe6de 100%)',
-      p1: '#18181b', p2: '#18181b', accent: '#b45309', divColor: 'rgba(24,24,27,0.2)',
+      id: 'sf6-metro-drive', name: 'Metro City Drive', cat: 'arcade', tier: 'EPIC',
+      desc: 'Choque urbano de Street Fighter 6 con graffiti naranja Drive vs. azul cian y puntos halftone.',
+      split: 'diag-right', frame: 'manga-ink', divider: 'energy-beam', divAnim: 'scroll-down', divW: 16, divTilt: 7,
+      emblem: 'comic-burst', embAnim: 'pulse', plate: 'comic-skew', plateBottom: 166, header: 'skew-tag',
+      pat: 'halftone', patOp: 20, wmOp: 8, ambient: 'energy-sparks', font: 'Anton', lightBg: false,
+      bgLeft: 'linear-gradient(135deg, #f97316 0%, #9a3412 58%, #1c0a04 100%)',
+      bgRight: 'linear-gradient(225deg, #06b6d4 0%, #1e3a8a 58%, #060d24 100%)',
+      p1: '#fb923c', p2: '#22d3ee', accent: '#fde047', divColor: '#fde047',
+      plateBg: 'rgba(9, 10, 16, 0.96)', plateText: '#ffffff',
+      headerBg: '#fde047', headerText: '#090a10', frameColor: '#090a10', frameAccent: '#fb923c',
+      swatch: 'linear-gradient(125deg, #f97316 0%, #fde047 50%, #06b6d4 100%)'
+    },
+    {
+      id: 'strive-heaven-hell', name: 'Heaven or Hell', cat: 'anime', tier: 'EPIC',
+      desc: 'Duelo rock carmesí sangre vs. acero oscuro con divisor de peligro y alas metálicas.',
+      split: 'chevron', frame: 'hazard-tape', divider: 'hazard-scroll', divAnim: 'scroll-down', divW: 22, divTilt: 0,
+      emblem: 'winged', embAnim: 'pulse', plate: 't8-blade', plateBottom: 164, header: 'trapezoid',
+      pat: 'diagonal', patOp: 16, wmOp: 0, ambient: 'energy-sparks', font: 'Black Ops One', lightBg: false,
+      bgLeft: 'radial-gradient(circle at 35% 44%, #dc2626 0%, #450a0a 56%, #090202 100%)',
+      bgRight: 'radial-gradient(circle at 65% 44%, #475569 0%, #1e293b 56%, #090b10 100%)',
+      p1: '#ef4444', p2: '#e2e8f0', accent: '#f59e0b', divColor: '#f59e0b',
+      plateBg: 'rgba(14, 6, 8, 0.96)', plateText: '#ffffff',
+      headerBg: '#7f1d1d', headerText: '#fef08a', frameColor: '#090202', frameAccent: '#f59e0b',
+      swatch: 'linear-gradient(90deg, #dc2626 0%, #f59e0b 50%, #1e293b 100%)'
+    },
+    {
+      id: '2xko-tag-clash', name: 'Tag Team Neon', cat: 'esports', tier: 'EPIC',
+      desc: 'Pensado para duelos 2v2: lima eléctrico vs. violeta profundo con placas en esquina.',
+      split: 'diag-left', frame: 'cyber-corners', divider: 'chevron-stream', divAnim: 'scroll-down', divW: 22, divTilt: -7,
+      emblem: 'hex-core', embAnim: 'pulse', plate: 'corner-ribbon', plateBottom: 150, header: 'skew-tag',
+      pat: 'chevrons', patOp: 16, wmOp: 10, ambient: 'pulse-glow', font: 'Chakra Petch', lightBg: false,
+      bgLeft: 'radial-gradient(circle at 34% 42%, #84cc16 0%, #1a2e05 60%, #070d03 100%)',
+      bgRight: 'radial-gradient(circle at 66% 42%, #8b5cf6 0%, #2e1065 60%, #080414 100%)',
+      p1: '#a3e635', p2: '#a78bfa', accent: '#bef264', divColor: '#bef264',
+      plateBg: 'rgba(10, 12, 18, 0.94)', plateText: '#ffffff',
+      headerBg: '#141a0d', headerText: '#bef264', frameColor: '#a3e635', frameAccent: '#a78bfa',
+      swatch: 'linear-gradient(120deg, #84cc16 0%, #0c0e14 50%, #8b5cf6 100%)'
+    },
+    {
+      id: 'olympus-marble', name: 'Olympus Marble & Gold', cat: 'minimal', tier: 'PRO',
+      desc: 'Editorial luminoso en marfil cálido, doble marco dorado y tipografía carbón de alto contraste.',
+      split: 'vertical', frame: 'double-gold', divider: 'hairline', divAnim: 'static', divW: 3, divTilt: 0,
+      emblem: 'diamond-shield', embAnim: 'none', plate: 'luxury-thin', plateBottom: 146, header: 'minimal-text',
+      pat: 'rings', patOp: 10, wmOp: 8, ambient: 'none', font: 'Montserrat', lightBg: true,
+      bgLeft: 'radial-gradient(circle at 38% 40%, #ffffff 0%, #f5f0e6 62%, #e6dcc8 100%)',
+      bgRight: 'radial-gradient(circle at 62% 40%, #ffffff 0%, #f5f0e6 62%, #e6dcc8 100%)',
+      p1: '#b45309', p2: '#18181b', accent: '#d97706', divColor: '#b45309',
       plateBg: 'rgba(255, 255, 255, 0.92)', plateText: '#18181b',
-      headerBg: 'transparent', headerText: '#18181b', frameColor: 'rgba(24,24,27,0.18)', frameAccent: '#b45309',
-      swatch: 'linear-gradient(180deg, #faf8f5 0%, #e5dfd5 100%)'
+      headerBg: 'transparent', headerText: '#18181b', frameColor: '#d97706', frameAccent: '#18181b',
+      swatch: 'linear-gradient(90deg, #f5f0e6 0%, #d97706 50%, #e6dcc8 100%)'
     },
     {
-      id: 'camera-clean', name: 'Live Cam Lower-Third', cat: 'minimal', tier: 'SIMPLE',
-      desc: 'Placas inferiores bajas y etiqueta superior limpia para escenas con espacio amplio.',
-      split: 'minimal-clean', frame: 'none', divider: 'none', divAnim: 'static', divW: 0, divTilt: 0,
-      emblem: 'pill-tag', embAnim: 'none', plate: 'stacked-banner', plateBottom: 96, header: 'floating-pill',
-      pat: 'none', patOp: 0, wmOp: 0, ambient: 'none', font: 'Barlow Condensed', lightBg: false,
-      bgLeft: 'linear-gradient(180deg, #1b2234 0%, #0b0e16 100%)',
-      bgRight: 'linear-gradient(180deg, #1b2234 0%, #0b0e16 100%)',
-      p1: '#3b82f6', p2: '#f43f5e', accent: '#facc15', divColor: 'transparent',
-      plateBg: 'rgba(9, 12, 20, 0.92)', plateText: '#ffffff',
-      headerBg: 'rgba(9, 12, 20, 0.92)', headerText: '#ffffff', frameColor: 'transparent', frameAccent: '#facc15',
-      swatch: 'linear-gradient(180deg, #1b2234 0%, #0b0e16 70%, #3b82f6 100%)'
+      id: 'kof-crimson-98', name: 'King of Fighters \'98', cat: 'arcade', tier: 'PRO',
+      desc: 'Homenaje clásico de salón arcade: horizonte rojo vs. cobalto con cinta X blanca y grilla.',
+      split: 'horizon', frame: 'arcade-teeth', divider: 'x-tape', divAnim: 'scroll-down', divW: 24, divTilt: 0,
+      emblem: 'pill-tag', embAnim: 'none', plate: 'arcade-box', plateBottom: 162, header: 'full-ribbon',
+      pat: 'grid', patOp: 16, wmOp: 12, ambient: 'scanline-crt', font: 'Oswald', lightBg: false,
+      bgLeft: 'linear-gradient(180deg, #dc2626 0%, #7f1d1d 65%, #1c0505 100%)',
+      bgRight: 'linear-gradient(180deg, #2563eb 0%, #1e3a8a 65%, #08122e 100%)',
+      p1: '#f87171', p2: '#60a5fa', accent: '#facc15', divColor: '#ffffff',
+      plateBg: 'rgba(10, 12, 20, 0.95)', plateText: '#ffffff',
+      headerBg: '#111827', headerText: '#facc15', frameColor: '#090b10', frameAccent: '#facc15',
+      swatch: 'linear-gradient(90deg, #dc2626 0%, #ffffff 50%, #2563eb 100%)'
     },
     {
-      id: 'nordic-frost', name: 'Nordic Ice Frost', cat: 'minimal', tier: 'PRO',
-      desc: 'Cristal glaciar azul con bordes hielo y escudo diamante calmo.',
-      split: 'vertical', frame: 'minimal-line', divider: 'solid-glow', divAnim: 'shimmer', divW: 4, divTilt: 0,
-      emblem: 'diamond-shield', embAnim: 'float', plate: 'glass-pill', plateBottom: 150, header: 'floating-pill',
-      pat: 'stars', patOp: 14, wmOp: 12, ambient: 'pulse-glow', font: 'Exo 2', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 36% 38%, #0284c7 0%, #0c2640 60%, #061322 100%)',
-      bgRight: 'radial-gradient(circle at 64% 38%, #38bdf8 0%, #0c2c4a 60%, #061322 100%)',
-      p1: '#7dd3fc', p2: '#bae6fd', accent: '#e0f2fe', divColor: '#bae6fd',
-      plateBg: 'rgba(8, 28, 48, 0.72)', plateText: '#f0f9ff',
-      headerBg: 'rgba(8, 28, 48, 0.84)', headerText: '#e0f2fe', frameColor: '#7dd3fc', frameAccent: '#ffffff',
-      swatch: 'linear-gradient(135deg, #0284c7 0%, #0c2640 50%, #7dd3fc 100%)'
+      id: 'cyberpunk-edgerun', name: 'Night City Chrome', cat: 'anime', tier: 'EPIC',
+      desc: 'Amarillo cibernético vs. cian neón con telemetría HUD, escuadras y anillo segmentado.',
+      split: 'diag-right', frame: 'cyber-corners', divider: 'scan-rail', divAnim: 'scroll-up', divW: 14, divTilt: 6,
+      emblem: 'circle-ring', embAnim: 'spin-ring', plate: 'hex-plate', plateBottom: 158, header: 'hex-crest',
+      pat: 'hex', patOp: 18, wmOp: 8, ambient: 'scanline-crt', font: 'Orbitron', lightBg: false,
+      bgLeft: 'radial-gradient(circle at 36% 42%, #eab308 0%, #422006 58%, #0a0802 100%)',
+      bgRight: 'radial-gradient(circle at 64% 42%, #06b6d4 0%, #083344 58%, #030c12 100%)',
+      p1: '#facc15', p2: '#22d3ee', accent: '#facc15', divColor: '#22d3ee',
+      plateBg: 'rgba(8, 10, 16, 0.95)', plateText: '#f8fafc',
+      headerBg: '#0c1018', headerText: '#facc15', frameColor: '#facc15', frameAccent: '#22d3ee',
+      swatch: 'linear-gradient(125deg, #eab308 0%, #090b10 50%, #06b6d4 100%)'
     },
     {
-      id: 'sunset-lofi', name: 'Lofi Sunset Dusk', cat: 'minimal', tier: 'PRO',
-      desc: 'Coral cálido y ciruela crepuscular con placas glass redondeadas.',
-      split: 'horizon', frame: 'none', divider: 'hairline', divAnim: 'shimmer', divW: 3, divTilt: 0,
-      emblem: 'circle-ring', embAnim: 'float', plate: 'glass-pill', plateBottom: 146, header: 'floating-pill',
-      pat: 'rings', patOp: 12, wmOp: 0, ambient: 'pulse-glow', font: 'Montserrat', lightBg: false,
-      bgLeft: 'linear-gradient(160deg, #fb923c 0%, #be185d 56%, #2e1065 100%)',
-      bgRight: 'linear-gradient(200deg, #f472b6 0%, #6d28d9 56%, #1e1b4b 100%)',
-      p1: '#fdba74', p2: '#c4b5fd', accent: '#fde68a', divColor: 'rgba(255,255,255,0.45)',
-      plateBg: 'rgba(24, 14, 40, 0.76)', plateText: '#ffffff',
-      headerBg: 'rgba(24, 14, 40, 0.85)', headerText: '#fde68a', frameColor: 'transparent', frameAccent: '#fdba74',
-      swatch: 'linear-gradient(135deg, #fb923c 0%, #be185d 50%, #4c1d95 100%)'
+      id: 'emerald-grand-slam', name: 'Grand Slam Emerald', cat: 'esports', tier: 'PRO',
+      desc: 'Producción deportiva de élite en verde esmeralda profundo, franjas diagonales y acentos oro.',
+      split: 'triple-stripe', frame: 'cinematic-bars', divider: 'solid-glow', divAnim: 'shimmer', divW: 6, divTilt: 0,
+      emblem: 'diamond-shield', embAnim: 'none', plate: 'stacked-banner', plateBottom: 150, header: 'trapezoid',
+      pat: 'diagonal', patOp: 10, wmOp: 18, ambient: 'shimmer-sweep', font: 'Barlow Condensed', lightBg: false,
+      bgLeft: 'linear-gradient(135deg, #059669 0%, #064e3b 55%, #02140f 100%)',
+      bgRight: 'linear-gradient(225deg, #0d9488 0%, #134e4a 55%, #041413 100%)',
+      p1: '#34d399', p2: '#2dd4bf', accent: '#fbbf24', divColor: '#fbbf24',
+      plateBg: 'rgba(5, 20, 16, 0.94)', plateText: '#ecfdf5',
+      headerBg: '#062c22', headerText: '#fbbf24', frameColor: '#03120e', frameAccent: '#fbbf24',
+      swatch: 'linear-gradient(90deg, #059669 0%, #fbbf24 50%, #0d9488 100%)'
     },
     {
-      id: 'emerald-studio', name: 'Mint Studio Clean', cat: 'minimal', tier: 'SIMPLE',
-      desc: 'Bosque de pino profundo con acentos menta esmeralda.',
-      split: 'vertical', frame: 'minimal-line', divider: 'hairline', divAnim: 'static', divW: 3, divTilt: 0,
-      emblem: 'minimal-text', embAnim: 'none', plate: 'floating-clean', plateBottom: 142, header: 'floating-pill',
-      pat: 'none', patOp: 0, wmOp: 10, ambient: 'none', font: 'Exo 2', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 38% 42%, #065f46 0%, #05261e 64%, #02110e 100%)',
-      bgRight: 'radial-gradient(circle at 62% 42%, #047857 0%, #05261e 64%, #02110e 100%)',
-      p1: '#34d399', p2: '#6ee7b7', accent: '#34d399', divColor: 'rgba(52,211,153,0.4)',
-      plateBg: 'rgba(4, 24, 19, 0.92)', plateText: '#ecfdf5',
-      headerBg: '#062c22', headerText: '#6ee7b7', frameColor: '#10b981', frameAccent: '#6ee7b7',
-      swatch: 'linear-gradient(90deg, #065f46 0%, #34d399 50%, #02110e 100%)'
+      id: 'obsidian-monolith', name: 'Obsidian Monolith', cat: 'minimal', tier: 'SIMPLE',
+      desc: 'Minimalismo extremo negro mate, tipografía VS monolítica translúcida y placas ultrafinas.',
+      split: 'minimal-clean', frame: 'minimal-line', divider: 'none', divAnim: 'static', divW: 0, divTilt: 0,
+      emblem: 'monolith', embAnim: 'none', plate: 'luxury-thin', plateBottom: 134, header: 'minimal-text',
+      pat: 'none', patOp: 0, wmOp: 12, ambient: 'none', font: 'Bebas Neue', lightBg: false,
+      bgLeft: 'linear-gradient(180deg, #18181b 0%, #09090b 100%)',
+      bgRight: 'linear-gradient(180deg, #18181b 0%, #09090b 100%)',
+      p1: '#f4f4f5', p2: '#a1a1aa', accent: '#e4e4e7', divColor: 'transparent',
+      plateBg: 'rgba(12, 12, 15, 0.88)', plateText: '#ffffff',
+      headerBg: 'transparent', headerText: '#f4f4f5', frameColor: 'rgba(255,255,255,0.18)', frameAccent: '#ffffff',
+      swatch: 'linear-gradient(135deg, #27272a 0%, #09090b 100%)'
     },
     {
-      id: 'monochrome-noir', name: 'Sin City Noir B&W', cat: 'minimal', tier: 'PRO',
-      desc: 'Cine noir de alto contraste en plata y negro con un único corte escarlata.',
-      split: 'diag-left', frame: 'cinematic-bars', divider: 'solid-glow', divAnim: 'pulse', divW: 8, divTilt: -7,
-      emblem: 'monolith', embAnim: 'none', plate: 'arcade-box', plateBottom: 158, header: 'full-ribbon',
-      pat: 'halftone', patOp: 16, wmOp: 12, ambient: 'none', font: 'Bebas Neue', lightBg: false,
-      bgLeft: 'radial-gradient(circle at 38% 42%, #3f3f46 0%, #141417 62%, #050507 100%)',
-      bgRight: 'radial-gradient(circle at 62% 42%, #27272a 0%, #0d0d10 62%, #040406 100%)',
-      p1: '#ffffff', p2: '#dc2626', accent: '#dc2626', divColor: '#dc2626',
-      plateBg: 'rgba(8, 8, 10, 0.96)', plateText: '#ffffff',
-      headerBg: '#09090b', headerText: '#ffffff', frameColor: '#000000', frameAccent: '#dc2626',
-      swatch: 'linear-gradient(120deg, #52525b 48%, #dc2626 50%, #09090b 52%)'
+      id: 'sunset-tokyo-drift', name: 'Tokyo Sunset Drift', cat: 'anime', tier: 'PRO',
+      desc: 'Atardecer coral cálido contra noche índigo con marco neón suave y tarjetas de cristal.',
+      split: 'horizon', frame: 'neon-tube', divider: 'solid-glow', divAnim: 'pulse', divW: 4, divTilt: 0,
+      emblem: 'circle-ring', embAnim: 'float', plate: 'glass-pill', plateBottom: 150, header: 'floating-pill',
+      pat: 'stars', patOp: 16, wmOp: 0, ambient: 'pulse-glow', font: 'Exo 2', lightBg: false,
+      bgLeft: 'linear-gradient(160deg, #fb7185 0%, #c026d3 52%, #1e1b4b 100%)',
+      bgRight: 'linear-gradient(200deg, #38bdf8 0%, #4338ca 52%, #0f172a 100%)',
+      p1: '#fda4af', p2: '#7dd3fc', accent: '#fde68a', divColor: '#fde68a',
+      plateBg: 'rgba(16, 14, 36, 0.76)', plateText: '#ffffff',
+      headerBg: 'rgba(18, 16, 42, 0.88)', headerText: '#fde68a', frameColor: '#fb7185', frameAccent: '#38bdf8',
+      swatch: 'linear-gradient(135deg, #fb7185 0%, #4338ca 50%, #38bdf8 100%)'
     }
   ];
 

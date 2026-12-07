@@ -45,7 +45,8 @@
 
             <div class="studio-export-bar">
                 <button type="button" id="btn-export-png" class="studio-btn studio-btn-primary">
-                    ⬇ Descargar PNG (1920×1080)
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Descargar PNG (1920×1080)
                 </button>
                 <button type="button" id="btn-export-webp" class="studio-btn studio-btn-alt">
                     Descargar WebP
@@ -54,7 +55,8 @@
                     Descargar JPG
                 </button>
                 <button type="button" id="btn-reset-pos" class="studio-btn studio-btn-alt">
-                    ↺ Reset Posiciones
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                    Restablecer Posiciones
                 </button>
             </div>
         </div>
@@ -62,10 +64,22 @@
         <!-- DERECHA: PANEL DE CONTROLES POR PESTAÑAS -->
         <div class="studio-controls-col">
             <div class="studio-tabs">
-                <button type="button" class="studio-tab-btn active" data-tab="match">👥 Match</button>
-                <button type="button" class="studio-tab-btn" data-tab="designs">🎨 Diseños</button>
-                <button type="button" class="studio-tab-btn" data-tab="arch">🧩 Ejes</button>
-                <button type="button" class="studio-tab-btn" data-tab="fx">🌈 Fondo & FX</button>
+                <button type="button" class="studio-tab-btn active" data-tab="match">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Jugadores
+                </button>
+                <button type="button" class="studio-tab-btn" data-tab="designs">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Diseños
+                </button>
+                <button type="button" class="studio-tab-btn" data-tab="arch">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    Arquitectura
+                </button>
+                <button type="button" class="studio-tab-btn" data-tab="fx">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Fondo y Estilo
+                </button>
             </div>
 
             <!-- TAB 1: JUGADORES & MATCH -->
@@ -90,7 +104,7 @@
                             <input type="text" id="in-subtitle" class="ctrl-input" placeholder="Ej: TOP 8 · STREAM EN VIVO">
                         </div>
                     </div>
-                    <div class="ctrl-grid-3" style="margin-top: 12px;">
+                    <div class="ctrl-grid-3 ctrl-subgroup">
                         <div class="ctrl-field">
                             <label class="custom-switch">
                                 <input type="checkbox" id="in-show-h2h">
@@ -112,7 +126,7 @@
                 <div class="ctrl-section">
                     <div class="ctrl-section-title">
                         <span class="player-col-p1">Jugador 1 (Izquierda)</span>
-                        <button type="button" class="ctrl-mini-btn" id="btn-swap-players">⇄ Intercambiar P1/P2</button>
+                        <button type="button" class="ctrl-mini-btn" id="btn-swap-players">Intercambiar P1 / P2</button>
                     </div>
                     <div class="ctrl-grid-2">
                         <div class="ctrl-field">
@@ -151,7 +165,7 @@
                         </div>
                     </div>
 
-                    <div class="ctrl-grid-2" style="margin-top: 12px;">
+                    <div class="ctrl-grid-2 ctrl-subgroup">
                         <div class="ctrl-field">
                             <label>Personaje {% if game.team_size == 2 %}Principal{% endif %}</label>
                             <select id="p1-char" class="ctrl-select">
@@ -168,7 +182,7 @@
                     </div>
 
                     {% if game.team_size == 2 %}
-                    <div class="ctrl-grid-2" style="margin-top: 10px;">
+                    <div class="ctrl-grid-2" style="margin-top: 8px;">
                         <div class="ctrl-field">
                             <label>Personaje Secundario</label>
                             <select id="p1-char2" class="ctrl-select">
@@ -185,7 +199,7 @@
                     </div>
                     {% endif %}
 
-                    <div class="ctrl-grid-2" style="margin-top: 10px;">
+                    <div class="ctrl-grid-2" style="margin-top: 8px;">
                         <div class="ctrl-field">
                             <label>Foto / Avatar de Jugador (Opcional)</label>
                             <input type="file" id="p1-avatar-file" class="ctrl-input" accept="image/*">
@@ -195,7 +209,7 @@
                         </div>
                     </div>
 
-                    <div class="ctrl-grid-3" style="margin-top: 12px;">
+                    <div class="ctrl-grid-3 ctrl-subgroup">
                         <div class="ctrl-field">
                             <label>Zoom P1</label>
                             <div class="ctrl-range-row">
@@ -218,7 +232,7 @@
                             </div>
                         </div>
                     </div>
-                    <div style="margin-top: 8px; display: flex; gap: 18px; flex-wrap: wrap;">
+                    <div class="ctrl-switches-row">
                         <label class="custom-switch">
                             <input type="checkbox" id="p1-flip">
                             <span class="small">Espejar P1</span>
@@ -231,7 +245,7 @@
                         {% endif %}
                     </div>
                     {% if game.team_size == 2 %}
-                    <div class="ctrl-grid-3" style="margin-top: 10px;">
+                    <div class="ctrl-grid-3 ctrl-subgroup">
                         <div class="ctrl-field">
                             <label>Zoom Sec. P1</label>
                             <div class="ctrl-range-row">
@@ -299,7 +313,7 @@
                         </div>
                     </div>
 
-                    <div class="ctrl-grid-2" style="margin-top: 12px;">
+                    <div class="ctrl-grid-2 ctrl-subgroup">
                         <div class="ctrl-field">
                             <label>Personaje {% if game.team_size == 2 %}Principal{% endif %}</label>
                             <select id="p2-char" class="ctrl-select">
@@ -316,7 +330,7 @@
                     </div>
 
                     {% if game.team_size == 2 %}
-                    <div class="ctrl-grid-2" style="margin-top: 10px;">
+                    <div class="ctrl-grid-2" style="margin-top: 8px;">
                         <div class="ctrl-field">
                             <label>Personaje Secundario</label>
                             <select id="p2-char2" class="ctrl-select">
@@ -333,7 +347,7 @@
                     </div>
                     {% endif %}
 
-                    <div class="ctrl-grid-2" style="margin-top: 10px;">
+                    <div class="ctrl-grid-2" style="margin-top: 8px;">
                         <div class="ctrl-field">
                             <label>Foto / Avatar de Jugador (Opcional)</label>
                             <input type="file" id="p2-avatar-file" class="ctrl-input" accept="image/*">
@@ -343,7 +357,7 @@
                         </div>
                     </div>
 
-                    <div class="ctrl-grid-3" style="margin-top: 12px;">
+                    <div class="ctrl-grid-3 ctrl-subgroup">
                         <div class="ctrl-field">
                             <label>Zoom P2</label>
                             <div class="ctrl-range-row">
@@ -366,7 +380,7 @@
                             </div>
                         </div>
                     </div>
-                    <div style="margin-top: 8px; display: flex; gap: 18px; flex-wrap: wrap;">
+                    <div class="ctrl-switches-row">
                         <label class="custom-switch">
                             <input type="checkbox" id="p2-flip" checked>
                             <span class="small">Espejar P2</span>
@@ -379,7 +393,7 @@
                         {% endif %}
                     </div>
                     {% if game.team_size == 2 %}
-                    <div class="ctrl-grid-3" style="margin-top: 10px;">
+                    <div class="ctrl-grid-3 ctrl-subgroup">
                         <div class="ctrl-field">
                             <label>Zoom Sec. P2</label>
                             <div class="ctrl-range-row">
@@ -570,10 +584,10 @@
                             </div>
                         </div>
                     </div>
-                    <div class="ctrl-grid-3" style="margin-top: 12px;">
+                    <div class="ctrl-grid-3 ctrl-subgroup">
                         <label class="custom-switch"><input type="checkbox" id="in-show-sponsor" checked><span class="small">Sponsor</span></label>
-                        <label class="custom-switch"><input type="checkbox" id="in-show-char" checked><span class="small">Nombre Char</span></label>
-                        <label class="custom-switch"><input type="checkbox" id="in-show-score"><span class="small">Score Box</span></label>
+                        <label class="custom-switch"><input type="checkbox" id="in-show-char" checked><span class="small">Nombre del Personaje</span></label>
+                        <label class="custom-switch"><input type="checkbox" id="in-show-score"><span class="small">Marcador</span></label>
                     </div>
                 </div>
             </div>
@@ -592,10 +606,10 @@
                             </select>
                         </div>
                         <div class="ctrl-field">
-                            <label>Subir Fondo Custom</label>
+                            <label>Subir Fondo Personalizado</label>
                             <div style="display: flex; gap: 6px;">
                                 <input type="file" id="fx-bg-file" class="ctrl-input" accept="image/*">
-                                <button type="button" class="ctrl-mini-btn" id="fx-bg-clear">✕</button>
+                                <button type="button" class="ctrl-mini-btn" id="fx-bg-clear">Limpiar</button>
                             </div>
                         </div>
                         <div class="ctrl-field">

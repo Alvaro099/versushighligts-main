@@ -21,15 +21,19 @@
                 <label>Patrón (pat)</label>
                 <select id="fx-pat" class="ctrl-select">
                     <option value="theme">Del Tema</option>
-                    <option value="symbols">symbols</option>
-                    <option value="grid">grid</option>
-                    <option value="halftone">halftone</option>
-                    <option value="diagonal">diagonal</option>
-                    <option value="hex">hex</option>
-                    <option value="chevrons">chevrons</option>
-                    <option value="rings">rings</option>
-                    <option value="stars">stars</option>
-                    <option value="none">none</option>
+                    <optgroup label="VersusHighlights (Propios)">
+                        <option value="speedlines">speedlines</option>
+                        <option value="crosshatch">crosshatch</option>
+                        <option value="circuit">circuit</option>
+                    </optgroup>
+                    <optgroup label="Genéricos">
+                        <option value="grid">grid</option>
+                        <option value="halftone">halftone</option>
+                        <option value="diagonal">diagonal</option>
+                        <option value="hex">hex</option>
+                        <option value="stars">stars</option>
+                        <option value="none">none</option>
+                    </optgroup>
                 </select>
             </div>
             <div class="ctrl-field">
@@ -41,6 +45,16 @@
                     <option value="energy-sparks">energy-sparks</option>
                     <option value="spotlight-sway">spotlight-sway</option>
                     <option value="scanline-crt">scanline-crt</option>
+                    <option value="none">none</option>
+                </select>
+            </div>
+            <div class="ctrl-field">
+                <label>Acabado Miniatura (postFx)</label>
+                <select id="fx-post" class="ctrl-select">
+                    <option value="theme">Del Tema</option>
+                    <option value="vignette-heavy">vignette-heavy</option>
+                    <option value="speedlines-radial">speedlines-radial</option>
+                    <option value="rim-glow">rim-glow</option>
                     <option value="none">none</option>
                 </select>
             </div>

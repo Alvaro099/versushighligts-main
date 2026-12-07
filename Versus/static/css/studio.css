@@ -643,6 +643,32 @@
     clip-path: polygon(47% 0, 100% 0, 100% 100%, 47% 100%, 53% 47%);
 }
 
+.design-mini[data-split="shatter-crack"] .dm-half.left {
+    clip-path: polygon(0 0, 52% 0, 47% 20%, 54% 40%, 48% 58%, 54% 78%, 47% 100%, 0 100%);
+}
+.design-mini[data-split="shatter-crack"] .dm-half.right {
+    clip-path: polygon(52% 0, 100% 0, 100% 100%, 47% 100%, 54% 78%, 48% 58%, 54% 40%, 47% 20%);
+}
+
+.design-mini[data-split="asymmetric-slash"] .dm-half.left {
+    clip-path: polygon(0 0, 64% 0, 54% 100%, 0 100%);
+}
+.design-mini[data-split="asymmetric-slash"] .dm-half.right {
+    clip-path: polygon(64% 0, 100% 0, 100% 100%, 54% 100%);
+}
+
+.design-mini[data-split="cinema-band"] .dm-half {
+    top: 14%;
+    bottom: 14%;
+}
+
+.design-mini[data-split="spotlight-duel"] .dm-half.left {
+    clip-path: circle(32% at 26% 48%);
+}
+.design-mini[data-split="spotlight-duel"] .dm-half.right {
+    clip-path: circle(32% at 74% 48%);
+}
+
 .design-mini[data-split="framed-cards"] .dm-half.left {
     clip-path: none;
     inset: 6% 52% 6% 4%;
@@ -743,6 +769,27 @@
 
 .design-mini[data-plate="glass-pill"] .dm-plate {
     border-radius: 6px;
+}
+
+.design-mini[data-plate="yt-bold"] .dm-plate {
+    border-radius: 5px;
+    border: 2px solid;
+}
+
+.design-mini[data-plate="brush-ink"] .dm-plate {
+    clip-path: polygon(3% 4%, 97% 0, 100% 94%, 2% 100%);
+}
+
+.design-mini[data-plate="tag-duo"] .dm-plate {
+    border-top: 2px solid;
+    border-left: none;
+    border-right: none;
+}
+
+.design-mini[data-plate="floating-shadow"] .dm-plate {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid !important;
 }
 
 .dm-active-badge {

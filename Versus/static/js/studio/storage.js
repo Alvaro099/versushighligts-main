@@ -76,6 +76,7 @@ export function createInitialState(game, initial, defaultDesign) {
     headerStyle: 'theme',
     pattern: 'theme',
     ambient: 'theme',
+    postFx: 'theme',
     font: 'theme',
 
     useClassicBars: 'theme',

@@ -59,6 +59,28 @@ function createPatternTile(pat, lightBg) {
     g.fill();
     g.beginPath(); g.arc(92, 86, 4, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.arc(96, 28, 2.5, 0, Math.PI * 2); g.fill();
+  } else if (pat === 'speedlines') {
+    c.width = 160; c.height = 48;
+    g.fillStyle = fill;
+    g.fillRect(0, 6, 130, 3);
+    g.fillRect(30, 20, 110, 2);
+    g.fillRect(10, 36, 145, 4);
+  } else if (pat === 'crosshatch') {
+    c.width = 48; c.height = 48;
+    g.strokeStyle = stroke; g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(0, 48); g.lineTo(48, 0);
+    g.moveTo(0, 0); g.lineTo(48, 48);
+    g.stroke();
+  } else if (pat === 'circuit') {
+    c.width = 120; c.height = 120;
+    g.strokeStyle = stroke; g.fillStyle = fill; g.lineWidth = 2.5;
+    g.beginPath();
+    g.moveTo(0, 30); g.lineTo(42, 30); g.lineTo(64, 52); g.lineTo(120, 52);
+    g.moveTo(24, 120); g.lineTo(24, 82); g.lineTo(48, 82);
+    g.stroke();
+    g.beginPath(); g.arc(48, 82, 5, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(92, 52, 4, 0, Math.PI * 2); g.fill();
   } else {
     return null;
   }
@@ -150,6 +172,37 @@ export function drawBackdrop(ctx, st, d, customBgIm, bgLeftIm, bgRightIm) {
   } else if (split === 'chevron') {
     drawHalf('left', [[0, 0], [W * 0.482, 0], [W * 0.518, H * 0.47], [W * 0.482, H], [0, H]]);
     drawHalf('right', [[W * 0.482, 0], [W, 0], [W, H], [W * 0.482, H], [W * 0.518, H * 0.47]]);
+  } else if (split === 'shatter-crack') {
+    const crack = [
+      [W * 0.52, 0], [W * 0.47, H * 0.18], [W * 0.535, H * 0.34],
+      [W * 0.485, H * 0.50], [W * 0.54, H * 0.68], [W * 0.465, H * 0.85], [W * 0.51, H]
+    ];
+    drawHalf('left', [[0, 0], ...crack, [0, H]]);
+    drawHalf('right', [...crack, [W, H], [W, 0]]);
+  } else if (split === 'asymmetric-slash') {
+    drawHalf('left', [[0, 0], [W * 0.64, 0], [W * 0.54, H], [0, H]]);
+    drawHalf('right', [[W * 0.64, 0], [W, 0], [W, H], [W * 0.54, H]]);
+  } else if (split === 'spotlight-duel') {
+    ctx.fillStyle = '#06080f';
+    ctx.fillRect(0, 0, W, H);
+    if (customBgIm) {
+      ctx.save(); ctx.globalAlpha = 0.28; drawCoverImage(ctx, customBgIm, 0, 0, W, H); ctx.restore();
+    }
+    const drawPool = (cx, col) => {
+      const g = ctx.createRadialGradient(cx, H * 0.46, 20, cx, H * 0.46, 520);
+      g.addColorStop(0, col); g.addColorStop(0.75, 'rgba(6,8,15,0.2)'); g.addColorStop(1, 'transparent');
+      ctx.save(); ctx.globalAlpha = 0.62; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+    };
+    drawPool(W * 0.25, st.p1Color);
+    drawPool(W * 0.75, st.p2Color);
+  } else if (split === 'cinema-band') {
+    ctx.fillStyle = '#07090e';
+    ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, H * 0.14, W, H * 0.72); ctx.clip();
+    drawHalf('left', [[0, 0], [W * 0.52, 0], [W * 0.48, H], [0, H]]);
+    drawHalf('right', [[W * 0.52, 0], [W, 0], [W, H], [W * 0.48, H]]);
+    ctx.restore();
   } else {
     drawHalf('left', [[0, 0], [W / 2, 0], [W / 2, H], [0, H]]);
     drawHalf('right', [[W / 2, 0], [W, 0], [W, H], [W / 2, H]]);
@@ -277,5 +330,39 @@ export function drawFlagWatermark(ctx, flagIm, side, wmOp) {
   ctx.save();
   ctx.globalAlpha = Math.max(0, Math.min(1, wmOp / 100));
   ctx.drawImage(tmp, side === 'left' ? 40 : (W - 40 - wmW), 120);
+  ctx.restore();
+}
+
+export function drawPostFxLayer(ctx, postFx, p1Color, p2Color) {
+  if (!postFx || postFx === 'none') return;
+  ctx.save();
+  if (postFx === 'vignette-heavy') {
+    const vg = ctx.createRadialGradient(W * 0.5, H * 0.48, W * 0.28, W * 0.5, H * 0.5, W * 0.68);
+    vg.addColorStop(0, 'transparent');
+    vg.addColorStop(1, 'rgba(0, 0, 0, 0.62)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, W, H);
+  } else if (postFx === 'speedlines-radial') {
+    const cx = W * 0.5, cy = H * 0.47;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    for (let i = 0; i < 64; i++) {
+      const ang = (i * Math.PI * 2) / 64;
+      const rIn = 340 + (i % 3) * 90;
+      const rOut = 1250;
+      ctx.lineWidth = (i % 4 === 0) ? 4 : 1.8;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ang) * rIn, cy + Math.sin(ang) * rIn);
+      ctx.lineTo(cx + Math.cos(ang) * rOut, cy + Math.sin(ang) * rOut);
+      ctx.stroke();
+    }
+  } else if (postFx === 'rim-glow') {
+    ctx.globalCompositeOperation = 'screen';
+    const g1 = ctx.createRadialGradient(W * 0.24, H * 0.46, 30, W * 0.24, H * 0.46, 440);
+    g1.addColorStop(0, p1Color); g1.addColorStop(1, 'transparent');
+    ctx.globalAlpha = 0.34; ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+    const g2 = ctx.createRadialGradient(W * 0.76, H * 0.46, 30, W * 0.76, H * 0.46, 440);
+    g2.addColorStop(0, p2Color); g2.addColorStop(1, 'transparent');
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+  }
   ctx.restore();
 }

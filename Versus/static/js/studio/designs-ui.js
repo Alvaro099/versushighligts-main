@@ -230,6 +230,7 @@ export function createDesignsController({ state, baseDesigns, designs, designMap
       patOp: state.patternOpacity !== '' ? Number(state.patternOpacity) : (d.patOp ?? 18),
       wmOp: state.wmOpacity !== '' ? Number(state.wmOpacity) : (d.wmOp ?? 0),
       ambient: state.ambient !== 'theme' ? state.ambient : (d.ambient || 'none'),
+      postFx: state.postFx !== 'theme' ? state.postFx : (d.postFx || 'none'),
       font: state.font !== 'theme' ? state.font : (d.font || 'Barlow Condensed'),
       useClassicBars: state.useClassicBars === 'theme' ? Boolean(d.useClassicBars) : (state.useClassicBars === 'on'),
       lightBg: effLight,

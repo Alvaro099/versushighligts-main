@@ -2,7 +2,7 @@
  * VersusHighlights — Orquestador del Motor Canvas 2D (1920x1080)
  */
 import { W, H, FONT_STACKS, loadImage, loadSvg, extractUrlFromCss } from './canvas/utils.js';
-import { drawBackdrop, drawPatternLayer, drawAmbientLayer, drawFlagWatermark } from './canvas/backdrop.js';
+import { drawBackdrop, drawPatternLayer, drawAmbientLayer, drawFlagWatermark, drawPostFxLayer } from './canvas/backdrop.js';
 import { drawDivider, drawFrame, drawHeader, drawEmblem } from './canvas/chrome.js';
 import { drawCharacterSlot, drawHeroAvatar, drawFallbackEmblem, drawClassicBarsOverlay, drawPlate, drawExtras } from './canvas/plates.js';
 
@@ -69,6 +69,7 @@ export async function renderToCanvas(canvas, state, options = {}) {
     headerStyle: (state.headerStyle && state.headerStyle !== 'theme') ? state.headerStyle : (d.header || 'trapezoid'),
     pattern: (state.pattern && state.pattern !== 'theme') ? state.pattern : (d.pat || 'none'),
     ambient: (state.ambient && state.ambient !== 'theme') ? state.ambient : (d.ambient || 'none'),
+    postFx: (state.postFx && state.postFx !== 'theme') ? state.postFx : (d.postFx || 'none'),
     p1Color: state.bgMode === 'custom' ? state.p1Color : (state.p1ColorOverride || d.p1),
     p2Color: state.bgMode === 'custom' ? state.p2Color : (state.p2ColorOverride || d.p2),
     accentColor: state.accentColor || d.accent,
@@ -115,6 +116,7 @@ export async function renderToCanvas(canvas, state, options = {}) {
   else if (!p2CharIm && !p2Char2Im) drawFallbackEmblem(ctx, (st.p2.name || 'P2').slice(0, 2).toUpperCase(), 1440, fontFamily);
 
   if (useClassicBars && barsIm) drawClassicBarsOverlay(ctx, barsIm, st.bar1Color, st.bar2Color);
+  drawPostFxLayer(ctx, st.postFx, st.p1Color, st.p2Color);
 
   hitBoxes.header = drawHeader(ctx, st, d, fontFamily);
   hitBoxes.emblem = drawEmblem(ctx, st, d, fontFamily);

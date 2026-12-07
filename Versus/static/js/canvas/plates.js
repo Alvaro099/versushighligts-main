@@ -110,6 +110,16 @@ function buildPlatePath(style, x, y, w, h, isLeft) {
     p.roundRect(x, y, w, h, 6);
   } else if (style === 'floating-clean') {
     p.roundRect(x, y, w, h, 4);
+  } else if (style === 'yt-bold') {
+    p.roundRect(x, y, w, h, 14);
+  } else if (style === 'brush-ink') {
+    p.moveTo(x + 14, y + 4);
+    p.lineTo(x + w * 0.45, y); p.lineTo(x + w - 8, y + 6);
+    p.lineTo(x + w, y + h * 0.48); p.lineTo(x + w - 16, y + h - 2);
+    p.lineTo(x + w * 0.35, y + h); p.lineTo(x + 6, y + h - 5);
+    p.lineTo(x, y + h * 0.4); p.closePath();
+  } else if (style === 'tag-duo') {
+    p.roundRect(x, y, w, h, 10);
   } else {
     p.rect(x, y, w, h);
   }
@@ -168,15 +178,20 @@ export async function drawPlate(ctx, side, player, st, d, avIm, flagIms, isHero,
   }
 
   ctx.save();
-  if (style === 'comic-skew') {
-    ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 10; ctx.shadowOffsetY = 10;
-  } else if (style === 'arcade-box') {
-    ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 16;
+  if (style === 'floating-shadow') {
+    ctx.fillStyle = pColor;
+    ctx.fillRect(isLeft ? rawX : rawX + pW - 220, rawY + pH - 5, 220, 5);
   } else {
-    ctx.shadowColor = 'rgba(0,0,0,0.58)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 14;
+    if (style === 'comic-skew' || style === 'yt-bold') {
+      ctx.shadowColor = 'rgba(0,0,0,0.88)'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 10; ctx.shadowOffsetY = 10;
+    } else if (style === 'arcade-box') {
+      ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 16;
+    } else {
+      ctx.shadowColor = 'rgba(0,0,0,0.58)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 14;
+    }
+    ctx.fillStyle = resolveCssFill(ctx, st.plateBg || d.plateBg, rawX, rawY, pW, pH, 'rgba(8,10,16,0.95)');
+    ctx.fill(path);
   }
-  ctx.fillStyle = resolveCssFill(ctx, st.plateBg || d.plateBg, rawX, rawY, pW, pH, 'rgba(8,10,16,0.95)');
-  ctx.fill(path);
   ctx.restore();
 
   ctx.save();
@@ -184,6 +199,16 @@ export async function drawPlate(ctx, side, player, st, d, avIm, flagIms, isHero,
     ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 2.5; ctx.stroke(path);
     ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.fillRect(rawX + 2, rawY, pW - 4, 4);
     ctx.fillStyle = pColor; ctx.fillRect(isLeft ? rawX : rawX + pW - 10, rawY, 10, pH);
+  } else if (style === 'yt-bold') {
+    ctx.strokeStyle = pColor; ctx.lineWidth = 5; ctx.stroke(path);
+  } else if (style === 'brush-ink') {
+    ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.stroke(path);
+    ctx.fillStyle = pColor; ctx.fillRect(isLeft ? rawX : rawX + pW - 12, rawY + 6, 12, pH - 12);
+  } else if (style === 'tag-duo') {
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2; ctx.stroke(path);
+    ctx.fillStyle = pColor; ctx.fillRect(rawX, rawY, pW, 5);
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    ctx.fillRect(rawX + 16, rawY + pH - 36, pW - 32, 2);
   } else if (style === 't8-blade') {
     ctx.clip(path);
     ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.fillRect(rawX, rawY, pW, 2);
@@ -292,7 +317,7 @@ export async function drawPlate(ctx, side, player, st, d, avIm, flagIms, isHero,
   }
 
   const pName = (player.name || (isLeft ? 'JUGADOR 1' : 'JUGADOR 2')).trim();
-  const baseNameSize = Math.round(60 * ((st.nameScale ?? 100) / 100));
+  const baseNameSize = Math.round((style === 'yt-bold' || style === 'floating-shadow' ? 68 : 60) * ((st.nameScale ?? 100) / 100));
   let nameSize = baseNameSize;
   ctx.font = `900 ${nameSize}px ${fontFamily}`;
   while (ctx.measureText(pName).width > maxTextW && nameSize > 26) {

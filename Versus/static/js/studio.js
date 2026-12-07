@@ -98,6 +98,7 @@ function applyDesignPreset(d) {
     state.headerStyle = d.header || 'theme';
     state.pattern = d.pat || 'theme';
     state.ambient = d.ambient || 'theme';
+    state.postFx = d.postFx || 'theme';
     state.font = d.font || 'theme';
   }
 
@@ -246,8 +247,8 @@ function bindAllControls() {
   bindValue('ax-header', () => state.headerStyle, v => { state.headerStyle = v; }, 'change');
 
   $('btn-reset-axes').onclick = () => {
-    ['split', 'frameStyle', 'dividerStyle', 'emblemStyle', 'plateStyle', 'headerStyle'].forEach(k => { state[k] = 'theme'; });
-    ['ax-split', 'ax-frame', 'ax-divider', 'ax-emblem', 'ax-plate', 'ax-header'].forEach(id => { $(id).value = 'theme'; });
+    ['split', 'frameStyle', 'dividerStyle', 'emblemStyle', 'plateStyle', 'headerStyle', 'postFx'].forEach(k => { state[k] = 'theme'; });
+    ['ax-split', 'ax-frame', 'ax-divider', 'ax-emblem', 'ax-plate', 'ax-header', 'fx-post'].forEach(id => { $(id).value = 'theme'; });
     state.dividerWidth = ''; state.dividerTilt = '';
     $('in-div-w-val').textContent = 'Tema';
     $('in-div-tilt-val').textContent = 'Tema';
@@ -272,6 +273,7 @@ function bindAllControls() {
   $('fx-bg-clear').onclick = () => { state.customBgUrl = ''; $('fx-bg-file').value = ''; scheduleRender(); };
   bindValue('fx-pat', () => state.pattern, v => { state.pattern = v; }, 'change');
   bindValue('fx-ambient', () => state.ambient, v => { state.ambient = v; }, 'change');
+  bindValue('fx-post', () => state.postFx, v => { state.postFx = v; }, 'change');
   bindRange('fx-pat-op', 'fx-pat-op-val', '%', () => state.patternOpacity, v => { state.patternOpacity = v; });
   bindRange('fx-wm-op', 'fx-wm-op-val', '%', () => state.wmOpacity, v => { state.wmOpacity = v; });
   bindValue('fx-avatar-mode', () => state.avatarMode, v => { state.avatarMode = v; }, 'change');

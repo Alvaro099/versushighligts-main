@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Juegos</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
@@ -19,8 +19,7 @@
         <h1 class="home-title">CREA TU MINIATURA</h1>
         <p class="home-subtitle">Selecciona un juego para comenzar a diseñar tu miniatura</p>
 
-        <form>
-            <div class="home-container">
+        <div class="home-container">
                 <a href="{{url_for('home.twoxko')}}" class="home-card">
                     <img src="{{ url_for('static', filename='logos/2xkologo.png') }}" alt="2XKO Logo" class="game-logo">
                 </a>
@@ -53,8 +52,7 @@
                         </div>
                     </div>
                 </a>
-            </div>
-        </form>
+        </div>
     </div>
 </body>
 

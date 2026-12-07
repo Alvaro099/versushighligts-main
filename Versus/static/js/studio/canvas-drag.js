@@ -38,9 +38,21 @@ export function initCanvasDrag({ canvas, hoverPill, state, getHitBoxes, setSelec
     return null;
   }
 
-  canvas.addEventListener('mousemove', (e) => {
+  function endDrag(e) {
+    if (!drag) return;
+    if (e && e.pointerId !== undefined && e.pointerId !== drag.pointerId) return;
+    if (drag.pointerId !== undefined && canvas.hasPointerCapture?.(drag.pointerId)) {
+      try { canvas.releasePointerCapture(drag.pointerId); } catch (_) { /* noop */ }
+    }
+    drag = null;
+    setSelectedKey(null);
+    scheduleRender();
+  }
+
+  canvas.addEventListener('pointermove', (e) => {
     const pt = toCanvasCoords(e);
     if (drag) {
+      if (e.pointerId !== drag.pointerId) return;
       const dx = Math.round(pt.x - drag.startX);
       const dy = Math.round(pt.y - drag.startY);
       const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -74,6 +86,11 @@ export function initCanvasDrag({ canvas, hoverPill, state, getHitBoxes, setSelec
       return;
     }
 
+    if (e.pointerType === 'touch') {
+      hoverPill.style.display = 'none';
+      return;
+    }
+
     const hit = findHit(pt.x, pt.y);
     if (hit && HIT_LABELS[hit]) {
       const rect = canvas.getBoundingClientRect();
@@ -86,11 +103,12 @@ export function initCanvasDrag({ canvas, hoverPill, state, getHitBoxes, setSelec
     }
   });
 
-  canvas.addEventListener('mouseleave', () => {
+  canvas.addEventListener('pointerleave', () => {
     hoverPill.style.display = 'none';
   });
 
-  canvas.addEventListener('mousedown', (e) => {
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     const pt = toCanvasCoords(e);
     const hit = findHit(pt.x, pt.y);
     if (!hit) {
@@ -98,6 +116,8 @@ export function initCanvasDrag({ canvas, hoverPill, state, getHitBoxes, setSelec
       scheduleRender();
       return;
     }
+    e.preventDefault();
+    hoverPill.style.display = 'none';
     setSelectedKey(hit);
     const base = {};
     if (hit === 'p1-char') { base.x = state.p1.x; base.y = state.p1.y; }
@@ -109,15 +129,13 @@ export function initCanvasDrag({ canvas, hoverPill, state, getHitBoxes, setSelec
     else if (hit === 'emblem') { base.embY = state.emblemOffsetY; }
     else if (hit === 'h2h') { base.h2hB = state.h2hOffsetY; }
 
-    drag = { key: hit, startX: pt.x, startY: pt.y, base };
+    drag = { key: hit, pointerId: e.pointerId, startX: pt.x, startY: pt.y, base };
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* noop */ }
     scheduleRender();
   });
 
-  window.addEventListener('mouseup', () => {
-    if (drag) {
-      drag = null;
-      setSelectedKey(null);
-      scheduleRender();
-    }
-  });
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('lostpointercapture', endDrag);
+  window.addEventListener('blur', () => endDrag());
 }

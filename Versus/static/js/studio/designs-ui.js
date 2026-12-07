@@ -135,40 +135,38 @@ export function createDesignsController({ state, baseDesigns, designs, designMap
 
     filtered.forEach((d) => {
       const isActive = state.design === d.id;
-      const card = document.createElement('button');
-      card.type = 'button';
+      const card = document.createElement('div');
       card.className = `design-card ${isActive ? 'active' : ''}`;
-      card.title = d.desc || d.name;
 
       const actionsHtml = d.isCustom
         ? `<div class="design-card-actions">
-            <span class="design-icon-btn" data-action="export" title="Exportar JSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
-            <span class="design-icon-btn is-danger" data-action="delete" title="Eliminar diseño"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></span>
+            <button type="button" class="design-icon-btn" data-action="export" title="Exportar JSON" aria-label="Exportar ${escapeHtml(d.name)} a JSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+            <button type="button" class="design-icon-btn is-danger" data-action="delete" title="Eliminar diseño" aria-label="Eliminar ${escapeHtml(d.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
            </div>`
         : `<div class="design-card-actions">
-            <span class="design-icon-btn" data-action="export" title="Exportar JSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+            <button type="button" class="design-icon-btn" data-action="export" title="Exportar JSON" aria-label="Exportar ${escapeHtml(d.name)} a JSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
            </div>`;
 
       card.innerHTML = `
-        ${buildDesignMiniHtml(d, isActive)}
+        <button type="button" class="design-card-preview-btn" data-action="select" title="${escapeHtml(d.desc || d.name)}" aria-pressed="${isActive}">
+          ${buildDesignMiniHtml(d, isActive)}
+        </button>
         <div class="design-card-footer">
-          <div class="design-card-body ctrl-min-w-0">
+          <button type="button" class="design-card-body-btn ctrl-min-w-0" data-action="select">
             <div class="design-card-name">${escapeHtml(d.name)}</div>
             <div class="design-card-meta">${escapeHtml(d.split)} · ${escapeHtml(d.plate)} · ${escapeHtml(d.font)}</div>
-          </div>
+          </button>
           ${actionsHtml}
         </div>
       `;
-      card.onclick = (e) => {
+      card.addEventListener('click', (e) => {
         const actBtn = e.target.closest('[data-action]');
-        if (actBtn) {
-          e.stopPropagation();
-          if (actBtn.dataset.action === 'export') downloadDesignJson(d);
-          else if (actBtn.dataset.action === 'delete') deleteCustomDesign(d.id);
-          return;
-        }
-        applyDesignPreset(d);
-      };
+        if (!actBtn) return;
+        const action = actBtn.dataset.action;
+        if (action === 'export') downloadDesignJson(d);
+        else if (action === 'delete') deleteCustomDesign(d.id);
+        else if (action === 'select') applyDesignPreset(d);
+      });
       gridEl.appendChild(card);
     });
   }
@@ -367,6 +365,11 @@ export function createDesignsController({ state, baseDesigns, designs, designMap
     if (modal) {
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeCustomDesignModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.style.display !== 'none') {
+          closeCustomDesignModal();
+        }
       });
     }
 

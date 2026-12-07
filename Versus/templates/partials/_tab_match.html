@@ -8,20 +8,20 @@
     </div>
     <div class="ctrl-grid-2">
         <div class="ctrl-field">
-            <label>Nombre / Tag</label>
+            <label for="{{ side }}-name">Nombre / Tag</label>
             <input type="text" id="{{ side }}-name" class="ctrl-input" placeholder="{{ 'Jugador 1' if is_left else 'Jugador 2' }}">
         </div>
         <div class="ctrl-field">
-            <label>Sponsor / Equipo</label>
+            <label for="{{ side }}-sponsor">Sponsor / Equipo</label>
             <input type="text" id="{{ side }}-sponsor" class="ctrl-input" placeholder="{{ 'Ej: VALQ' if is_left else 'Ej: FGC' }}">
         </div>
         <div class="ctrl-field">
-            <label>Twitter / X</label>
+            <label for="{{ side }}-twitter">Twitter / X</label>
             <input type="text" id="{{ side }}-twitter" class="ctrl-input" placeholder="@usuario">
         </div>
         <div class="ctrl-grid-2">
             <div class="ctrl-field">
-                <label>Bracket</label>
+                <label for="{{ side }}-bracket">Bracket</label>
                 <select id="{{ side }}-bracket" class="ctrl-select">
                     <option value="">Ninguno</option>
                     <option value="W">[W] Winners</option>
@@ -29,23 +29,23 @@
                 </select>
             </div>
             <div class="ctrl-field">
-                <label>Score</label>
+                <label for="{{ side }}-score">Score</label>
                 <input type="number" id="{{ side }}-score" class="ctrl-input" min="0" value="0">
             </div>
         </div>
         <div class="ctrl-field">
-            <label>Bandera País</label>
+            <label for="{{ side }}-flag">Bandera País</label>
             <select id="{{ side }}-flag" class="ctrl-select flag-select"></select>
         </div>
         <div class="ctrl-field">
-            <label>Bandera Región</label>
+            <label for="{{ side }}-region">Bandera Región</label>
             <select id="{{ side }}-region" class="ctrl-select flag-select"></select>
         </div>
     </div>
 
     <div class="ctrl-grid-2 ctrl-subgroup">
         <div class="ctrl-field">
-            <label>Personaje {% if game.team_size == 2 %}Principal{% endif %}</label>
+            <label for="{{ side }}-char">Personaje {% if game.team_size == 2 %}Principal{% endif %}</label>
             {% if game.is_custom %}
             <input type="text" id="{{ side }}-char" class="ctrl-input" placeholder="Subtítulo / Personaje (Opcional)">
             {% else %}
@@ -58,7 +58,7 @@
             {% endif %}
         </div>
         <div class="ctrl-field">
-            <label>{% if game.is_custom %}Subir PNG o Foto {{ side|upper }}{% else %}Subir Render Custom {% if game.team_size == 2 %}(1){% endif %}{% endif %}</label>
+            <label for="{{ side }}-char-file">{% if game.is_custom %}Subir PNG o Foto {{ side|upper }}{% else %}Subir Render Custom {% if game.team_size == 2 %}(1){% endif %}{% endif %}</label>
             <input type="file" id="{{ side }}-char-file" class="ctrl-input" accept="image/*">
         </div>
     </div>
@@ -66,7 +66,7 @@
     {% if game.team_size == 2 %}
     <div class="ctrl-grid-2 ctrl-subgroup">
         <div class="ctrl-field">
-            <label>Personaje Secundario</label>
+            <label for="{{ side }}-char2">Personaje Secundario</label>
             <select id="{{ side }}-char2" class="ctrl-select">
                 <option value="">— Seleccionar —</option>
                 {% for p in game.roster %}
@@ -75,7 +75,7 @@
             </select>
         </div>
         <div class="ctrl-field">
-            <label>Subir Render Custom (2)</label>
+            <label for="{{ side }}-char2-file">Subir Render Custom (2)</label>
             <input type="file" id="{{ side }}-char2-file" class="ctrl-input" accept="image/*">
         </div>
     </div>
@@ -83,7 +83,7 @@
 
     <div class="ctrl-grid-2 ctrl-subgroup">
         <div class="ctrl-field">
-            <label>Foto / Avatar de Jugador (Opcional)</label>
+            <label for="{{ side }}-avatar-file">Foto / Avatar de Jugador (Opcional)</label>
             <input type="file" id="{{ side }}-avatar-file" class="ctrl-input" accept="image/*">
         </div>
         <div class="ctrl-field ctrl-field-end">
@@ -93,21 +93,21 @@
 
     <div class="ctrl-grid-3 ctrl-subgroup">
         <div class="ctrl-field">
-            <label>Zoom {{ side|upper }}</label>
+            <label for="{{ side }}-zoom">Zoom {{ side|upper }}</label>
             <div class="ctrl-range-row">
                 <input type="range" id="{{ side }}-zoom" min="40" max="220" step="2" value="100">
                 <span class="ctrl-range-val" id="{{ side }}-zoom-val">100%</span>
             </div>
         </div>
         <div class="ctrl-field">
-            <label>Pos X {{ side|upper }}</label>
+            <label for="{{ side }}-x">Pos X {{ side|upper }}</label>
             <div class="ctrl-range-row">
                 <input type="range" id="{{ side }}-x" min="-450" max="450" step="5" value="0">
                 <span class="ctrl-range-val" id="{{ side }}-x-val">0px</span>
             </div>
         </div>
         <div class="ctrl-field">
-            <label>Pos Y {{ side|upper }}</label>
+            <label for="{{ side }}-y">Pos Y {{ side|upper }}</label>
             <div class="ctrl-range-row">
                 <input type="range" id="{{ side }}-y" min="-350" max="350" step="5" value="0">
                 <span class="ctrl-range-val" id="{{ side }}-y-val">0px</span>
@@ -132,21 +132,21 @@
     {% set def_x2 = -80 if is_left else 80 %}
     <div class="ctrl-grid-3 ctrl-subgroup">
         <div class="ctrl-field">
-            <label>Zoom Sec. {{ side|upper }}</label>
+            <label for="{{ side }}-zoom2">Zoom Sec. {{ side|upper }}</label>
             <div class="ctrl-range-row">
                 <input type="range" id="{{ side }}-zoom2" min="40" max="220" step="2" value="95">
                 <span class="ctrl-range-val" id="{{ side }}-zoom2-val">95%</span>
             </div>
         </div>
         <div class="ctrl-field">
-            <label>Pos X Sec. {{ side|upper }}</label>
+            <label for="{{ side }}-x2">Pos X Sec. {{ side|upper }}</label>
             <div class="ctrl-range-row">
                 <input type="range" id="{{ side }}-x2" min="-450" max="450" step="5" value="{{ def_x2 }}">
                 <span class="ctrl-range-val" id="{{ side }}-x2-val">{{ def_x2 }}px</span>
             </div>
         </div>
         <div class="ctrl-field">
-            <label>Pos Y Sec. {{ side|upper }}</label>
+            <label for="{{ side }}-y2">Pos Y Sec. {{ side|upper }}</label>
             <div class="ctrl-range-row">
                 <input type="range" id="{{ side }}-y2" min="-350" max="350" step="5" value="20">
                 <span class="ctrl-range-val" id="{{ side }}-y2-val">20px</span>
@@ -157,24 +157,24 @@
 </div>
 {% endmacro %}
 
-<div class="studio-tab-panel active" id="tab-match">
+<div class="studio-tab-panel active" id="tab-match" role="tabpanel" aria-labelledby="tab-btn-match">
     <div class="ctrl-section">
         <div class="ctrl-section-title">Información del Torneo</div>
         <div class="ctrl-grid-2">
             <div class="ctrl-field">
-                <label>Nombre del Torneo</label>
+                <label for="in-tournament">Nombre del Torneo</label>
                 <input type="text" id="in-tournament" class="ctrl-input" placeholder="Ej: VALQUIRIA SEMANALES">
             </div>
             <div class="ctrl-field">
-                <label>Fase / Ronda</label>
+                <label for="in-phase">Fase / Ronda</label>
                 <input type="text" id="in-phase" class="ctrl-input" placeholder="Ej: GRAND FINALS">
             </div>
             <div class="ctrl-field">
-                <label>Formato (Opcional)</label>
+                <label for="in-format">Formato (Opcional)</label>
                 <input type="text" id="in-format" class="ctrl-input" placeholder="Ej: FT3 / BO5">
             </div>
             <div class="ctrl-field">
-                <label>Subtítulo Inferior</label>
+                <label for="in-subtitle">Subtítulo Inferior</label>
                 <input type="text" id="in-subtitle" class="ctrl-input" placeholder="Ej: TOP 8 · STREAM EN VIVO">
             </div>
         </div>
@@ -186,11 +186,11 @@
                 </label>
             </div>
             <div class="ctrl-field">
-                <label>H2H P1</label>
+                <label for="in-h2h-p1">H2H P1</label>
                 <input type="number" id="in-h2h-p1" class="ctrl-input" min="0" value="0">
             </div>
             <div class="ctrl-field">
-                <label>H2H P2</label>
+                <label for="in-h2h-p2">H2H P2</label>
                 <input type="number" id="in-h2h-p2" class="ctrl-input" min="0" value="0">
             </div>
         </div>

@@ -46,7 +46,11 @@ function scheduleRender() {
 }
 
 function switchTab(tabName) {
-  document.querySelectorAll('.studio-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+  document.querySelectorAll('.studio-tab-btn').forEach((b) => {
+    const isActive = b.dataset.tab === tabName;
+    b.classList.toggle('active', isActive);
+    b.setAttribute('aria-selected', String(isActive));
+  });
   document.querySelectorAll('.studio-tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabName}`));
 }
 

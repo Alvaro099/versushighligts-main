@@ -1,4 +1,4 @@
-<div class="studio-tab-panel" id="tab-arch">
+<div class="studio-tab-panel" id="tab-arch" role="tabpanel" aria-labelledby="tab-btn-arch">
     <div class="ctrl-section">
         <div class="ctrl-section-title">
             <span>Ejes de Diseño</span>
@@ -6,7 +6,7 @@
         </div>
         <div class="ctrl-grid-2">
             <div class="ctrl-field">
-                <label>Split (Geometría)</label>
+                <label for="ax-split">Split (Geometría)</label>
                 <select id="ax-split" class="ctrl-select">
                     <option value="theme">Del Tema</option>
                     <optgroup label="VersusHighlights (Propios)">
@@ -25,7 +25,7 @@
                 </select>
             </div>
             <div class="ctrl-field">
-                <label>Frame (Marco)</label>
+                <label for="ax-frame">Frame (Marco)</label>
                 <select id="ax-frame" class="ctrl-select">
                     <option value="theme">Del Tema</option>
                     <optgroup label="VersusHighlights (Propios)">
@@ -43,7 +43,7 @@
                 </select>
             </div>
             <div class="ctrl-field">
-                <label>Divider (Separador)</label>
+                <label for="ax-divider">Divider (Separador)</label>
                 <select id="ax-divider" class="ctrl-select">
                     <option value="theme">Del Tema</option>
                     <option value="solid-glow">solid-glow</option>
@@ -54,7 +54,7 @@
                 </select>
             </div>
             <div class="ctrl-field">
-                <label>Emblem (Emblema VS)</label>
+                <label for="ax-emblem">Emblem (Emblema VS)</label>
                 <select id="ax-emblem" class="ctrl-select">
                     <option value="theme">Del Tema</option>
                     <optgroup label="VersusHighlights (Propios)">
@@ -74,7 +74,7 @@
                 </select>
             </div>
             <div class="ctrl-field">
-                <label>Plate (Placas)</label>
+                <label for="ax-plate">Plate (Placas)</label>
                 <select id="ax-plate" class="ctrl-select">
                     <option value="theme">Del Tema</option>
                     <optgroup label="VersusHighlights (Propios)">
@@ -93,7 +93,7 @@
                 </select>
             </div>
             <div class="ctrl-field">
-                <label>Header (Cabecera)</label>
+                <label for="ax-header">Header (Cabecera)</label>
                 <select id="ax-header" class="ctrl-select">
                     <option value="theme">Del Tema</option>
                     <optgroup label="VersusHighlights (Propios)">
@@ -117,53 +117,53 @@
         <div class="ctrl-section-title">Ajustes Milimétricos</div>
         <div class="ctrl-grid-2">
             <div class="ctrl-field">
-                <label>Texto Emblema VS</label>
+                <label for="in-emblem-text">Texto Emblema VS</label>
                 <input type="text" id="in-emblem-text" class="ctrl-input" value="VS">
             </div>
             <div class="ctrl-field">
-                <label>Escala Emblema</label>
+                <label for="in-emblem-scale">Escala Emblema</label>
                 <div class="ctrl-range-row">
                     <input type="range" id="in-emblem-scale" min="50" max="160" step="2" value="100">
                     <span class="ctrl-range-val" id="in-emblem-scale-val">100%</span>
                 </div>
             </div>
             <div class="ctrl-field">
-                <label>Altura Placas (Bottom)</label>
+                <label for="in-plate-bottom">Altura Placas (Bottom)</label>
                 <div class="ctrl-range-row">
                     <input type="range" id="in-plate-bottom" min="30" max="420" step="2" value="158">
                     <span class="ctrl-range-val" id="in-plate-bottom-val">158px</span>
                 </div>
             </div>
             <div class="ctrl-field">
-                <label>Ancho Placas</label>
+                <label for="in-plate-width">Ancho Placas</label>
                 <div class="ctrl-range-row">
                     <input type="range" id="in-plate-width" min="520" max="880" step="10" value="790">
                     <span class="ctrl-range-val" id="in-plate-width-val">790px</span>
                 </div>
             </div>
             <div class="ctrl-field">
-                <label>Escala Placas</label>
+                <label for="in-plate-scale">Escala Placas</label>
                 <div class="ctrl-range-row">
                     <input type="range" id="in-plate-scale" min="70" max="125" step="1" value="100">
                     <span class="ctrl-range-val" id="in-plate-scale-val">100%</span>
                 </div>
             </div>
             <div class="ctrl-field">
-                <label>Escala Nombres</label>
+                <label for="in-name-scale">Escala Nombres</label>
                 <div class="ctrl-range-row">
                     <input type="range" id="in-name-scale" min="70" max="135" step="2" value="100">
                     <span class="ctrl-range-val" id="in-name-scale-val">100%</span>
                 </div>
             </div>
             <div class="ctrl-field">
-                <label>Ancho Divisor (divW)</label>
+                <label for="in-div-w">Ancho Divisor (divW)</label>
                 <div class="ctrl-range-row">
                     <input type="range" id="in-div-w" min="0" max="60" step="1" value="">
                     <span class="ctrl-range-val" id="in-div-w-val">Tema</span>
                 </div>
             </div>
             <div class="ctrl-field">
-                <label>Inclinación Divisor (divTilt)</label>
+                <label for="in-div-tilt">Inclinación Divisor (divTilt)</label>
                 <div class="ctrl-range-row">
                     <input type="range" id="in-div-tilt" min="-18" max="18" step="0.5" value="">
                     <span class="ctrl-range-val" id="in-div-tilt-val">Tema</span>

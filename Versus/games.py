@@ -89,6 +89,18 @@ GAMES = {
             "Venom", "Unika", "Lucy"
         ],
     },
+    'custom': {
+        'key': 'custom',
+        'title': 'CUSTOM VERSUS',
+        'theme_class': 'custom-theme',
+        'accent': '#6366f1',
+        'char_folder': '',
+        'logo': '',
+        'default_design': 'valquiria-bg',
+        'team_size': 1,
+        'is_custom': True,
+        'roster': [],
+    },
 }
 
 
@@ -103,6 +115,8 @@ def resolve_character_map(game_key: str) -> dict:
         return {}
 
     folder = game['char_folder']
+    if not folder:
+        return {}
     dir_path = characters_path(folder)
     if not os.path.isdir(dir_path):
         return {}

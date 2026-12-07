@@ -56,3 +56,9 @@ def twoxko():
 @bp.route('/Strive/crear', methods=['GET', 'POST'])
 def strive():
     return _render_game_studio('strive')
+
+
+@bp.route('/CUSTOM')
+@bp.route('/CUSTOM/crear', methods=['GET', 'POST'])
+def custom():
+    return _render_game_studio('custom')

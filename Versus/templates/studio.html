@@ -22,6 +22,7 @@
             <a href="{{ url_for('home.sf6') }}" class="studio-nav-pill {% if game.key == 'sf6' %}active{% endif %}">SF6</a>
             <a href="{{ url_for('home.twoxko') }}" class="studio-nav-pill {% if game.key == '2xko' %}active{% endif %}">2XKO</a>
             <a href="{{ url_for('home.strive') }}" class="studio-nav-pill {% if game.key == 'strive' %}active{% endif %}">Strive</a>
+            <a href="{{ url_for('home.custom') }}" class="studio-nav-pill {% if game.key == 'custom' %}active{% endif %}">Custom</a>
         </div>
     </nav>
 
@@ -168,15 +169,19 @@
                     <div class="ctrl-grid-2 ctrl-subgroup">
                         <div class="ctrl-field">
                             <label>Personaje {% if game.team_size == 2 %}Principal{% endif %}</label>
+                            {% if game.is_custom %}
+                            <input type="text" id="p1-char" class="ctrl-input" placeholder="Subtítulo / Personaje (Opcional)">
+                            {% else %}
                             <select id="p1-char" class="ctrl-select">
                                 <option value="">— Seleccionar —</option>
                                 {% for p in game.roster %}
                                 <option value="{{ p }}">{{ p }}</option>
                                 {% endfor %}
                             </select>
+                            {% endif %}
                         </div>
                         <div class="ctrl-field">
-                            <label>Subir Render Custom {% if game.team_size == 2 %}(1){% endif %}</label>
+                            <label>{% if game.is_custom %}Subir PNG o Foto P1{% else %}Subir Render Custom {% if game.team_size == 2 %}(1){% endif %}{% endif %}</label>
                             <input type="file" id="p1-char-file" class="ctrl-input" accept="image/*">
                         </div>
                     </div>
@@ -316,15 +321,19 @@
                     <div class="ctrl-grid-2 ctrl-subgroup">
                         <div class="ctrl-field">
                             <label>Personaje {% if game.team_size == 2 %}Principal{% endif %}</label>
+                            {% if game.is_custom %}
+                            <input type="text" id="p2-char" class="ctrl-input" placeholder="Subtítulo / Personaje (Opcional)">
+                            {% else %}
                             <select id="p2-char" class="ctrl-select">
                                 <option value="">— Seleccionar —</option>
                                 {% for p in game.roster %}
                                 <option value="{{ p }}">{{ p }}</option>
                                 {% endfor %}
                             </select>
+                            {% endif %}
                         </div>
                         <div class="ctrl-field">
-                            <label>Subir Render Custom {% if game.team_size == 2 %}(1){% endif %}</label>
+                            <label>{% if game.is_custom %}Subir PNG o Foto P2{% else %}Subir Render Custom {% if game.team_size == 2 %}(1){% endif %}{% endif %}</label>
                             <input type="file" id="p2-char-file" class="ctrl-input" accept="image/*">
                         </div>
                     </div>

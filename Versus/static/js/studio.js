@@ -420,7 +420,7 @@
       bindValue(`${side}-score`, () => p.score, v => { p.score = Number(v) || 0; });
       bindValue(`${side}-flag`, () => p.flag, v => { p.flag = v; }, 'change');
       bindValue(`${side}-region`, () => p.region, v => { p.region = v; }, 'change');
-      bindValue(`${side}-char`, () => p.character, v => { p.character = v; }, 'change');
+      bindValue(`${side}-char`, () => p.character, v => { p.character = v; });
       bindValue(`${side}-char2`, () => p.character2, v => { p.character2 = v; }, 'change');
 
       bindFile(`${side}-char-file`, url => { p.customCharUrl = url; });

@@ -96,9 +96,7 @@ body {
     margin-bottom: 10px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    background: linear-gradient(135deg, #fff 0%, var(--text-secondary) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text-primary);
 }
 
 .home-subtitle {
@@ -163,6 +161,42 @@ body {
 
 .home-card:hover .game-logo {
     transform: scale(1.05);
+}
+
+.home-card-custom {
+    grid-column: 1 / -1;
+    height: 120px;
+    border-style: dashed;
+    border-width: 1.5px;
+    border-color: rgba(99, 102, 241, 0.45);
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.custom-card-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.custom-card-content svg {
+    color: var(--accent-primary);
+    flex-shrink: 0;
+}
+
+.custom-card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--text-primary);
+}
+
+.custom-card-sub {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
 }
 
 /* --- 4. Form Pages (sf6.html, strive.html, tekken8.html, 2xko.html) --- */

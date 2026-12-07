@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ game.title }} — Studio Versus Canvas 2D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Bebas+Neue&family=Black+Ops+One&family=Chakra+Petch:ital,wght@0,700;1,700&family=Exo+2:ital,wght@0,700;0,800;1,800&family=Montserrat:ital,wght@0,700;0,800;1,800&family=Orbitron:wght@700;900&family=Oswald:wght@600;700&family=Russo+One&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/studio.css') }}">
+</head>
+
+<body>
+    <nav class="app-navbar">
+        <a href="{{ url_for('home.index') }}" class="navbar-brand">
+            <span class="brand-versus">VERSUS</span><span class="brand-highlights">HIGHLIGHTS</span>
+        </a>
+        <div class="studio-nav-links">
+            <a href="{{ url_for('home.tekken8') }}" class="studio-nav-pill {% if game.key == 'tekken8' %}active{% endif %}">Tekken 8</a>
+            <a href="{{ url_for('home.sf6') }}" class="studio-nav-pill {% if game.key == 'sf6' %}active{% endif %}">SF6</a>
+            <a href="{{ url_for('home.twoxko') }}" class="studio-nav-pill {% if game.key == '2xko' %}active{% endif %}">2XKO</a>
+            <a href="{{ url_for('home.strive') }}" class="studio-nav-pill {% if game.key == 'strive' %}active{% endif %}">Strive</a>
+        </div>
+    </nav>
+
+    <div class="studio-shell">
+        <!-- IZQUIERDA: LIENZO CANVAS 2D 1920x1080 EN VIVO -->
+        <div class="studio-preview-col">
+            <div class="studio-stage-card">
+                <div class="studio-stage-header">
+                    <div class="studio-game-badge">
+                        <span>{{ game.title }}</span>
+                        <span class="design-tier">1920×1080 · CANVAS 2D</span>
+                    </div>
+                    <span class="studio-hint">Arrastra personajes, placas, header o VS directo en el lienzo</span>
+                </div>
+
+                <div class="studio-canvas-wrap">
+                    <canvas id="vs-canvas" width="1920" height="1080"></canvas>
+                    <div id="canvas-hover-pill"></div>
+                </div>
+            </div>
+
+            <div class="studio-export-bar">
+                <button type="button" id="btn-export-png" class="studio-btn studio-btn-primary">
+                    ⬇ Descargar PNG (1920×1080)
+                </button>
+                <button type="button" id="btn-export-webp" class="studio-btn studio-btn-alt">
+                    Descargar WebP
+                </button>
+                <button type="button" id="btn-export-jpg" class="studio-btn studio-btn-alt">
+                    Descargar JPG
+                </button>
+                <button type="button" id="btn-reset-pos" class="studio-btn studio-btn-alt">
+                    ↺ Reset Posiciones
+                </button>
+            </div>
+        </div>
+
+        <!-- DERECHA: PANEL DE CONTROLES POR PESTAÑAS -->
+        <div class="studio-controls-col">
+            <div class="studio-tabs">
+                <button type="button" class="studio-tab-btn active" data-tab="match">👥 Match</button>
+                <button type="button" class="studio-tab-btn" data-tab="designs">🎨 Diseños</button>
+                <button type="button" class="studio-tab-btn" data-tab="arch">🧩 Ejes</button>
+                <button type="button" class="studio-tab-btn" data-tab="fx">🌈 Fondo & FX</button>
+            </div>
+
+            <!-- TAB 1: JUGADORES & MATCH -->
+            <div class="studio-tab-panel active" id="tab-match">
+                <div class="ctrl-section">
+                    <div class="ctrl-section-title">Información del Torneo</div>
+                    <div class="ctrl-grid-2">
+                        <div class="ctrl-field">
+                            <label>Nombre del Torneo</label>
+                            <input type="text" id="in-tournament" class="ctrl-input" placeholder="Ej: VALQUIRIA SEMANALES">
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Fase / Ronda</label>
+                            <input type="text" id="in-phase" class="ctrl-input" placeholder="Ej: GRAND FINALS">
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Formato (Opcional)</label>
+                            <input type="text" id="in-format" class="ctrl-input" placeholder="Ej: FT3 / BO5">
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Subtítulo Inferior</label>
+                            <input type="text" id="in-subtitle" class="ctrl-input" placeholder="Ej: TOP 8 · STREAM EN VIVO">
+                        </div>
+                    </div>
+                    <div class="ctrl-grid-3" style="margin-top: 12px;">
+                        <div class="ctrl-field">
+                            <label class="custom-switch">
+                                <input type="checkbox" id="in-show-h2h">
+                                <span class="small">Mostrar H2H</span>
+                            </label>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>H2H P1</label>
+                            <input type="number" id="in-h2h-p1" class="ctrl-input" min="0" value="0">
+                        </div>
+                        <div class="ctrl-field">
+                            <label>H2H P2</label>
+                            <input type="number" id="in-h2h-p2" class="ctrl-input" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JUGADOR 1 -->
+                <div class="ctrl-section">
+                    <div class="ctrl-section-title">
+                        <span class="player-col-p1">Jugador 1 (Izquierda)</span>
+                        <button type="button" class="ctrl-mini-btn" id="btn-swap-players">⇄ Intercambiar P1/P2</button>
+                    </div>
+                    <div class="ctrl-grid-2">
+                        <div class="ctrl-field">
+                            <label>Nombre / Tag</label>
+                            <input type="text" id="p1-name" class="ctrl-input" placeholder="Jugador 1">
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Sponsor / Equipo</label>
+                            <input type="text" id="p1-sponsor" class="ctrl-input" placeholder="Ej: VALQ">
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Twitter / X</label>
+                            <input type="text" id="p1-twitter" class="ctrl-input" placeholder="@usuario">
+                        </div>
+                        <div class="ctrl-grid-2">
+                            <div class="ctrl-field">
+                                <label>Bracket</label>
+                                <select id="p1-bracket" class="ctrl-select">
+                                    <option value="">Ninguno</option>
+                                    <option value="W">[W] Winners</option>
+                                    <option value="L">[L] Losers</option>
+                                </select>
+                            </div>
+                            <div class="ctrl-field">
+                                <label>Score</label>
+                                <input type="number" id="p1-score" class="ctrl-input" min="0" value="0">
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Bandera País</label>
+                            <select id="p1-flag" class="ctrl-select flag-select"></select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Bandera Región</label>
+                            <select id="p1-region" class="ctrl-select flag-select"></select>
+                        </div>
+                    </div>
+
+                    <div class="ctrl-grid-2" style="margin-top: 12px;">
+                        <div class="ctrl-field">
+                            <label>Personaje {% if game.team_size == 2 %}Principal{% endif %}</label>
+                            <select id="p1-char" class="ctrl-select">
+                                <option value="">— Seleccionar —</option>
+                                {% for p in game.roster %}
+                                <option value="{{ p }}">{{ p }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Subir Render Custom {% if game.team_size == 2 %}(1){% endif %}</label>
+                            <input type="file" id="p1-char-file" class="ctrl-input" accept="image/*">
+                        </div>
+                    </div>
+
+                    {% if game.team_size == 2 %}
+                    <div class="ctrl-grid-2" style="margin-top: 10px;">
+                        <div class="ctrl-field">
+                            <label>Personaje Secundario</label>
+                            <select id="p1-char2" class="ctrl-select">
+                                <option value="">— Seleccionar —</option>
+                                {% for p in game.roster %}
+                                <option value="{{ p }}">{{ p }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Subir Render Custom (2)</label>
+                            <input type="file" id="p1-char2-file" class="ctrl-input" accept="image/*">
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="ctrl-grid-2" style="margin-top: 10px;">
+                        <div class="ctrl-field">
+                            <label>Foto / Avatar de Jugador (Opcional)</label>
+                            <input type="file" id="p1-avatar-file" class="ctrl-input" accept="image/*">
+                        </div>
+                        <div class="ctrl-field" style="justify-content: flex-end;">
+                            <button type="button" class="ctrl-mini-btn" id="p1-clear-uploads">Limpiar archivos P1</button>
+                        </div>
+                    </div>
+
+                    <div class="ctrl-grid-3" style="margin-top: 12px;">
+                        <div class="ctrl-field">
+                            <label>Zoom P1</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="p1-zoom" min="40" max="220" step="2" value="100">
+                                <span class="ctrl-range-val" id="p1-zoom-val">100%</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Pos X P1</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="p1-x" min="-450" max="450" step="5" value="0">
+                                <span class="ctrl-range-val" id="p1-x-val">0px</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Pos Y P1</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="p1-y" min="-350" max="350" step="5" value="0">
+                                <span class="ctrl-range-val" id="p1-y-val">0px</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 8px; display: flex; gap: 18px; flex-wrap: wrap;">
+                        <label class="custom-switch">
+                            <input type="checkbox" id="p1-flip">
+                            <span class="small">Espejar P1</span>
+                        </label>
+                        {% if game.team_size == 2 %}
+                        <label class="custom-switch">
+                            <input type="checkbox" id="p1-flip2">
+                            <span class="small">Espejar Secundario P1</span>
+                        </label>
+                        {% endif %}
+                    </div>
+                    {% if game.team_size == 2 %}
+                    <div class="ctrl-grid-3" style="margin-top: 10px;">
+                        <div class="ctrl-field">
+                            <label>Zoom Sec. P1</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="p1-zoom2" min="40" max="220" step="2" value="95">
+                                <span class="ctrl-range-val" id="p1-zoom2-val">95%</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Pos X Sec. P1</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="p1-x2" min="-450" max="450" step="5" value="-80">
+                                <span class="ctrl-range-val" id="p1-x2-val">-80px</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Pos Y Sec. P1</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="p1-y2" min="-350" max="350" step="5" value="20">
+                                <span class="ctrl-range-val" id="p1-y2-val">20px</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- JUGADOR 2 -->
+                <div class="ctrl-section">
+                    <div class="ctrl-section-title">
+                        <span class="player-col-p2">Jugador 2 (Derecha)</span>
+                    </div>
+                    <div class="ctrl-grid-2">
+                        <div class="ctrl-field">
+                            <label>Nombre / Tag</label>
+                            <input type="text" id="p2-name" class="ctrl-input" placeholder="Jugador 2">
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Sponsor / Equipo</label>
+                            <input type="text" id="p2-sponsor" class="ctrl-input" placeholder="Ej: FGC">
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Twitter / X</label>
+                            <input type="text" id="p2-twitter" class="ctrl-input" placeholder="@usuario">
+                        </div>
+                        <div class="ctrl-grid-2">
+                            <div class="ctrl-field">
+                                <label>Bracket</label>
+                                <select id="p2-bracket" class="ctrl-select">
+                                    <option value="">Ninguno</option>
+                                    <option value="W">[W] Winners</option>
+                                    <option value="L">[L] Losers</option>
+                                </select>
+                            </div>
+                            <div class="ctrl-field">
+                                <label>Score</label>
+                                <input type="number" id="p2-score" class="ctrl-input" min="0" value="0">
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Bandera País</label>
+                            <select id="p2-flag" class="ctrl-select flag-select"></select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Bandera Región</label>
+                            <select id="p2-region" class="ctrl-select flag-select"></select>
+                        </div>
+                    </div>
+
+                    <div class="ctrl-grid-2" style="margin-top: 12px;">
+                        <div class="ctrl-field">
+                            <label>Personaje {% if game.team_size == 2 %}Principal{% endif %}</label>
+                            <select id="p2-char" class="ctrl-select">
+                                <option value="">— Seleccionar —</option>
+                                {% for p in game.roster %}
+                                <option value="{{ p }}">{{ p }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Subir Render Custom {% if game.team_size == 2 %}(1){% endif %}</label>
+                            <input type="file" id="p2-char-file" class="ctrl-input" accept="image/*">
+                        </div>
+                    </div>
+
+                    {% if game.team_size == 2 %}
+                    <div class="ctrl-grid-2" style="margin-top: 10px;">
+                        <div class="ctrl-field">
+                            <label>Personaje Secundario</label>
+                            <select id="p2-char2" class="ctrl-select">
+                                <option value="">— Seleccionar —</option>
+                                {% for p in game.roster %}
+                                <option value="{{ p }}">{{ p }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Subir Render Custom (2)</label>
+                            <input type="file" id="p2-char2-file" class="ctrl-input" accept="image/*">
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="ctrl-grid-2" style="margin-top: 10px;">
+                        <div class="ctrl-field">
+                            <label>Foto / Avatar de Jugador (Opcional)</label>
+                            <input type="file" id="p2-avatar-file" class="ctrl-input" accept="image/*">
+                        </div>
+                        <div class="ctrl-field" style="justify-content: flex-end;">
+                            <button type="button" class="ctrl-mini-btn" id="p2-clear-uploads">Limpiar archivos P2</button>
+                        </div>
+                    </div>
+
+                    <div class="ctrl-grid-3" style="margin-top: 12px;">
+                        <div class="ctrl-field">
+                            <label>Zoom P2</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="p2-zoom" min="40" max="220" step="2" value="100">
+                                <span class="ctrl-range-val" id="p2-zoom-val">100%</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Pos X P2</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="p2-x" min="-450" max="450" step="5" value="0">
+                                <span class="ctrl-range-val" id="p2-x-val">0px</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Pos Y P2</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="p2-y" min="-350" max="350" step="5" value="0">
+                                <span class="ctrl-range-val" id="p2-y-val">0px</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 8px; display: flex; gap: 18px; flex-wrap: wrap;">
+                        <label class="custom-switch">
+                            <input type="checkbox" id="p2-flip" checked>
+                            <span class="small">Espejar P2</span>
+                        </label>
+                        {% if game.team_size == 2 %}
+                        <label class="custom-switch">
+                            <input type="checkbox" id="p2-flip2" checked>
+                            <span class="small">Espejar Secundario P2</span>
+                        </label>
+                        {% endif %}
+                    </div>
+                    {% if game.team_size == 2 %}
+                    <div class="ctrl-grid-3" style="margin-top: 10px;">
+                        <div class="ctrl-field">
+                            <label>Zoom Sec. P2</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="p2-zoom2" min="40" max="220" step="2" value="95">
+                                <span class="ctrl-range-val" id="p2-zoom2-val">95%</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Pos X Sec. P2</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="p2-x2" min="-450" max="450" step="5" value="80">
+                                <span class="ctrl-range-val" id="p2-x2-val">80px</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Pos Y Sec. P2</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="p2-y2" min="-350" max="350" step="5" value="20">
+                                <span class="ctrl-range-val" id="p2-y2-val">20px</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- TAB 2: CATÁLOGO DE DISEÑOS -->
+            <div class="studio-tab-panel" id="tab-designs">
+                <div class="design-cats" id="design-cats"></div>
+                <div class="design-grid" id="design-grid"></div>
+            </div>
+
+            <!-- TAB 3: ARQUITECTURA (EJES COMBINABLES) -->
+            <div class="studio-tab-panel" id="tab-arch">
+                <div class="ctrl-section">
+                    <div class="ctrl-section-title">
+                        <span>Ejes de Diseño</span>
+                        <button type="button" class="ctrl-mini-btn" id="btn-reset-axes">Usar todo del Tema</button>
+                    </div>
+                    <div class="ctrl-grid-2">
+                        <div class="ctrl-field">
+                            <label>Split (Geometría)</label>
+                            <select id="ax-split" class="ctrl-select">
+                                <option value="theme">Del Tema</option>
+                                <option value="vertical">vertical</option>
+                                <option value="diag-left">diag-left</option>
+                                <option value="diag-right">diag-right</option>
+                                <option value="chevron">chevron</option>
+                                <option value="horizon">horizon</option>
+                                <option value="framed-cards">framed-cards</option>
+                                <option value="radial-clash">radial-clash</option>
+                                <option value="triple-stripe">triple-stripe</option>
+                                <option value="minimal-clean">minimal-clean</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Frame (Marco)</label>
+                            <select id="ax-frame" class="ctrl-select">
+                                <option value="theme">Del Tema</option>
+                                <option value="arcade-teeth">arcade-teeth</option>
+                                <option value="cyber-corners">cyber-corners</option>
+                                <option value="cinematic-bars">cinematic-bars</option>
+                                <option value="double-gold">double-gold</option>
+                                <option value="hazard-tape">hazard-tape</option>
+                                <option value="manga-ink">manga-ink</option>
+                                <option value="neon-tube">neon-tube</option>
+                                <option value="minimal-line">minimal-line</option>
+                                <option value="none">none</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Divider (Separador)</label>
+                            <select id="ax-divider" class="ctrl-select">
+                                <option value="theme">Del Tema</option>
+                                <option value="x-tape">x-tape</option>
+                                <option value="chevron-stream">chevron-stream</option>
+                                <option value="hazard-scroll">hazard-scroll</option>
+                                <option value="energy-beam">energy-beam</option>
+                                <option value="lightning-crack">lightning-crack</option>
+                                <option value="scan-rail">scan-rail</option>
+                                <option value="ticker-vs">ticker-vs</option>
+                                <option value="solid-glow">solid-glow</option>
+                                <option value="hairline">hairline</option>
+                                <option value="none">none</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Emblem (Emblema VS)</label>
+                            <select id="ax-emblem" class="ctrl-select">
+                                <option value="theme">Del Tema</option>
+                                <option value="winged">winged</option>
+                                <option value="diamond-shield">diamond-shield</option>
+                                <option value="circle-ring">circle-ring</option>
+                                <option value="hex-core">hex-core</option>
+                                <option value="comic-burst">comic-burst</option>
+                                <option value="pill-tag">pill-tag</option>
+                                <option value="monolith">monolith</option>
+                                <option value="slash-bolt">slash-bolt</option>
+                                <option value="minimal-text">minimal-text</option>
+                                <option value="none">none</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Plate (Placas)</label>
+                            <select id="ax-plate" class="ctrl-select">
+                                <option value="theme">Del Tema</option>
+                                <option value="arcade-box">arcade-box</option>
+                                <option value="t8-blade">t8-blade</option>
+                                <option value="glass-pill">glass-pill</option>
+                                <option value="floating-clean">floating-clean</option>
+                                <option value="corner-ribbon">corner-ribbon</option>
+                                <option value="hex-plate">hex-plate</option>
+                                <option value="comic-skew">comic-skew</option>
+                                <option value="stacked-banner">stacked-banner</option>
+                                <option value="luxury-thin">luxury-thin</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Header (Cabecera)</label>
+                            <select id="ax-header" class="ctrl-select">
+                                <option value="theme">Del Tema</option>
+                                <option value="trapezoid">trapezoid</option>
+                                <option value="floating-pill">floating-pill</option>
+                                <option value="full-ribbon">full-ribbon</option>
+                                <option value="hex-crest">hex-crest</option>
+                                <option value="minimal-text">minimal-text</option>
+                                <option value="skew-tag">skew-tag</option>
+                                <option value="none">none</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ctrl-section">
+                    <div class="ctrl-section-title">Ajustes Milimétricos</div>
+                    <div class="ctrl-grid-2">
+                        <div class="ctrl-field">
+                            <label>Texto Emblema VS</label>
+                            <input type="text" id="in-emblem-text" class="ctrl-input" value="VS">
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Escala Emblema</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="in-emblem-scale" min="50" max="160" step="2" value="100">
+                                <span class="ctrl-range-val" id="in-emblem-scale-val">100%</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Altura Placas (Bottom)</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="in-plate-bottom" min="30" max="420" step="2" value="158">
+                                <span class="ctrl-range-val" id="in-plate-bottom-val">158px</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Ancho Placas</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="in-plate-width" min="520" max="880" step="10" value="790">
+                                <span class="ctrl-range-val" id="in-plate-width-val">790px</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Escala Placas</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="in-plate-scale" min="70" max="125" step="1" value="100">
+                                <span class="ctrl-range-val" id="in-plate-scale-val">100%</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Escala Nombres</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="in-name-scale" min="70" max="135" step="2" value="100">
+                                <span class="ctrl-range-val" id="in-name-scale-val">100%</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Ancho Divisor (divW)</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="in-div-w" min="0" max="60" step="1" value="">
+                                <span class="ctrl-range-val" id="in-div-w-val">Tema</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Inclinación Divisor (divTilt)</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="in-div-tilt" min="-18" max="18" step="0.5" value="">
+                                <span class="ctrl-range-val" id="in-div-tilt-val">Tema</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ctrl-grid-3" style="margin-top: 12px;">
+                        <label class="custom-switch"><input type="checkbox" id="in-show-sponsor" checked><span class="small">Sponsor</span></label>
+                        <label class="custom-switch"><input type="checkbox" id="in-show-char" checked><span class="small">Nombre Char</span></label>
+                        <label class="custom-switch"><input type="checkbox" id="in-show-score"><span class="small">Score Box</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: FONDO, PATRÓN, AMBIENT & COLORES -->
+            <div class="studio-tab-panel" id="tab-fx">
+                <div class="ctrl-section">
+                    <div class="ctrl-section-title">Fondo, Patrón & Efectos</div>
+                    <div class="ctrl-grid-2">
+                        <div class="ctrl-field">
+                            <label>Modo de Fondo</label>
+                            <select id="fx-bg-mode" class="ctrl-select">
+                                <option value="theme">Del Tema</option>
+                                <option value="custom">Colores Personalizados</option>
+                                <option value="transparent">Transparente (PNG)</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Subir Fondo Custom</label>
+                            <div style="display: flex; gap: 6px;">
+                                <input type="file" id="fx-bg-file" class="ctrl-input" accept="image/*">
+                                <button type="button" class="ctrl-mini-btn" id="fx-bg-clear">✕</button>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Patrón (pat)</label>
+                            <select id="fx-pat" class="ctrl-select">
+                                <option value="theme">Del Tema</option>
+                                <option value="symbols">symbols</option>
+                                <option value="grid">grid</option>
+                                <option value="halftone">halftone</option>
+                                <option value="diagonal">diagonal</option>
+                                <option value="hex">hex</option>
+                                <option value="chevrons">chevrons</option>
+                                <option value="rings">rings</option>
+                                <option value="stars">stars</option>
+                                <option value="none">none</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Efecto Ambiental (ambient)</label>
+                            <select id="fx-ambient" class="ctrl-select">
+                                <option value="theme">Del Tema</option>
+                                <option value="pulse-glow">pulse-glow</option>
+                                <option value="shimmer-sweep">shimmer-sweep</option>
+                                <option value="energy-sparks">energy-sparks</option>
+                                <option value="spotlight-sway">spotlight-sway</option>
+                                <option value="scanline-crt">scanline-crt</option>
+                                <option value="none">none</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Opacidad Patrón (patOp)</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="fx-pat-op" min="0" max="60" step="1" value="18">
+                                <span class="ctrl-range-val" id="fx-pat-op-val">Tema</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Marca de Agua Bandera (wmOp)</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="fx-wm-op" min="0" max="45" step="1" value="0">
+                                <span class="ctrl-range-val" id="fx-wm-op-val">Tema</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Modo Avatar</label>
+                            <select id="fx-avatar-mode" class="ctrl-select">
+                                <option value="hero-fallback">Hero si falta Char / Badge si hay</option>
+                                <option value="portrait-hero">Siempre Hero Portrait</option>
+                                <option value="badge">Solo Badge en Placa</option>
+                                <option value="off">Ocultar Avatar</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Modo Banderas</label>
+                            <select id="fx-flag-mode" class="ctrl-select">
+                                <option value="both">País + Región</option>
+                                <option value="country">Solo País</option>
+                                <option value="region">Solo Región</option>
+                                <option value="none">Ocultar</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ctrl-section">
+                    <div class="ctrl-section-title">Tipografía, Paleta & Barras Clásicas</div>
+                    <div class="ctrl-grid-2">
+                        <div class="ctrl-field">
+                            <label>Tipografía (font)</label>
+                            <select id="fx-font" class="ctrl-select">
+                                <option value="theme">Del Tema</option>
+                                <option value="Uni Sans Heavy">Uni Sans Heavy (Clásica)</option>
+                                <option value="Barlow Condensed">Barlow Condensed</option>
+                                <option value="Russo One">Russo One</option>
+                                <option value="Montserrat">Montserrat</option>
+                                <option value="Orbitron">Orbitron</option>
+                                <option value="Chakra Petch">Chakra Petch</option>
+                                <option value="Teko">Teko</option>
+                                <option value="Oswald">Oswald</option>
+                                <option value="Bebas Neue">Bebas Neue</option>
+                                <option value="Anton">Anton</option>
+                                <option value="Exo 2">Exo 2</option>
+                                <option value="Black Ops One">Black Ops One</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Overlay Barras.png Clásicas</label>
+                            <select id="fx-classic-bars" class="ctrl-select">
+                                <option value="theme">Del Tema</option>
+                                <option value="on">Activar Barras.png</option>
+                                <option value="off">Desactivar</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Color P1 / Barra 1</label>
+                            <div class="ctrl-color-row">
+                                <input type="color" id="col-p1" value="#e8004e">
+                                <input type="color" id="col-bar1" value="#ffffff" title="Color Barra 1 Clásica">
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Color P2 / Barra 2</label>
+                            <div class="ctrl-color-row">
+                                <input type="color" id="col-p2" value="#3b82f6">
+                                <input type="color" id="col-bar2" value="#ffffff" title="Color Barra 2 Clásica">
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Color Acento</label>
+                            <input type="color" id="col-accent" value="#facc15">
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Color Divisor</label>
+                            <input type="color" id="col-div" value="#ffffff">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ctrl-section">
+                    <div class="ctrl-section-title">Logo del Juego / Torneo</div>
+                    <div class="ctrl-grid-2">
+                        <div class="ctrl-field">
+                            <label class="custom-switch">
+                                <input type="checkbox" id="logo-show" checked>
+                                <span class="small">Mostrar Logo</span>
+                            </label>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Posición del Logo</label>
+                            <select id="logo-pos" class="ctrl-select">
+                                <option value="bottom-left">Abajo Izquierda</option>
+                                <option value="bottom-right">Abajo Derecha</option>
+                                <option value="bottom-center">Abajo Centro</option>
+                                <option value="top-left">Arriba Izquierda</option>
+                                <option value="top-right">Arriba Derecha</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Escala Logo</label>
+                            <div class="ctrl-range-row">
+                                <input type="range" id="logo-scale" min="40" max="180" step="5" value="100">
+                                <span class="ctrl-range-val" id="logo-scale-val">100%</span>
+                            </div>
+                        </div>
+                        <div class="ctrl-field">
+                            <label>Logo Custom (Opcional)</label>
+                            <input type="file" id="logo-file" class="ctrl-input" accept="image/*">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.STUDIO_BOOT = {
+            game: {{ game | tojson }},
+            charMap: {{ char_map | tojson }},
+            initialData: {{ initial_data | tojson }}
+        };
+    </script>
+    <script src="{{ url_for('static', filename='js/flags.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/vs-designs.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/vs-canvas-engine.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/studio.js') }}"></script>
+</body>
+
+</html>

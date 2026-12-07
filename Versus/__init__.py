@@ -1,5 +1,7 @@
-from flask import Flask, send_from_directory
+from flask import Flask, send_from_directory, abort
 from Versus import home
+from Versus.games import ALLOWED_CHAR_FOLDERS
+from utils import characters_path
 import os
 
 def create_app():
@@ -17,6 +19,13 @@ def create_app():
         if os.path.exists(os.path.join(tmp_folder, filename)):
             return send_from_directory(tmp_folder, filename)
         return send_from_directory(static_folder, filename)
+
+    # Ruta para servir imágenes de personajes desde /characters/<folder>/<filename>
+    @app.route('/characters/<folder>/<path:filename>')
+    def serve_character(folder, filename):
+        if folder not in ALLOWED_CHAR_FOLDERS:
+            abort(404)
+        return send_from_directory(characters_path(folder), filename)
 
     # Ruta para el favicon
     @app.route('/favicon.ico')

@@ -161,11 +161,23 @@ export function createInitialState(game, initial, defaultDesign) {
   };
 }
 
+const MAX_FONT_BYTES = 5 * 1024 * 1024;
+const SAFE_FONT_FAMILY_RE = /^VH_CF_[0-9]{1,20}$/;
+const SAFE_FONT_DATA_URL_RE = /^data:(?:font\/[a-z0-9.+-]+|application\/(?:font-[a-z0-9.+-]+|x-font-[a-z0-9.+-]+|vnd\.ms-fontobject|octet-stream));base64,[A-Za-z0-9+/=]+$/i;
+
+function isValidStoredFont(f) {
+  return Boolean(
+    f
+    && typeof f.family === 'string' && SAFE_FONT_FAMILY_RE.test(f.family)
+    && typeof f.dataUrl === 'string' && SAFE_FONT_DATA_URL_RE.test(f.dataUrl)
+  );
+}
+
 function loadStoredFonts() {
   try {
     const raw = localStorage.getItem(CUSTOM_FONTS_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.filter(f => f && f.family && f.dataUrl) : [];
+    return Array.isArray(parsed) ? parsed.filter(isValidStoredFont) : [];
   } catch {
     return [];
   }
@@ -181,15 +193,19 @@ function appendCustomFontOption(family, label) {
     og.dataset.customFonts = '1';
     sel.appendChild(og);
   }
-  if (!og.querySelector(`option[value="${family}"]`)) {
+  const exists = Array.from(og.children).some(opt => opt.value === family);
+  if (!exists) {
     const opt = document.createElement('option');
     opt.value = family;
-    opt.textContent = label;
+    opt.textContent = String(label || 'Fuente Custom').slice(0, 60);
     og.appendChild(opt);
   }
 }
 
 async function registerFontFromDataUrl(family, label, dataUrl) {
+  if (!SAFE_FONT_FAMILY_RE.test(String(family || '')) || !SAFE_FONT_DATA_URL_RE.test(String(dataUrl || ''))) {
+    throw new Error('Invalid font payload');
+  }
   const face = new FontFace(family, `url("${dataUrl}")`);
   await face.load();
   document.fonts.add(face);
@@ -206,7 +222,12 @@ export async function initCustomFonts(state, scheduleRender) {
     fileInput.addEventListener('change', () => {
       const file = fileInput.files && fileInput.files[0];
       if (!file) return;
-      const label = file.name.replace(/\.[^.]+$/, '') || 'Fuente Custom';
+      if (file.size > MAX_FONT_BYTES) {
+        alert('El archivo de fuente supera el límite máximo permitido (5 MB).');
+        fileInput.value = '';
+        return;
+      }
+      const label = (file.name.replace(/\.[^.]+$/, '') || 'Fuente Custom').slice(0, 60);
       const family = `VH_CF_${Date.now()}`;
       const reader = new FileReader();
       reader.onload = async () => {

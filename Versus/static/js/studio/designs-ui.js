@@ -1,9 +1,136 @@
 /**
  * Broadcast Preset Browser: galería 16:9, filtros, guardar custom e importar/exportar JSON.
  */
-import { escapeHtml, toHexFallback, loadCustomDesigns, persistCustomDesigns, syncDesignsRegistry } from './storage.js';
+import { toHexFallback, loadCustomDesigns, persistCustomDesigns, syncDesignsRegistry } from './storage.js';
+
+const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+const MAX_IMPORT_ITEMS = 50;
+const SAFE_DATA_IMG_RE = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+const SAFE_CSS_VAL_RE = /^[#a-zA-Z0-9(),.%\s-]+$/;
+const SAFE_ID_RE = /^[a-zA-Z0-9_-]{1,64}$/;
+
+function cleanStr(val, fallback, maxLen = 80) {
+  if (typeof val !== 'string') return fallback;
+  const trimmed = val.trim().slice(0, maxLen);
+  return trimmed || fallback;
+}
+
+function cleanNum(val, fallback, min, max) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(min, Math.min(max, n));
+}
+
+function cleanCssValue(val, fallback, maxLen = 220) {
+  if (typeof val !== 'string') return fallback;
+  const trimmed = val.trim().slice(0, maxLen);
+  if (!trimmed || /url\s*\(|expression\s*\(|;|[{}<>]/i.test(trimmed)) return fallback;
+  return SAFE_CSS_VAL_RE.test(trimmed) ? trimmed : fallback;
+}
+
+function cleanBgDataUrl(val) {
+  if (typeof val !== 'string') return '';
+  const trimmed = val.trim();
+  if (!trimmed || trimmed.length > MAX_IMPORT_BYTES) return '';
+  return SAFE_DATA_IMG_RE.test(trimmed) ? trimmed : '';
+}
+
+function sanitizeImportedPreset(raw, idx, designMap) {
+  const rawId = typeof raw.id === 'string' && SAFE_ID_RE.test(raw.id) ? raw.id : '';
+  const canReuseId = Boolean(rawId && (!designMap[rawId] || designMap[rawId].isCustom));
+  const id = canReuseId ? rawId : `custom-${Date.now()}-${idx}`;
+
+  const p1 = cleanCssValue(raw.p1, '#e8004e', 40);
+  const p2 = cleanCssValue(raw.p2, '#3b82f6', 40);
+  const accent = cleanCssValue(raw.accent, '#facc15', 40);
+
+  return {
+    id,
+    name: cleanStr(raw.name, 'Diseño Importado', 80),
+    cat: 'custom',
+    tier: 'CUSTOM',
+    isCustom: true,
+    desc: cleanStr(raw.desc, 'Diseño personalizado importado.', 180),
+    split: cleanStr(raw.split, 'vertical', 40),
+    frame: cleanStr(raw.frame, 'none', 40),
+    divider: cleanStr(raw.divider, 'solid-glow', 40),
+    divAnim: cleanStr(raw.divAnim, 'pulse', 40),
+    divW: cleanNum(raw.divW, 12, 0, 60),
+    divTilt: cleanNum(raw.divTilt, 0, -18, 18),
+    emblem: cleanStr(raw.emblem, 'winged', 40),
+    embAnim: cleanStr(raw.embAnim, 'pulse', 40),
+    plate: cleanStr(raw.plate, 't8-blade', 40),
+    plateBottom: cleanNum(raw.plateBottom, 158, 30, 420),
+    header: cleanStr(raw.header, 'trapezoid', 40),
+    pat: cleanStr(raw.pat, 'none', 40),
+    patOp: cleanNum(raw.patOp, 18, 0, 60),
+    wmOp: cleanNum(raw.wmOp, 0, 0, 45),
+    ambient: cleanStr(raw.ambient, 'none', 40),
+    postFx: cleanStr(raw.postFx, 'none', 40),
+    font: cleanStr(raw.font, 'Barlow Condensed', 60),
+    useClassicBars: Boolean(raw.useClassicBars),
+    lightBg: Boolean(raw.lightBg),
+    bgLeft: cleanCssValue(raw.bgLeft, `radial-gradient(circle at 40% 45%, ${p1} 0%, #1e293b 58%, #070910 100%)`),
+    bgRight: cleanCssValue(raw.bgRight, `radial-gradient(circle at 60% 45%, ${p2} 0%, #1e293b 58%, #070910 100%)`),
+    customBgDataUrl: cleanBgDataUrl(raw.customBgDataUrl),
+    p1,
+    p2,
+    accent,
+    divColor: cleanCssValue(raw.divColor, '#ffffff', 40),
+    plateBg: cleanCssValue(raw.plateBg, 'rgba(10, 12, 20, 0.94)', 80),
+    plateText: cleanCssValue(raw.plateText, '#ffffff', 40),
+    headerBg: cleanCssValue(raw.headerBg, '#0a0c13', 80),
+    headerText: cleanCssValue(raw.headerText, '#ffffff', 40),
+    frameColor: cleanCssValue(raw.frameColor, accent, 40),
+    frameAccent: cleanCssValue(raw.frameAccent, '#ffffff', 40),
+    swatch: cleanCssValue(raw.swatch, `linear-gradient(125deg, ${p1} 0%, #070910 50%, ${p2} 100%)`)
+  };
+}
 
 const $ = (id) => document.getElementById(id);
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function createSvgIcon(shapes, strokeWidth = '2', rounded = false) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', String(strokeWidth));
+  if (rounded) {
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+  }
+  for (const [tag, attrs] of shapes) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, v);
+    }
+    svg.appendChild(node);
+  }
+  return svg;
+}
+
+function createCheckIcon() {
+  return createSvgIcon([['polyline', { points: '20 6 9 17 4 12' }]], '3', true);
+}
+
+function createExportIcon() {
+  return createSvgIcon([
+    ['path', { d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' }],
+    ['polyline', { points: '7 10 12 15 17 10' }],
+    ['line', { x1: '12', y1: '15', x2: '12', y2: '3' }]
+  ]);
+}
+
+function createDeleteIcon() {
+  return createSvgIcon([
+    ['polyline', { points: '3 6 5 6 21 6' }],
+    ['path', { d: 'M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6' }],
+    ['path', { d: 'M10 11v6' }],
+    ['path', { d: 'M14 11v6' }]
+  ]);
+}
 
 export function createDesignsController({ state, baseDesigns, designs, designMap, categories, applyDesignPreset, switchTab }) {
   let activeCategory = 'all';
@@ -15,9 +142,9 @@ export function createDesignsController({ state, baseDesigns, designs, designMap
     if (!el) return;
     el.textContent = msg;
     el.classList.toggle('is-error', isError);
-    el.style.display = 'block';
+    el.classList.remove('is-hidden');
     clearTimeout(el._timer);
-    el._timer = setTimeout(() => { el.style.display = 'none'; }, 4000);
+    el._timer = setTimeout(() => { el.classList.add('is-hidden'); }, 4000);
   }
 
   function renderDesignActiveBanner() {
@@ -30,48 +157,102 @@ export function createDesignsController({ state, baseDesigns, designs, designMap
     const acc = toHexFallback(d.accent, '#facc15');
     const p2c = toHexFallback(d.p2, '#3b82f6');
 
-    bannerEl.innerHTML = `
-      <div class="design-active-info">
-        <div class="design-active-kicker">
-          <span>Diseño activo</span>
-          <span class="design-active-dots">
-            <span class="design-dot" style="background:${p1c};"></span>
-            <span class="design-dot" style="background:${acc};"></span>
-            <span class="design-dot" style="background:${p2c};"></span>
-          </span>
-        </div>
-        <div class="design-active-name">${escapeHtml(d.name)}</div>
-        <div class="design-active-meta">${escapeHtml(d.split)} · ${escapeHtml(d.plate)} · ${escapeHtml(d.font)}</div>
-      </div>
-      <button type="button" class="ctrl-mini-btn" id="btn-goto-arch">Ajustar ejes</button>
-    `;
+    const info = document.createElement('div');
+    info.className = 'design-active-info';
 
-    const goBtn = $('btn-goto-arch');
-    if (goBtn) goBtn.onclick = () => switchTab('arch');
+    const kicker = document.createElement('div');
+    kicker.className = 'design-active-kicker';
+    const kickerLabel = document.createElement('span');
+    kickerLabel.textContent = 'Diseño activo';
+    const dotsWrap = document.createElement('span');
+    dotsWrap.className = 'design-active-dots';
+    [p1c, acc, p2c].forEach((color) => {
+      const dot = document.createElement('span');
+      dot.className = 'design-dot';
+      dot.style.background = color;
+      dotsWrap.appendChild(dot);
+    });
+    kicker.append(kickerLabel, dotsWrap);
+
+    const nameEl = document.createElement('div');
+    nameEl.className = 'design-active-name';
+    nameEl.textContent = d.name || '';
+
+    const metaEl = document.createElement('div');
+    metaEl.className = 'design-active-meta';
+    metaEl.textContent = `${d.split || ''} · ${d.plate || ''} · ${d.font || ''}`;
+
+    info.append(kicker, nameEl, metaEl);
+
+    const goBtn = document.createElement('button');
+    goBtn.type = 'button';
+    goBtn.className = 'ctrl-mini-btn';
+    goBtn.id = 'btn-goto-arch';
+    goBtn.textContent = 'Ajustar ejes';
+    goBtn.onclick = () => switchTab('arch');
+
+    bannerEl.replaceChildren(info, goBtn);
   }
 
-  function buildDesignMiniHtml(d, isActive) {
-    const divDisplay = d.divider === 'none' ? 'display:none;' : `background:${escapeHtml(d.divColor || '#fff')};`;
-    const hdrBg = d.header === 'none' ? 'display:none;' : `background:${d.headerBg === 'transparent' ? 'rgba(255,255,255,0.2)' : escapeHtml(d.headerBg)}; border-bottom-color:${escapeHtml(d.accent)};`;
-    const frameStyle = d.frame === 'none' ? 'display:none;' : `border-color:${escapeHtml(d.frameColor || d.accent)};`;
-    const pBg = escapeHtml(d.plateBg || 'rgba(10,12,20,0.92)');
-    const badge = isActive
-      ? `<span class="dm-active-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Activo</span>`
-      : '';
+  function buildDesignMiniNode(d, isActive) {
+    const mini = document.createElement('div');
+    mini.className = 'design-mini';
+    mini.dataset.split = String(d.split || '');
+    mini.dataset.plate = String(d.plate || '');
 
-    return `
-      <div class="design-mini" data-split="${escapeHtml(d.split)}" data-plate="${escapeHtml(d.plate)}">
-        <div class="dm-half left" style="background:${escapeHtml(d.bgLeft)};"></div>
-        <div class="dm-half right" style="background:${escapeHtml(d.bgRight)};"></div>
-        <div class="dm-divider" style="${divDisplay}"></div>
-        <div class="dm-frame" style="${frameStyle}"></div>
-        <div class="dm-header" style="${hdrBg}"></div>
-        <div class="dm-emblem" style="border-color:${escapeHtml(d.accent)};">VS</div>
-        <div class="dm-plate left" style="background:${pBg}; border-color:${escapeHtml(d.p1)};"></div>
-        <div class="dm-plate right" style="background:${pBg}; border-color:${escapeHtml(d.p2)};"></div>
-        ${badge}
-      </div>
-    `;
+    const leftHalf = document.createElement('div');
+    leftHalf.className = 'dm-half left';
+    leftHalf.style.background = String(d.bgLeft || '');
+
+    const rightHalf = document.createElement('div');
+    rightHalf.className = 'dm-half right';
+    rightHalf.style.background = String(d.bgRight || '');
+
+    const divider = document.createElement('div');
+    divider.className = 'dm-divider';
+    if (d.divider === 'none') divider.classList.add('is-hidden');
+    else divider.style.background = String(d.divColor || '#fff');
+
+    const frame = document.createElement('div');
+    frame.className = 'dm-frame';
+    if (d.frame === 'none') frame.classList.add('is-hidden');
+    else frame.style.borderColor = String(d.frameColor || d.accent || '');
+
+    const header = document.createElement('div');
+    header.className = 'dm-header';
+    if (d.header === 'none') {
+      header.classList.add('is-hidden');
+    } else {
+      header.style.background = d.headerBg === 'transparent' ? 'rgba(255,255,255,0.2)' : String(d.headerBg || '');
+      header.style.borderBottomColor = String(d.accent || '');
+    }
+
+    const emblem = document.createElement('div');
+    emblem.className = 'dm-emblem';
+    emblem.style.borderColor = String(d.accent || '');
+    emblem.textContent = 'VS';
+
+    const pBg = String(d.plateBg || 'rgba(10,12,20,0.92)');
+    const plateLeft = document.createElement('div');
+    plateLeft.className = 'dm-plate left';
+    plateLeft.style.background = pBg;
+    plateLeft.style.borderColor = String(d.p1 || '');
+
+    const plateRight = document.createElement('div');
+    plateRight.className = 'dm-plate right';
+    plateRight.style.background = pBg;
+    plateRight.style.borderColor = String(d.p2 || '');
+
+    mini.append(leftHalf, rightHalf, divider, frame, header, emblem, plateLeft, plateRight);
+
+    if (isActive) {
+      const badge = document.createElement('span');
+      badge.className = 'dm-active-badge';
+      badge.append(createCheckIcon(), document.createTextNode('Activo'));
+      mini.appendChild(badge);
+    }
+
+    return mini;
   }
 
   function downloadDesignJson(d) {
@@ -105,7 +286,7 @@ export function createDesignsController({ state, baseDesigns, designs, designMap
     const gridEl = $('design-grid');
     const emptyEl = $('design-empty');
 
-    catsEl.innerHTML = '';
+    catsEl.replaceChildren();
     categories.forEach((c) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -130,35 +311,65 @@ export function createDesignsController({ state, baseDesigns, designs, designMap
       return true;
     });
 
-    gridEl.innerHTML = '';
-    if (emptyEl) emptyEl.style.display = filtered.length ? 'none' : 'block';
+    gridEl.replaceChildren();
+    if (emptyEl) emptyEl.classList.toggle('is-hidden', filtered.length > 0);
 
     filtered.forEach((d) => {
       const isActive = state.design === d.id;
       const card = document.createElement('div');
       card.className = `design-card ${isActive ? 'active' : ''}`;
 
-      const actionsHtml = d.isCustom
-        ? `<div class="design-card-actions">
-            <button type="button" class="design-icon-btn" data-action="export" title="Exportar JSON" aria-label="Exportar ${escapeHtml(d.name)} a JSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
-            <button type="button" class="design-icon-btn is-danger" data-action="delete" title="Eliminar diseño" aria-label="Eliminar ${escapeHtml(d.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
-           </div>`
-        : `<div class="design-card-actions">
-            <button type="button" class="design-icon-btn" data-action="export" title="Exportar JSON" aria-label="Exportar ${escapeHtml(d.name)} a JSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
-           </div>`;
+      const previewBtn = document.createElement('button');
+      previewBtn.type = 'button';
+      previewBtn.className = 'design-card-preview-btn';
+      previewBtn.dataset.action = 'select';
+      previewBtn.title = String(d.desc || d.name || '');
+      previewBtn.setAttribute('aria-pressed', String(isActive));
+      previewBtn.appendChild(buildDesignMiniNode(d, isActive));
 
-      card.innerHTML = `
-        <button type="button" class="design-card-preview-btn" data-action="select" title="${escapeHtml(d.desc || d.name)}" aria-pressed="${isActive}">
-          ${buildDesignMiniHtml(d, isActive)}
-        </button>
-        <div class="design-card-footer">
-          <button type="button" class="design-card-body-btn ctrl-min-w-0" data-action="select">
-            <div class="design-card-name">${escapeHtml(d.name)}</div>
-            <div class="design-card-meta">${escapeHtml(d.split)} · ${escapeHtml(d.plate)} · ${escapeHtml(d.font)}</div>
-          </button>
-          ${actionsHtml}
-        </div>
-      `;
+      const footer = document.createElement('div');
+      footer.className = 'design-card-footer';
+
+      const bodyBtn = document.createElement('button');
+      bodyBtn.type = 'button';
+      bodyBtn.className = 'design-card-body-btn ctrl-min-w-0';
+      bodyBtn.dataset.action = 'select';
+
+      const cardName = document.createElement('div');
+      cardName.className = 'design-card-name';
+      cardName.textContent = d.name || '';
+
+      const cardMeta = document.createElement('div');
+      cardMeta.className = 'design-card-meta';
+      cardMeta.textContent = `${d.split || ''} · ${d.plate || ''} · ${d.font || ''}`;
+
+      bodyBtn.append(cardName, cardMeta);
+
+      const actionsDiv = document.createElement('div');
+      actionsDiv.className = 'design-card-actions';
+
+      const exportBtn = document.createElement('button');
+      exportBtn.type = 'button';
+      exportBtn.className = 'design-icon-btn';
+      exportBtn.dataset.action = 'export';
+      exportBtn.title = 'Exportar JSON';
+      exportBtn.setAttribute('aria-label', `Exportar ${d.name || 'diseño'} a JSON`);
+      exportBtn.appendChild(createExportIcon());
+      actionsDiv.appendChild(exportBtn);
+
+      if (d.isCustom) {
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'design-icon-btn is-danger';
+        deleteBtn.dataset.action = 'delete';
+        deleteBtn.title = 'Eliminar diseño';
+        deleteBtn.setAttribute('aria-label', `Eliminar ${d.name || 'diseño'}`);
+        deleteBtn.appendChild(createDeleteIcon());
+        actionsDiv.appendChild(deleteBtn);
+      }
+
+      footer.append(bodyBtn, actionsDiv);
+      card.append(previewBtn, footer);
       card.addEventListener('click', (e) => {
         const actBtn = e.target.closest('[data-action]');
         if (!actBtn) return;
@@ -256,15 +467,15 @@ export function createDesignsController({ state, baseDesigns, designs, designMap
     $('cd-name').value = activeD.isCustom ? activeD.name : `${activeD.name || 'Custom'} Remix`;
     $('cd-desc').value = activeD.isCustom ? (activeD.desc || '') : '';
     const hasBg = Boolean(state.customBgUrl || activeD.customBgDataUrl);
-    $('cd-include-bg-wrap').style.display = hasBg ? 'inline-flex' : 'none';
+    $('cd-include-bg-wrap').classList.toggle('is-hidden', !hasBg);
     $('cd-include-bg').checked = hasBg;
-    $('cd-save-update-btn').style.display = activeD.isCustom ? 'inline-flex' : 'none';
-    modal.style.display = 'flex';
+    $('cd-save-update-btn').classList.toggle('is-hidden', !activeD.isCustom);
+    modal.classList.remove('is-hidden');
   }
 
   function closeCustomDesignModal() {
     const modal = $('custom-design-modal');
-    if (modal) modal.style.display = 'none';
+    if (modal) modal.classList.add('is-hidden');
   }
 
   function savePresetToStorage(preset, alsoDownloadJson = false) {
@@ -287,12 +498,18 @@ export function createDesignsController({ state, baseDesigns, designs, designMap
   }
 
   function importDesignsFromFile(file) {
+    if (file.size > MAX_IMPORT_BYTES) {
+      showDesignStatus('El archivo JSON supera el límite máximo permitido (5 MB).', true);
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       try {
         const parsed = JSON.parse(String(reader.result || ''));
         const items = Array.isArray(parsed) ? parsed : [parsed];
-        const valid = items.filter(x => x && typeof x === 'object' && x.name && x.split);
+        const valid = items
+          .filter(x => x && typeof x === 'object' && !Array.isArray(x) && typeof x.name === 'string' && typeof x.split === 'string')
+          .slice(0, MAX_IMPORT_ITEMS);
         if (!valid.length) {
           showDesignStatus('El archivo JSON no contiene un diseño válido.', true);
           return;
@@ -300,8 +517,7 @@ export function createDesignsController({ state, baseDesigns, designs, designMap
         const customList = loadCustomDesigns();
         let firstImported = null;
         valid.forEach((raw, i) => {
-          const id = (raw.id && !designMap[raw.id]?.isCustom === false) ? raw.id : `custom-${Date.now()}-${i}`;
-          const normalized = { ...raw, id, cat: 'custom', isCustom: true, tier: 'CUSTOM' };
+          const normalized = sanitizeImportedPreset(raw, i, designMap);
           const idx = customList.findIndex(c => c.id === normalized.id);
           if (idx >= 0) customList[idx] = normalized;
           else customList.unshift(normalized);
@@ -367,7 +583,7 @@ export function createDesignsController({ state, baseDesigns, designs, designMap
         if (e.target === modal) closeCustomDesignModal();
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.style.display !== 'none') {
+        if (e.key === 'Escape' && !modal.classList.contains('is-hidden')) {
           closeCustomDesignModal();
         }
       });

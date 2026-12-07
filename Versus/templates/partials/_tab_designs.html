@@ -27,13 +27,13 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             Importar JSON
         </button>
-        <input type="file" id="design-import-file" accept=".json,application/json" style="display: none;">
+        <input type="file" id="design-import-file" class="is-hidden" accept=".json,application/json">
     </div>
-    <div class="design-status-msg" id="design-status-msg" style="display: none;"></div>
+    <div class="design-status-msg is-hidden" id="design-status-msg"></div>
 
     <div class="design-cats" id="design-cats"></div>
     <div class="design-grid" id="design-grid"></div>
-    <div class="design-empty" id="design-empty" style="display: none;">
+    <div class="design-empty is-hidden" id="design-empty">
         No hay diseños que coincidan con el filtro actual.
     </div>
 </div>

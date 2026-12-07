@@ -6,7 +6,19 @@ import { toHexFallback, syncDesignsRegistry, createInitialState, initCustomFonts
 import { createDesignsController } from './studio/designs-ui.js';
 import { initCanvasDrag } from './studio/canvas-drag.js';
 
-const boot = window.STUDIO_BOOT || {};
+function readStudioBoot() {
+  const el = document.getElementById('studio-boot-data');
+  if (el && el.textContent) {
+    try {
+      return JSON.parse(el.textContent);
+    } catch {
+      return {};
+    }
+  }
+  return window.STUDIO_BOOT || {};
+}
+
+const boot = readStudioBoot();
 const game = boot.game || {};
 const charMap = boot.charMap || {};
 const initial = boot.initialData || {};
@@ -57,7 +69,10 @@ function switchTab(tabName) {
 function populateFlagSelects() {
   const groups = { es_ccaa: 'España (CCAA)', europe: 'Europa', usa: 'Estados Unidos', world: 'Mundo' };
   document.querySelectorAll('.flag-select').forEach((sel) => {
-    sel.innerHTML = '<option value="">— Ninguna —</option>';
+    const emptyOpt = document.createElement('option');
+    emptyOpt.value = '';
+    emptyOpt.textContent = '— Ninguna —';
+    sel.replaceChildren(emptyOpt);
     Object.entries(groups).forEach(([catKey, label]) => {
       const items = flagCatalog.filter(f => f.cat === catKey);
       if (!items.length) return;

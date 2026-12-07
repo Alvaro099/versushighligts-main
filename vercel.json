@@ -11,6 +11,14 @@
   ],
   "routes": [
     {
+      "src": "/.well-known/security.txt",
+      "dest": "/api/index.py"
+    },
+    {
+      "src": "/robots.txt",
+      "dest": "/api/index.py"
+    },
+    {
       "src": "/static/(.*)",
       "dest": "/api/index.py"
     },

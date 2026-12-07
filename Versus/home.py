@@ -4,22 +4,26 @@ from .games import GAMES, resolve_character_map
 bp = Blueprint('home', __name__)
 
 
+def _clean_field(field_name: str, max_len: int = 80) -> str:
+    return (request.form.get(field_name, '') or '').strip()[:max_len]
+
+
 def _render_game_studio(game_key: str):
     game = GAMES[game_key]
     char_map = resolve_character_map(game_key)
     initial_data = {}
     if request.method == 'POST':
         initial_data = {
-            'p1Name': request.form.get('player1_name', ''),
-            'p1Twitter': request.form.get('player1_twitter', ''),
-            'p1Char': request.form.get('player1_character', ''),
-            'p1Char2': request.form.get('player1_character_2') or request.form.get('player1_character2', ''),
-            'p2Name': request.form.get('player2_name', ''),
-            'p2Twitter': request.form.get('player2_twitter', ''),
-            'p2Char': request.form.get('player2_character', ''),
-            'p2Char2': request.form.get('player2_character_2') or request.form.get('player2_character2', ''),
-            'tournament': request.form.get('tournament_name', ''),
-            'matchPhase': request.form.get('match_phase', ''),
+            'p1Name': _clean_field('player1_name', 60),
+            'p1Twitter': _clean_field('player1_twitter', 60),
+            'p1Char': _clean_field('player1_character', 60),
+            'p1Char2': _clean_field('player1_character_2', 60) or _clean_field('player1_character2', 60),
+            'p2Name': _clean_field('player2_name', 60),
+            'p2Twitter': _clean_field('player2_twitter', 60),
+            'p2Char': _clean_field('player2_character', 60),
+            'p2Char2': _clean_field('player2_character_2', 60) or _clean_field('player2_character2', 60),
+            'tournament': _clean_field('tournament_name', 100),
+            'matchPhase': _clean_field('match_phase', 80),
         }
     return render_template(
         'studio.html',

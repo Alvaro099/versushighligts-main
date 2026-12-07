@@ -1065,6 +1065,14 @@
     min-width: 0;
 }
 
+.is-hidden {
+    display: none !important;
+}
+
+.ctrl-section-title--mb {
+    margin-bottom: 10px;
+}
+
 @media (pointer: coarse) {
     .studio-nav-pill,
     .studio-btn,

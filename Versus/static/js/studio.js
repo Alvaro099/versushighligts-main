@@ -174,9 +174,79 @@
   }
 
   let activeCategory = 'all';
+  let designSearchQuery = '';
+  let designToneFilter = 'all';
+
+  function switchTab(tabName) {
+    document.querySelectorAll('.studio-tab-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.tab === tabName);
+    });
+    document.querySelectorAll('.studio-tab-panel').forEach((p) => {
+      p.classList.toggle('active', p.id === `tab-${tabName}`);
+    });
+  }
+
+  function renderDesignActiveBanner() {
+    const bannerEl = $('design-active-banner');
+    if (!bannerEl) return;
+    const d = designMap[state.design] || designs[0];
+    if (!d) return;
+
+    const p1c = toHexFallback(d.p1, '#e8004e');
+    const acc = toHexFallback(d.accent, '#facc15');
+    const p2c = toHexFallback(d.p2, '#3b82f6');
+
+    bannerEl.innerHTML = `
+      <div class="design-active-info">
+        <div class="design-active-kicker">
+          <span>Diseño activo</span>
+          <span class="design-active-dots">
+            <span class="design-dot" style="background:${p1c};"></span>
+            <span class="design-dot" style="background:${acc};"></span>
+            <span class="design-dot" style="background:${p2c};"></span>
+          </span>
+        </div>
+        <div class="design-active-name">${d.name}</div>
+        <div class="design-active-meta">${d.split} · ${d.plate} · ${d.font}</div>
+      </div>
+      <button type="button" class="ctrl-mini-btn" id="btn-goto-arch">Ajustar ejes</button>
+    `;
+
+    const goBtn = $('btn-goto-arch');
+    if (goBtn) goBtn.onclick = () => switchTab('arch');
+  }
+
+  function buildDesignMiniHtml(d, isActive) {
+    const divDisplay = d.divider === 'none' ? 'display:none;' : `background:${d.divColor || '#fff'};`;
+    const hdrBg = d.header === 'none' ? 'display:none;' : `background:${d.headerBg === 'transparent' ? 'rgba(255,255,255,0.2)' : d.headerBg}; border-bottom-color:${d.accent};`;
+    const frameStyle = d.frame === 'none' ? 'display:none;' : `border-color:${d.frameColor || d.accent};`;
+    const pBg = d.plateBg || 'rgba(10,12,20,0.92)';
+    const badge = isActive
+      ? `<span class="dm-active-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Activo</span>`
+      : '';
+
+    return `
+      <div class="design-mini" data-split="${d.split}" data-plate="${d.plate}">
+        <div class="dm-half left" style="background:${d.bgLeft};"></div>
+        <div class="dm-half right" style="background:${d.bgRight};"></div>
+        <div class="dm-divider" style="${divDisplay}"></div>
+        <div class="dm-frame" style="${frameStyle}"></div>
+        <div class="dm-header" style="${hdrBg}"></div>
+        <div class="dm-emblem" style="border-color:${d.accent};">VS</div>
+        <div class="dm-plate left" style="background:${pBg}; border-color:${d.p1};"></div>
+        <div class="dm-plate right" style="background:${pBg}; border-color:${d.p2};"></div>
+        ${badge}
+      </div>
+    `;
+  }
+
   function renderDesignGallery() {
+    renderDesignActiveBanner();
+
     const catsEl = $('design-cats');
     const gridEl = $('design-grid');
+    const emptyEl = $('design-empty');
+
     catsEl.innerHTML = '';
     categories.forEach((c) => {
       const btn = document.createElement('button');
@@ -190,23 +260,63 @@
       catsEl.appendChild(btn);
     });
 
-    const filtered = activeCategory === 'all' ? designs : designs.filter(d => d.cat === activeCategory);
+    const q = designSearchQuery.trim().toLowerCase();
+    const filtered = designs.filter((d) => {
+      if (activeCategory !== 'all' && d.cat !== activeCategory) return false;
+      if (designToneFilter === 'dark' && d.lightBg) return false;
+      if (designToneFilter === 'light' && !d.lightBg) return false;
+      if (q) {
+        const hay = `${d.name} ${d.desc} ${d.split} ${d.plate} ${d.font}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
     gridEl.innerHTML = '';
+    if (emptyEl) emptyEl.style.display = filtered.length ? 'none' : 'block';
+
     filtered.forEach((d) => {
+      const isActive = state.design === d.id;
       const card = document.createElement('button');
       card.type = 'button';
-      card.className = `design-card ${state.design === d.id ? 'active' : ''}`;
+      card.className = `design-card ${isActive ? 'active' : ''}`;
+      card.title = d.desc;
       card.innerHTML = `
-        <div class="design-swatch" style="background: ${d.swatch};"></div>
-        <div class="design-card-head">
-          <span class="design-card-name">${d.name}</span>
-          <span class="design-tier">${d.tier}</span>
+        ${buildDesignMiniHtml(d, isActive)}
+        <div class="design-card-body">
+          <div class="design-card-name">${d.name}</div>
+          <div class="design-card-meta">${d.split} · ${d.plate} · ${d.font}</div>
         </div>
-        <div class="design-card-desc">${d.desc}</div>
       `;
       card.onclick = () => applyDesignPreset(d);
       gridEl.appendChild(card);
     });
+  }
+
+  function initDesignToolbar() {
+    const searchEl = $('design-search');
+    if (searchEl) {
+      searchEl.addEventListener('input', () => {
+        designSearchQuery = searchEl.value;
+        renderDesignGallery();
+      });
+    }
+    document.querySelectorAll('.design-tone-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        designToneFilter = btn.dataset.tone || 'all';
+        document.querySelectorAll('.design-tone-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderDesignGallery();
+      });
+    });
+    const rndBtn = $('btn-random-design');
+    if (rndBtn && designs.length > 1) {
+      rndBtn.onclick = () => {
+        const pool = designs.filter(d => d.id !== state.design);
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        if (pick) applyDesignPreset(pick);
+      };
+    }
   }
 
   function applyDesignPreset(d) {
@@ -582,6 +692,7 @@
   // ===========================================================================
   populateFlagSelects();
   initTabs();
+  initDesignToolbar();
   renderDesignGallery();
   bindAllControls();
   initCanvasDrag();
